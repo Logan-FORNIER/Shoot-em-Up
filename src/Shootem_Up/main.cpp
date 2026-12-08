@@ -4,6 +4,8 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 
+#define FRAME_TARGET_MS 16
+
 int main(int argc, char* argv[])
 {
     if (!SDL_Init(SDL_INIT_VIDEO)) {
@@ -26,6 +28,8 @@ int main(int argc, char* argv[])
     bool running = true;
 
     while (running) {
+        float start = static_cast<int>(SDL_GetTicks());
+
         SDL_Event event;
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
@@ -39,13 +43,17 @@ int main(int argc, char* argv[])
             }
         }
 
-
         SDL_SetRenderDrawColor(renderer, 30, 40, 60, 255);
         SDL_RenderClear(renderer);
         SDL_RenderPresent(renderer);
-        SDL_Delay(16);
-    }
 
+        float elapsed = SDL_GetTicks() - start;
+        float remain = FRAME_TARGET_MS - elapsed;
+
+        if (elapsed < FRAME_TARGET_MS) {
+            SDL_Delay(remain);
+        }
+    }
 
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
