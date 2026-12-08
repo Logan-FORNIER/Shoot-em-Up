@@ -1,6 +1,8 @@
 #include "pch.h"
 #include "main.h"
 
+#include "InputManager.h"
+
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 
@@ -30,17 +32,12 @@ int main(int argc, char* argv[])
     while (running) {
         float start = static_cast<int>(SDL_GetTicks());
 
-        SDL_Event event;
-        while (SDL_PollEvent(&event)) {
-            if (event.type == SDL_EVENT_QUIT) {
-                running = false;
-            }
+        InputManager& input = InputManager::Instance();
+        input.Update();
 
-            if (event.type == SDL_EVENT_KEY_DOWN) {
-                if (event.key.key == SDLK_ESCAPE) {
-                    running = false;
-                }
-            }
+        if (input.IsQuitRequested() || input.IsKeyDown(SDL_SCANCODE_ESCAPE))
+        {
+            running = false;
         }
 
         SDL_SetRenderDrawColor(renderer, 30, 40, 60, 255);
