@@ -5,17 +5,24 @@ class Entity
 {
 private:
 	int m_maxHealth;
-	int m_currentHealth;
+	int m_currentHealth = m_maxHealth;
 	float m_speed;
 
 	Vector2 m_position;
+	Vector2 m_size;
+
+	SDL_Texture* m_texture = nullptr;
 
 public:
-	Entity(int health, float speed) : m_maxHealth(health), m_speed(speed) {}
+	Entity(SDL_Renderer* renderer, const char* path, int health, float speed, Vector2 size = {50.f, 50.f}) : m_maxHealth(health), m_speed(speed), m_size(size) {}
 
 	void TakeDamage(int damage);
 
 	void Move(Vector2 translation);
+
+	Vector2 GetPosition() { return m_position; }
+	Vector2 GetSize() { return m_size; }
+	int GetCurrentHealth() { return m_currentHealth; }
 
 };
 

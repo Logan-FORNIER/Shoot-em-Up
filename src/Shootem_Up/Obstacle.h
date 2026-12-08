@@ -3,11 +3,8 @@
 
 class Obstacle : public Entity
 {
-private:
-	SDL_Texture* m_oblstacleTexture;
-
 public:
-	Obstacle(SDL_Renderer* renderer, const char* path, int health, int speed) : Entity(health, speed) {}
+	Obstacle(SDL_Renderer* renderer, const char* path, int health, float speed, Vector2 size) : Entity(renderer, path, health, speed, size) {}
 
 };
 
