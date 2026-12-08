@@ -9,6 +9,5 @@ private:
 public:
 
 	virtual void TakeDamage(int damage);
-
 };
 
