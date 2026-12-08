@@ -1,59 +1,48 @@
 #include "pch.h"
 #include "main.h"
 
+#include "RenderingManager.h"
 #include "InputManager.h"
+#include "GameManager.h"
+#include "Circle.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 
 #define FRAME_TARGET_MS 16
+#define SPEED 300
 
 int main(int argc, char* argv[])
 {
-    if (!SDL_Init(SDL_INIT_VIDEO)) {
-        SDL_Log("Initialisation impossible : %s", SDL_GetError());
-        return 1;
-    }
+    RenderingManager rm;
+    GameManager gm;
 
-    SDL_DisplayID display = SDL_GetPrimaryDisplay();
-    const SDL_DisplayMode* mode = SDL_GetDesktopDisplayMode(display);
-
-    SDL_Window* window = nullptr;
-    SDL_Renderer* renderer = nullptr;
-    if (!SDL_CreateWindowAndRenderer(
-        "Test SDL3", mode->w, mode->h, 0, &window, &renderer)) {
-        SDL_Log("Creation impossible : %s", SDL_GetError());
-        SDL_Quit();
-        return 1;
-    }
+    rm.CreateWindows();
 
     bool running = true;
+
+    float deltaTime = FRAME_TARGET_MS / 1000.0f;
 
     while (running) {
         float start = static_cast<int>(SDL_GetTicks());
 
-        InputManager& input = InputManager::Instance();
-        input.Update();
-
-        if (input.IsQuitRequested() || input.IsKeyDown(SDL_SCANCODE_ESCAPE))
-        {
-            running = false;
-        }
-
-        SDL_SetRenderDrawColor(renderer, 30, 40, 60, 255);
-        SDL_RenderClear(renderer);
-        SDL_RenderPresent(renderer);
+        gm.Initialize(rm.GetWidth(), rm.GetHeight(), rm.GetRenderer());
 
         float elapsed = SDL_GetTicks() - start;
         float remain = FRAME_TARGET_MS - elapsed;
 
         if (elapsed < FRAME_TARGET_MS) {
             SDL_Delay(remain);
+            deltaTime = FRAME_TARGET_MS / 1000.0f;
+        }
+        else {
+            deltaTime = elapsed / 1000.0f;
         }
     }
 
-    SDL_DestroyRenderer(renderer);
-    SDL_DestroyWindow(window);
+    rm.DeleteRenderer();
+    rm.DeleteWindows();
+
     SDL_Quit();
     return 0;
 }
