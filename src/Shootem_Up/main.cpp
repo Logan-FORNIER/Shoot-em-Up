@@ -11,23 +11,31 @@ int main(int argc, char* argv[])
         return 1;
     }
 
+    SDL_DisplayID display = SDL_GetPrimaryDisplay();
+    const SDL_DisplayMode* mode = SDL_GetDesktopDisplayMode(display);
 
     SDL_Window* window = nullptr;
     SDL_Renderer* renderer = nullptr;
     if (!SDL_CreateWindowAndRenderer(
-        "Test SDL3", 800, 600, 0, &window, &renderer)) {
+        "Test SDL3", mode->w, mode->h, 0, &window, &renderer)) {
         SDL_Log("Creation impossible : %s", SDL_GetError());
         SDL_Quit();
         return 1;
     }
 
-
     bool running = true;
+
     while (running) {
         SDL_Event event;
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
                 running = false;
+            }
+
+            if (event.type == SDL_EVENT_KEY_DOWN) {
+                if (event.key.key == SDLK_ESCAPE) {
+                    running = false;
+                }
             }
         }
 
