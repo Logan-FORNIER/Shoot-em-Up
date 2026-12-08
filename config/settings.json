@@ -1,6 +1,6 @@
 {
     "projects": {
-        "61572121-0118-19E0-216E-614479B2564A": {
+        "3C684B90-51C1-2F62-6452-40BE4BB55449": {
             "config-debug": {
                 "additionalDependencies": [],
                 "additionalIncludeDirectories": [],
@@ -18,15 +18,16 @@
             "name": "Shootem_Up",
             "property-lib": false,
             "property-pch": true,
+            "property-sdl3": true,
             "property-vcpkg": false,
             "property-window": false
         }
     },
     "projects_name_to_guid": {
-        "Shootem_Up": "61572121-0118-19E0-216E-614479B2564A"
+        "Shootem_Up": "3C684B90-51C1-2F62-6452-40BE4BB55449"
     },
-    "solution_guid": "28B860E0-27AE-7E23-501D-18500AC00209",
+    "solution_guid": "6427349C-7141-4E74-65ED-18FB3F5149FC",
     "solution_name": "Shootem_Up",
-    "startup_project": "61572121-0118-19E0-216E-614479B2564A",
+    "startup_project": "3C684B90-51C1-2F62-6452-40BE4BB55449",
     "version": "2.0"
 }

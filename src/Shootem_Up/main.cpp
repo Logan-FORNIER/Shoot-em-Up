@@ -1,46 +1,8 @@
 #include "pch.h"
 #include "main.h"
 
-#include <SDL3/SDL.h>
-#include <SDL3/SDL_main.h>
-
-int main(int argc, char* argv[])
+int main()
 {
-    if (!SDL_Init(SDL_INIT_VIDEO)) {
-        SDL_Log("Initialisation impossible : %s", SDL_GetError());
-        return 1;
-    }
-
-
-    SDL_Window* window = nullptr;
-    SDL_Renderer* renderer = nullptr;
-    if (!SDL_CreateWindowAndRenderer(
-        "Test SDL3", 800, 600, 0, &window, &renderer)) {
-        SDL_Log("Creation impossible : %s", SDL_GetError());
-        SDL_Quit();
-        return 1;
-    }
-
-
-    bool running = true;
-    while (running) {
-        SDL_Event event;
-        while (SDL_PollEvent(&event)) {
-            if (event.type == SDL_EVENT_QUIT) {
-                running = false;
-            }
-        }
-
-
-        SDL_SetRenderDrawColor(renderer, 30, 40, 60, 255);
-        SDL_RenderClear(renderer);
-        SDL_RenderPresent(renderer);
-        SDL_Delay(16);
-    }
-
-
-    SDL_DestroyRenderer(renderer);
-    SDL_DestroyWindow(window);
-    SDL_Quit();
+    std::cout << "Hello, World!\n";
     return 0;
 }
