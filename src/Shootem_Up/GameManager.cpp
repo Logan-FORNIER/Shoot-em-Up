@@ -3,8 +3,7 @@
 void GameManager::Initialize(float w, float h, SDL_Renderer* renderer, RenderingManager& rm, const Config& config) {
 	float playerSpeed = config.GetFloat("PLAYER_SPEED", 300.0f);
 	int playerHealth = config.GetInt("PLAYER_HEALTH", 100);
-
-	m_player = new Player(renderer, "assets/player.png", playerHealth, playerSpeed, { 64.0f, 64.0f });
+	m_player = new Player(renderer, "C:/Users/elaffont/Documents/GitHub/lyo-1-amiga-s1p5-08/src/Assets/player.png", 100, 300.0f, { 128.0f, 64.0f });
 
 	m_c1.SetPosition({ w / 2.f, h / 2.f }, { 0.5f, 0.5f });
 	m_c1.Draw(renderer);
@@ -31,9 +30,12 @@ void GameManager::Loop(SDL_Renderer* renderer, RenderingManager& rm, const Confi
 		}
 
 		m_player->PlayerInput(m_c1, rm, deltaTime);
+		m_player->Update(deltaTime);
 
 		rm.DrawColor();
 		rm.CleanRenderer();
+
+		m_player->m_sprite.Draw(renderer);
 
 		m_c1.Draw(renderer);
 

@@ -13,7 +13,7 @@ public:
 	
 	virtual ~Movement() = 0;
 
-	virtual void Move(Vector2 direction, float deltaTime) = 0;
+	virtual void Move(float deltaTime, Vector2 direction = { 0.f, 0.f });
 
 	void SetPosition(Vector2 newPos);
 
