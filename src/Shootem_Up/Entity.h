@@ -20,7 +20,7 @@ public:
     {
         (void)renderer;
         (void)path;
-        m_movement = new ConcreteMovement(speed, position);
+        m_movement = new Movement(speed, position);
     }
 
     virtual ~Entity() {}
