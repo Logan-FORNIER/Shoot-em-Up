@@ -19,22 +19,12 @@ void GameManager::Loop(SDL_Renderer* renderer, RenderingManager& rm) {
 		float start = static_cast<int>(SDL_GetTicks());
 
 		input.Update();
-		if (input.IsKeyDown(SDL_SCANCODE_ESCAPE)) {
+		if (input.IsQuitRequested() || input.IsKeyDown(SDL_SCANCODE_ESCAPE)) {
 			isRunning = false;
 			break;
 		}
-		if (input.IsQuitRequested() || input.IsKeyDown(SDL_SCANCODE_W)) {
-			m_c1.Move({ 0.0f, -300.f * deltaTime });
-		}
-		if (input.IsQuitRequested() || input.IsKeyDown(SDL_SCANCODE_A)) {
-			m_c1.Move({ -300.f * deltaTime, 0.0f });
-		}
-		if (input.IsQuitRequested() || input.IsKeyDown(SDL_SCANCODE_S)) {
-			m_c1.Move({ 0.0f, 300.f * deltaTime });
-		}
-		if (input.IsQuitRequested() || input.IsKeyDown(SDL_SCANCODE_D)) {
-			m_c1.Move({ 300.f * deltaTime, 0.0f });
-		}
+
+		input.MoveKey(m_c1, rm, deltaTime);
 
 		rm.DrawColor();
 		rm.CleanRenderer();
