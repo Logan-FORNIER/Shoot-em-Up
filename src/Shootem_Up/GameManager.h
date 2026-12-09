@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "InputManager.h"
+#include "Config.h"
 #include "RenderingManager.h"
 #include "player.h"
 #include "Circle.h"
@@ -19,8 +20,8 @@ private:
 public:
 	GameManager() = default;
 
-	void Initialize(float w, float h, SDL_Renderer* renderer, RenderingManager& rm);
-	void Loop(SDL_Renderer* renderer, RenderingManager& rm);
+	void Initialize(float w, float h, SDL_Renderer* renderer, RenderingManager& rm, const Config& config);
+	void Loop(SDL_Renderer* renderer, RenderingManager& rm, const Config& config);
 	void Shutdown();
 };
 
