@@ -33,11 +33,11 @@ void Player::PlayerInput(Drawable& form, RenderingManager& rm, float deltaTime) 
 		}
 	}
 
-	if (isMoving) { m_anim.Play(1, 2, 0.08f); }
-	else { m_anim.Play(0, 4, 0.15f); }
+	/*if (isMoving) { m_anim.Play(1, 2, 0.08f); }
+	else { m_anim.Play(0, 4, 0.15f); }*/
 }
 
 void Player::Update(float deltatime)
 {
-	m_anim.Update(deltatime, m_sprite.m_srcRect);
+	//m_anim.Update(deltatime, m_sprite.m_srcRect);
 }
