@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "Drawable.h"
 
 Drawable::Drawable(Vector2 size, Color color)

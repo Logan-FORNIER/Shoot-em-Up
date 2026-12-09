@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "player.h"
 
 void Player::PlayerInput(Drawable& form, RenderingManager& rm, float deltaTime) {

@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "Projectile.h"
 
 void Projectile::DamageTarget(Entity* target)

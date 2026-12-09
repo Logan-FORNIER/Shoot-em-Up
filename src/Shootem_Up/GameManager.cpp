@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "GameManager.h"
 
 void GameManager::Initialize(float w, float h, SDL_Renderer* renderer, RenderingManager& rm) {

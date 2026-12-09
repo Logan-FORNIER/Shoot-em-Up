@@ -1,6 +1,9 @@
 #pragma once
 #include <SDL3/SDL.h>
 #include "Vector2.h"
+#include "Movement.h"
+#include "Attack.h"
+
 class Entity
 {
 private:
@@ -10,6 +13,9 @@ private:
 
 	Vector2 m_position;
 	Vector2 m_size;
+
+	Attack* m_attack = nullptr;
+	Movement* m_movement = nullptr;
 
 	SDL_Texture* m_texture = nullptr;
 

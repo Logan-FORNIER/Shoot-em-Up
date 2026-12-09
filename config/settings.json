@@ -17,7 +17,7 @@
             "dependents": [],
             "name": "Shootem_Up",
             "property-lib": false,
-            "property-pch": true,
+            "property-pch": false,
             "property-sdl3": true,
             "property-vcpkg": false,
             "property-window": false

@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "RenderingManager.h"
 
 bool RenderingManager::CreateWindows() {
