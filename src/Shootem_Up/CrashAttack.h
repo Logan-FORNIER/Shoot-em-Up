@@ -1,6 +1,10 @@
 #pragma once
-class CrashAttack
+#include "Attack.h"
+
+class CrashAttack : public Attack
 {
 	
+public:
+	CrashAttack();
 };
 

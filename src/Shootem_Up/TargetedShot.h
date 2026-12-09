@@ -4,6 +4,8 @@
 class TargetedShot : public Attack
 {
 private:
+	TargetedShot();
+
 	Vector2 targetPos;
 	
 };

@@ -1,5 +1,10 @@
 #pragma once
-class Hover
+#include "Movement.h"
+
+class Hover : public Movement
 {
+
+public:
+	Hover();
 };
 

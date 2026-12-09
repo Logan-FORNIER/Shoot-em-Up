@@ -9,9 +9,7 @@ class Entity
 private:
 	int m_maxHealth;
 	int m_currentHealth = m_maxHealth;
-	float m_speed;
-
-	Vector2 m_position;
+	
 	Vector2 m_size;
 
 	Attack* m_attack = nullptr;
@@ -20,15 +18,23 @@ private:
 	SDL_Texture* m_texture = nullptr;
 
 public:
-	Entity(SDL_Renderer* renderer, const char* path, int health, float speed, Vector2 size = {50.f, 50.f}) : m_maxHealth(health), m_speed(speed), m_size(size) {}
+	Entity(SDL_Renderer* renderer, const char* path, int health, float speed,Vector2 position, Vector2 size = {50.f, 50.f}) 
+		: m_maxHealth(health), m_size(size) {}
+
+	virtual ~Entity()
+	{
+		delete m_movement;
+		delete m_attack;
+		if (m_texture) {SDL_DestroyTexture(m_texture); }
+	}
 
 	void TakeDamage(int damage);
 
-	void Move(Vector2 translation);
-
-	Vector2 GetPosition() { return m_position; }
-	Vector2 GetSize() { return m_size; }
-	int GetCurrentHealth() { return m_currentHealth; }
+	Vector2 GetSize() const { return m_size; }
+	int GetCurrentHealth() const { return m_currentHealth; }
+	Movement* GetMovement() const { return m_movement; }
+	Attack* GetAttack() const { return m_attack; }
+	SDL_Texture* GetTexture() const { return m_texture; }
 
 };
 

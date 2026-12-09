@@ -4,9 +4,10 @@
 class Attack
 {
 private:
-	float cooldown;
+	float m_cooldown;
 
 public:
+	Attack(float cooldown) : m_cooldown(cooldown) {}
 	void AimAtTarget(Vector2 targetPos);
 
 };
