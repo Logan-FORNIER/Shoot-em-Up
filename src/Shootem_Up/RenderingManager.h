@@ -24,5 +24,7 @@ public:
     SDL_Window* GetWindow() const { return m_window; }
     float GetWidth() const { return m_width; }
     float GetHeight() const { return m_height; }
+
+    RenderingManager() = default;
 };
 

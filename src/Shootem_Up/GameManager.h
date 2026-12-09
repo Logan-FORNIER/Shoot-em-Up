@@ -1,6 +1,7 @@
 #pragma once
 #include "InputManager.h"
 #include "RenderingManager.h"
+#include "player.h"
 #include "Circle.h"
 
 class GameManager
@@ -8,6 +9,7 @@ class GameManager
 private:
 	Circle m_c1{50};
 	bool isRunning = false;
+	Player pl;
 
 public:
 	GameManager() = default;

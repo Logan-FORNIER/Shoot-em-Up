@@ -20,7 +20,6 @@ public:
 	}
 
 	void Update();
-	void MoveKey(Drawable& form, RenderingManager& rm, float deltaTime);
 	bool IsQuitRequested() const { return m_quitRequested; }
 	bool IsKeyDown(SDL_Scancode scancode) const;
 };

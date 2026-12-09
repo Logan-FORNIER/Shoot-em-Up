@@ -24,7 +24,7 @@ void GameManager::Loop(SDL_Renderer* renderer, RenderingManager& rm) {
 			break;
 		}
 
-		input.MoveKey(m_c1, rm, deltaTime);
+		pl.PlayerInput(m_c1, rm, deltaTime);
 
 		rm.DrawColor();
 		rm.CleanRenderer();
