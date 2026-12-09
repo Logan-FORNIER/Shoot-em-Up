@@ -3,10 +3,7 @@
 
 class Enemy : public Entity
 {
-private:
-	SDL_Texture* m_enemyTexture;
-
 public:
-	Enemy(SDL_Renderer* renderer, const char* path, int health, float speed) : Entity(health, speed) {}
+	Enemy(SDL_Renderer* renderer, const char* path, int health, float speed, Vector2 size) : Entity(renderer, path, health, speed, size) {}
 };
 
