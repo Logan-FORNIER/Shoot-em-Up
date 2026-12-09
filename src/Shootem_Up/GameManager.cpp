@@ -1,14 +1,8 @@
 #include "GameManager.h"
 
 void GameManager::Initialize(float w, float h, SDL_Renderer* renderer, RenderingManager& rm, const Config& config) {
-	SDL_Log("Initialize -> Has PLAYER_SPEED=%d | Has PLAYER_HEALTH=%d",
-		config.Has("PLAYER_SPEED") ? 1 : 0,
-		config.Has("PLAYER_HEALTH") ? 1 : 0);
-
 	float playerSpeed = config.GetFloat("PLAYER_SPEED", 300.0f);
 	int playerHealth = config.GetInt("PLAYER_HEALTH", 100);
-
-	SDL_Log("Initialize -> playerSpeed=%f | playerHealth=%d", playerSpeed, playerHealth);
 
 	m_player = new Player(renderer, "assets/player.png", playerHealth, playerSpeed, { 64.0f, 64.0f });
 
