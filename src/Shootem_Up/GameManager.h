@@ -1,5 +1,6 @@
 #pragma once
 #include "InputManager.h"
+#include "RenderingManager.h"
 #include "Circle.h"
 
 class GameManager
@@ -11,8 +12,8 @@ private:
 public:
 	GameManager() = default;
 
-	void Initialize(float w, float h, SDL_Renderer* renderer);
-	void Loop(SDL_Renderer* renderer);
+	void Initialize(float w, float h, SDL_Renderer* renderer, RenderingManager& rm);
+	void Loop(SDL_Renderer* renderer, RenderingManager& rm);
 	void Shutdown();
 };
 

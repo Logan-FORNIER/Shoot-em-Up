@@ -25,9 +25,6 @@ bool RenderingManager::CreateWindows() {
         return false;
     }
 
-    DrawColor();
-    CleanRenderer();
-
     return true;
 }
 
