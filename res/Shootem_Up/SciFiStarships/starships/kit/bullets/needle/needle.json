@@ -1,0 +1,35 @@
+{
+  "name": "needle",
+  "group": "bullets",
+  "cell": [
+    16,
+    16
+  ],
+  "columns": 4,
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheets": {
+    "default": "needle.png",
+    "orange": "needle_orange.png",
+    "yellow": "needle_yellow.png",
+    "green": "needle_green.png",
+    "cyan": "needle_cyan.png",
+    "blue": "needle_blue.png",
+    "violet": "needle_violet.png",
+    "pink": "needle_pink.png"
+  },
+  "colour": "red",
+  "hit_radius": 1,
+  "orientation": "up"
+}

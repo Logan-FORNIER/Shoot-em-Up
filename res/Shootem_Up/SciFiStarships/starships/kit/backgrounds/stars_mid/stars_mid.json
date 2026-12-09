@@ -1,0 +1,11 @@
+{
+  "name": "stars_mid",
+  "group": "backgrounds",
+  "tile": [
+    512,
+    512
+  ],
+  "seamless": "xy",
+  "parallax": 0.35,
+  "note": "transparent; tiles in both directions (Godot ParallaxLayer motion_mirroring = 512x512)"
+}

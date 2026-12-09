@@ -1,0 +1,29 @@
+{
+  "name": "explosion_small",
+  "group": "explosions",
+  "cell": [
+    24,
+    24
+  ],
+  "columns": 7,
+  "animations": {
+    "explode": {
+      "row": 0,
+      "frames": 7,
+      "frame_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "explosion_small.png"
+  },
+  "radius": 8
+}

@@ -1,0 +1,34 @@
+{
+  "name": "star",
+  "group": "bullets",
+  "cell": [
+    16,
+    16
+  ],
+  "columns": 4,
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheets": {
+    "default": "star.png",
+    "orange": "star_orange.png",
+    "yellow": "star_yellow.png",
+    "green": "star_green.png",
+    "cyan": "star_cyan.png",
+    "blue": "star_blue.png",
+    "violet": "star_violet.png",
+    "pink": "star_pink.png"
+  },
+  "colour": "red",
+  "hit_radius": 3
+}

@@ -1,0 +1,23 @@
+{
+  "name": "panel_score",
+  "group": "hud",
+  "cell": [
+    118,
+    15
+  ],
+  "columns": 1,
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "panel_score.png"
+  },
+  "note": "static HUD piece"
+}

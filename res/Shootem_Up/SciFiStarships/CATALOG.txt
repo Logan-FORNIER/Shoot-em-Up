@@ -1,0 +1,23 @@
+SCI-FI STARSHIPS – COMPLETE COLLECTION  v1.0
+544 pieces (a ship counts 1 + its weapon sprites + its beam)
+
+SOLAR DOMINION
+  ships              8  kestrel
+
+IRON MARAUDERS
+  ships              8  jackal
+
+VOID BROOD
+  ships              8  scout
+
+ASTRAL COVENANT
+  ships              8  glaive
+
+KIT
+  bullets            4  needle, orb_medium, orb_small, star
+  explosions         3  explosion_medium, explosion_small, spark
+  shields            1  shield_bubble
+  pickups            4  coin_gold, gem_score, pickup_shield, pickup_weapon
+  obstacles          1  ast_rock_m
+  backgrounds        4  bg_deep, stars_far, stars_mid, stars_near
+  hud                6  bar_health, crosshair, fill_green, icon_laser, icon_shield, panel_score

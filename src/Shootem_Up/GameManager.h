@@ -1,4 +1,9 @@
 #pragma once
+#include <SDL3/SDL.h>
+
+#include <iostream>
+#include <vector>
+
 #include "InputManager.h"
 #include "RenderingManager.h"
 #include "player.h"
@@ -9,7 +14,7 @@ class GameManager
 private:
 	Circle m_c1{50};
 	bool isRunning = false;
-	Player pl;
+	Player* m_player = nullptr;
 
 public:
 	GameManager() = default;

@@ -1,0 +1,34 @@
+{
+  "name": "orb_small",
+  "group": "bullets",
+  "cell": [
+    16,
+    16
+  ],
+  "columns": 4,
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheets": {
+    "default": "orb_small.png",
+    "orange": "orb_small_orange.png",
+    "yellow": "orb_small_yellow.png",
+    "green": "orb_small_green.png",
+    "cyan": "orb_small_cyan.png",
+    "blue": "orb_small_blue.png",
+    "violet": "orb_small_violet.png",
+    "pink": "orb_small_pink.png"
+  },
+  "colour": "red",
+  "hit_radius": 2
+}

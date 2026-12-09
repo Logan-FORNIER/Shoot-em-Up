@@ -1,0 +1,11 @@
+{
+  "name": "stars_near",
+  "group": "backgrounds",
+  "tile": [
+    512,
+    512
+  ],
+  "seamless": "xy",
+  "parallax": 0.7,
+  "note": "transparent, bright glints and dust, fastest; tiles in both directions (Godot ParallaxLayer motion_mirroring = 512x512)"
+}

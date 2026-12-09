@@ -1,0 +1,22 @@
+{
+  "name": "icon_laser",
+  "group": "hud",
+  "cell": [
+    21,
+    18
+  ],
+  "columns": 1,
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "icon_laser.png"
+  }
+}

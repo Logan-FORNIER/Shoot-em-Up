@@ -1,0 +1,11 @@
+{
+  "name": "stars_far",
+  "group": "backgrounds",
+  "tile": [
+    512,
+    512
+  ],
+  "seamless": "xy",
+  "parallax": 0.15,
+  "note": "opaque base, slowest; tiles in both directions (Godot ParallaxLayer motion_mirroring = 512x512)"
+}
