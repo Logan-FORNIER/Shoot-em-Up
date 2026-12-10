@@ -23,9 +23,14 @@ public:
         m_movement = new Movement(speed, position);
     }
 
-    virtual ~Entity() {}
+    virtual ~Entity()
+    {
+        delete m_movement;
+        delete m_attack;
+    }
 
     void TakeDamage(int damage);
+    void SetAttack(Attack* attack) { delete m_attack; m_attack = attack; }
 
     Vector2 GetSize() const { return m_size; }
     int GetCurrentHealth() const { return m_currentHealth; }

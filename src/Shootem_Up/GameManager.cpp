@@ -3,8 +3,9 @@
 void GameManager::Initialize(float w, float h, SDL_Renderer* renderer, RenderingManager& rm, const Config& config) {
 	float playerSpeed = config.GetFloat("PLAYER_SPEED", 300.0f);
 	int playerHealth = config.GetInt("PLAYER_HEALTH", 100);
-	m_player = new Player(renderer, "../../res/Shootem_Up/SciFiStarships/starships/solar_dominion/ships/kestrel/kestrel_side_blue.png", playerHealth, playerSpeed, { 128.0f, 64.0f });
 
+	m_player = new Player(renderer, "../../res/Shootem_Up/SciFiStarships/starships/solar_dominion/ships/kestrel/kestrel_side_blue.png", playerHealth, playerSpeed, { 128.0f, 64.0f });
+	
 	m_c1.SetPosition({ w / 2.f, h / 2.f }, { 0.5f, 0.5f });
 	m_c1.Draw(renderer);
 
@@ -32,8 +33,30 @@ void GameManager::Loop(SDL_Renderer* renderer, RenderingManager& rm, const Confi
 		m_player->PlayerInput(m_c1, rm, deltaTime);
 		m_player->Update(deltaTime);
 
+		if (input.IsMouseButtonDown(SDL_BUTTON_LEFT)) {
+			Projectile* proj = m_player->TryShoot(renderer);
+			if (proj) {
+				m_projectiles.push_back(proj);
+			}
+		}
+
+		for (size_t i = 0; i < m_projectiles.size(); ) {
+			m_projectiles[i]->Update(deltaTime);
+			if (m_projectiles[i]->IsOutOfBounds(rm.GetWidth(), rm.GetHeight())) {
+				delete m_projectiles[i];
+				m_projectiles.erase(m_projectiles.begin() + i);
+			}
+			else {
+				++i;
+			}
+		}
+
 		rm.DrawColor();
 		rm.CleanRenderer();
+
+		for (Projectile* proj : m_projectiles) {
+			proj->Draw(renderer);
+		}
 
 		m_player->m_sprite.Draw(renderer);
 
@@ -53,4 +76,8 @@ void GameManager::Loop(SDL_Renderer* renderer, RenderingManager& rm, const Confi
 }
 
 void GameManager::Shutdown() {
+	for (Projectile* proj : m_projectiles) {
+		delete proj;
+	}
+	m_projectiles.clear();
 }

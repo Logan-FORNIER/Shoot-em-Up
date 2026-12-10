@@ -56,4 +56,31 @@ void Player::PlayerInput(Drawable& form, RenderingManager& rm, float deltaTime) 
 void Player::Update(float deltatime)
 {
 	m_anim.Update(deltatime, m_sprite.m_srcRect);
+	if (GetAttack()) {
+		GetAttack()->Update(deltatime);
+	}
+}
+
+Projectile* Player::TryShoot(SDL_Renderer* renderer)
+{
+	Shoot* shoot = dynamic_cast<Shoot*>(GetAttack());
+	Movement* movement = GetMovement();
+	if (!shoot || !movement) {
+		return nullptr;
+	}
+
+	Vector2 centerPos = movement->GetPosition();
+	Vector2 spawnPos = {
+		centerPos.x + m_sprite.m_dstRect.w * 0.45f,
+		centerPos.y
+	};
+
+	return shoot->Fire(
+		renderer,
+		"../../res/Shootem_Up/SciFiStarships/starships/kit/bullets/orb_small/orb_small_cyan.png",
+		spawnPos,
+		{ 1.0f, 0.0f },
+		900.0f,
+		10
+	);
 }

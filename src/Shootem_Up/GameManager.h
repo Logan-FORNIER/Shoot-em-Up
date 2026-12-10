@@ -7,15 +7,18 @@
 #include "InputManager.h"
 #include "Config.h"
 #include "RenderingManager.h"
+#include "Projectile.h"
 #include "player.h"
 #include "Circle.h"
 
 class GameManager
 {
 private:
-	Circle m_c1{50};
+	Circle m_c1{ 50 };
+	Circle m_c2{ 30 };
 	bool isRunning = false;
 	Player* m_player = nullptr;
+	std::vector<Projectile*> m_projectiles;
 
 public:
 	GameManager() = default;

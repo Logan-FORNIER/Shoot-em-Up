@@ -5,6 +5,7 @@
 #include "InputManager.h"
 #include "Sprite.h"
 #include "Animation.h"
+#include "Shoot.h"
 
 class Player : public Entity
 {
@@ -19,9 +20,11 @@ public:
 		m_anim.frameWidth = 96.0f;
 		m_anim.frameHeight = 48.0f;
 		m_anim.Play(0, 4, 0.15f);
+		SetAttack(new Shoot(0.2f));
 	}
 
 	void PlayerInput(Drawable& form, RenderingManager& rm, float deltaTime);
 	void Update(float deltatime);
+	Projectile* TryShoot(SDL_Renderer* renderer);
 };
 
