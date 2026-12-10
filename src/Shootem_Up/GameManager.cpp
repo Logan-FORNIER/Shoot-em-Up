@@ -2,8 +2,7 @@
 #include "InputManager.h"
 #include <SDL3/SDL.h>
 
-void GameManager::Initialize(RenderingManager& rm, const Config& config)
-{
+void GameManager::Initialize(RenderingManager& rm, const Config& config) {
 	Vector2 center = { rm.GetWidth() * 0.5f, rm.GetHeight() * 0.5f };
 	m_player = std::make_unique<Player>(rm.GetRenderer(), config, center);
 
@@ -12,8 +11,7 @@ void GameManager::Initialize(RenderingManager& rm, const Config& config)
 	m_isRunning = true;
 }
 
-void GameManager::Run(RenderingManager& rm, const Config& config)
-{
+void GameManager::Run(RenderingManager& rm, const Config& config) {
 	int msTarget = config.GetInt("MS_TARGET", 16);
 	float deltaTime = msTarget / 1000.0f;
 	InputManager& input = InputManager::Instance();
@@ -30,12 +28,12 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 		}
 
 		// 2. Mise a jour
-		m_player->HandleInput(rm.GetWidth(), rm.GetHeight(), deltaTime);
+		m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
 		m_player->Update(deltaTime);
 		m_enemy->Update(deltaTime);
 
 		if (input.IsMouseButtonDown(SDL_BUTTON_LEFT)) {
-			if (auto proj = m_player->TryShoot(renderer)) {
+			if (std::unique_ptr<Projectile> proj = m_player->TryShoot(renderer)) {
 				m_projectiles.push_back(std::move(proj));
 			}
 		}
@@ -53,7 +51,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 		// 3. Rendu
 		rm.Clear();
 		m_enemy->Draw(renderer);
-		for (const auto& proj : m_projectiles) {
+		for (const std::unique_ptr<Projectile>& proj : m_projectiles) {
 			proj->Draw(renderer);
 		}
 		m_player->Draw(renderer);

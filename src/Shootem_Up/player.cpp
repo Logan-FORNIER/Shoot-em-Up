@@ -24,8 +24,7 @@ Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos)
 	m_anim.Play(0, 4, 0.15f);
 }
 
-void Player::HandleInput(float screenWidth, float screenHeight, float deltaTime)
-{
+void Player::Input(float screenWidth, float screenHeight, float deltaTime) {
 	InputManager& input = InputManager::Instance();
 	Vector2 direction = { 0.0f, 0.0f };
 
@@ -46,16 +45,14 @@ void Player::HandleInput(float screenWidth, float screenHeight, float deltaTime)
 	}
 }
 
-void Player::Update(float deltaTime)
-{
+void Player::Update(float deltaTime) {
 	if (m_shootTimer > 0.0f) {
 		m_shootTimer = std::max(0.0f, m_shootTimer - deltaTime);
 	}
 	Entity::Update(deltaTime);
 }
 
-std::unique_ptr<Projectile> Player::TryShoot(SDL_Renderer* renderer)
-{
+std::unique_ptr<Projectile> Player::TryShoot(SDL_Renderer* renderer) {
 	if (m_shootTimer > 0.0f) {
 		return nullptr;
 	}

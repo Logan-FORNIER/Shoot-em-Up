@@ -19,7 +19,7 @@ private:
 public:
 	Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos);
 
-	void HandleInput(float screenWidth, float screenHeight, float deltaTime);
+	void Input(float screenWidth, float screenHeight, float deltaTime);
 	void Update(float deltaTime) override;
 	std::unique_ptr<Projectile> TryShoot(SDL_Renderer* renderer);
 };

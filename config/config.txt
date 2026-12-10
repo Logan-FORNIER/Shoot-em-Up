@@ -25,3 +25,5 @@ ENEMY_WIDTH = 100.f
 ENEMY_HEIGHT = 60.f
 ENEMY_HITBOX_RADIUS = 25.f
 ENEMY_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/ships/jackal/jackal_side.png
+
+# Enemy Projectile
