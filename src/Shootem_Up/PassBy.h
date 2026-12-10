@@ -4,5 +4,8 @@
 class PassBy : public Movement
 {
 public:
-	PassBy();
+    PassBy();
+    PassBy(float speed, Vector2 position);
+
+    void Move(float deltaTime, Vector2 direction = {}) override;
 };
