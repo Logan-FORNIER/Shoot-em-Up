@@ -17,11 +17,8 @@ struct Vector2
 
 	bool operator==(const Vector2& v) const { return x == v.x && y == v.y; }
 	bool operator!=(const Vector2& v) const { return !(*this == v); }
-	bool operator<(const Vector2& v) const { return x < v.x && y < v.y; }
-	bool operator>(const Vector2& v) const { return x > v.x && y > v.y; }
-	bool operator<=(const Vector2& v) const { return x <= v.x && y <= v.y; }
-	bool operator>=(const Vector2& v) const { return x >= v.x && y >= v.y; }
 
-	float GetDistance() const;
+	float Length() const;
+	Vector2 Normalized() const;
 	static float Dot(const Vector2& v1, const Vector2& v2);
 };

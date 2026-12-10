@@ -1,86 +1,79 @@
 #include "player.h"
+#include "InputManager.h"
+#include <algorithm>
 
-void Player::PlayerInput(Drawable& form, RenderingManager& rm, float deltaTime) {
+Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos)
+	: Entity(
+		renderer,
+		config.GetString("PLAYER_SPRITE_PATH", "").c_str(),
+		startPos,
+		{ config.GetFloat("PLAYER_WIDTH", 128.0f), config.GetFloat("PLAYER_HEIGHT", 64.0f) },
+		config.GetFloat("PLAYER_SPEED", 600.0f),
+		config.GetInt("PLAYER_HEALTH", 100),
+		config.GetFloat("PLAYER_HITBOX_RADIUS", 50.0f)
+	),
+	m_shootCooldown(config.GetFloat("PLAYER_SHOOT_COOLDOWN", 0.2f)),
+	m_projectilePath(config.GetString("PLAYER_PROJECTILE_1", "")),
+	m_projectileSpeed(config.GetFloat("PLAYER_PROJECTILE_1_SPEED", 900.0f)),
+	m_projectileDamage(config.GetInt("PLAYER_PROJECTILE_1_DAMAGE", 10)),
+	m_projectileSize({ config.GetFloat("PLAYER_PROJECTILE_1_SIZE", 24.0f), config.GetFloat("PLAYER_PROJECTILE_1_SIZE", 24.0f) })
+{
+	m_sprite.m_srcRect = { 0.0f, 0.0f, 96.0f, 48.0f };
+	m_anim.frameWidth = 96.0f;
+	m_anim.frameHeight = 48.0f;
+	m_anim.Play(0, 4, 0.15f);
+}
+
+void Player::HandleInput(float screenWidth, float screenHeight, float deltaTime)
+{
 	InputManager& input = InputManager::Instance();
-	Movement* movement = GetMovement();
-	if (!movement) {
-		return;
-	}
-
-	movement->SetPosition(form.GetPosition({ 0.5f, 0.5f }));
-
-	bool isMoving = false;
 	Vector2 direction = { 0.0f, 0.0f };
 
-	input.Update();
-	if (input.IsKeyDown(SDL_SCANCODE_W)) {
-		if (form.GetPosition({ 0.5f, 0.0f }).y > 0.0f) {
-			direction.y -= 1.0f;
-			isMoving = true;
-		}
-	}
-	if (input.IsKeyDown(SDL_SCANCODE_A)) {
-		if (form.GetPosition({ 0.0f, 0.5f }).x > 0.0f) {
-			direction.x -= 1.0f;
-			isMoving = true;
-		}
-	}
-	if (input.IsKeyDown(SDL_SCANCODE_S)) {
-		if (form.GetPosition({ 0.5f, 1.0f }).y < rm.GetHeight()) {
-			direction.y += 1.0f;
-			isMoving = true;
-		}
-	}
-	if (input.IsKeyDown(SDL_SCANCODE_D)) {
-		if (form.GetPosition({ 1.0f, 0.5f }).x < rm.GetWidth()) {
-			direction.x += 1.0f;
-			isMoving = true;
-		}
-	}
+	if (input.IsKeyDown(SDL_SCANCODE_W)) { direction.y -= 1.0f; }
+	if (input.IsKeyDown(SDL_SCANCODE_S)) { direction.y += 1.0f; }
+	if (input.IsKeyDown(SDL_SCANCODE_A)) { direction.x -= 1.0f; }
+	if (input.IsKeyDown(SDL_SCANCODE_D)) { direction.x += 1.0f; }
 
+	bool isMoving = (direction.x != 0.0f || direction.y != 0.0f);
 	if (isMoving) {
-		movement->Move(deltaTime, direction);
-		form.SetPosition(movement->GetPosition(), { 0.5f, 0.5f });
+		Move(direction.Normalized(), deltaTime);
+		m_position.x = std::clamp(m_position.x, m_radius, screenWidth - m_radius);
+		m_position.y = std::clamp(m_position.y, m_radius, screenHeight - m_radius);
+		m_anim.Play(1, 4, 0.08f);
 	}
-
-	Vector2 centerPos = movement->GetPosition();
-	m_sprite.SetPosition({
-		centerPos.x - m_sprite.m_dstRect.w * 0.5f,
-		centerPos.y - m_sprite.m_dstRect.h * 0.5f
-	});
-
-	if (isMoving) { m_anim.Play(1, 4, 0.08f); }
-	else { m_anim.Play(0, 4, 0.15f); }
-}
-
-void Player::Update(float deltatime)
-{
-	m_anim.Update(deltatime, m_sprite.m_srcRect);
-	if (GetAttack()) {
-		GetAttack()->Update(deltatime);
+	else {
+		m_anim.Play(0, 4, 0.15f);
 	}
 }
 
-Projectile* Player::TryShoot(SDL_Renderer* renderer)
+void Player::Update(float deltaTime)
 {
-	Shoot* shoot = dynamic_cast<Shoot*>(GetAttack());
-	Movement* movement = GetMovement();
-	if (!shoot || !movement) {
+	if (m_shootTimer > 0.0f) {
+		m_shootTimer = std::max(0.0f, m_shootTimer - deltaTime);
+	}
+	Entity::Update(deltaTime);
+}
+
+std::unique_ptr<Projectile> Player::TryShoot(SDL_Renderer* renderer)
+{
+	if (m_shootTimer > 0.0f) {
 		return nullptr;
 	}
 
-	Vector2 centerPos = movement->GetPosition();
+	m_shootTimer = m_shootCooldown;
+
 	Vector2 spawnPos = {
-		centerPos.x + m_sprite.m_dstRect.w * 0.45f,
-		centerPos.y
+		m_position.x + m_size.x * 0.45f,
+		m_position.y
 	};
 
-	return shoot->Fire(
+	return std::make_unique<Projectile>(
 		renderer,
-		"../../res/Shootem_Up/SciFiStarships/starships/kit/bullets/orb_small/orb_small_cyan.png",
+		m_projectilePath.c_str(),
 		spawnPos,
-		{ 1.0f, 0.0f },
-		900.0f,
-		10
+		Vector2{ 1.0f, 0.0f },
+		m_projectileSpeed,
+		m_projectileDamage,
+		m_projectileSize
 	);
 }

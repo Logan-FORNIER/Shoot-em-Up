@@ -1,8 +1,5 @@
 #pragma once
 #include <SDL3/SDL.h>
-
-#include "Drawable.h"
-#include "RenderingManager.h"
 #include "Vector2.h"
 
 class InputManager
@@ -15,8 +12,8 @@ private:
 	bool m_mouseButtonsDown[MOUSE_BUTTON_COUNT] = {};
 	Vector2 m_mousePosition = { 0.0f, 0.0f };
 
-	InputManager() {}
-	~InputManager() {}
+	InputManager() = default;
+	~InputManager() = default;
 
 public:
 	static InputManager& Instance() {
@@ -30,4 +27,3 @@ public:
 	bool IsMouseButtonDown(Uint8 button) const;
 	Vector2 GetMousePosition() const { return m_mousePosition; }
 };
-
