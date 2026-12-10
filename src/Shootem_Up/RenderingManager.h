@@ -1,8 +1,7 @@
 #pragma once
 #include <SDL3/SDL.h>
 
-class RenderingManager
-{
+class RenderingManager {
 private:
 	SDL_Window* m_window = nullptr;
 	SDL_Renderer* m_renderer = nullptr;
@@ -13,7 +12,7 @@ public:
 	RenderingManager() = default;
 	~RenderingManager();
 
-	bool Init(const char* title = "Shootem Up");
+	bool Init();
 	void Clear();
 	void Present() { SDL_RenderPresent(m_renderer); }
 	void Shutdown();

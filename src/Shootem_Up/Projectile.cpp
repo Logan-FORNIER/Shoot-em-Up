@@ -22,14 +22,19 @@ Projectile::Projectile(
 void Projectile::Update(float deltaTime)
 {
 	Move(m_direction, deltaTime);
-	Entity::Update(deltaTime);
+	Entity::Update(deltaTime); // Fait la mise a jour commun a tout les entités
 }
 
-bool Projectile::IsOutOfBounds(float width, float height) const
+bool Projectile::IsOutOfScreen(float width, float height) const
 {
-	constexpr float margin = 50.0f;
-	return m_position.x < -margin || m_position.x > width + margin ||
-		m_position.y < -margin || m_position.y > height + margin;
+	constexpr float margin = 50.0f; // Marge des bords extérieurs
+
+	if (m_position.x < -margin || m_position.x > width + margin || m_position.y < -margin || m_position.y > height + margin) { // Vérification si le projectiles est bien en dehors de l'écran avec une marge de 50 px pour être sur
+		return true;
+	}
+	else {
+		return false;
+	}
 }
 
 void Projectile::DamageTarget(Entity& target) const

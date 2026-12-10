@@ -6,6 +6,9 @@ void GameManager::Initialize(RenderingManager& rm, const Config& config)
 {
 	Vector2 center = { rm.GetWidth() * 0.5f, rm.GetHeight() * 0.5f };
 	m_player = std::make_unique<Player>(rm.GetRenderer(), config, center);
+
+	Vector2 enemyPos = { rm.GetWidth() * 0.75f, rm.GetHeight() * 0.5f };
+	m_enemy = std::make_unique<Enemy>(rm.GetRenderer(), config, enemyPos);
 	m_isRunning = true;
 }
 
@@ -29,6 +32,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 		// 2. Mise a jour
 		m_player->HandleInput(rm.GetWidth(), rm.GetHeight(), deltaTime);
 		m_player->Update(deltaTime);
+		m_enemy->Update(deltaTime);
 
 		if (input.IsMouseButtonDown(SDL_BUTTON_LEFT)) {
 			if (auto proj = m_player->TryShoot(renderer)) {
@@ -38,7 +42,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 
 		for (size_t i = 0; i < m_projectiles.size(); ) {
 			m_projectiles[i]->Update(deltaTime);
-			if (m_projectiles[i]->IsOutOfBounds(rm.GetWidth(), rm.GetHeight())) {
+			if (m_projectiles[i]->IsOutOfScreen(rm.GetWidth(), rm.GetHeight())) {
 				m_projectiles.erase(m_projectiles.begin() + i);
 			}
 			else {
@@ -48,6 +52,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 
 		// 3. Rendu
 		rm.Clear();
+		m_enemy->Draw(renderer);
 		for (const auto& proj : m_projectiles) {
 			proj->Draw(renderer);
 		}

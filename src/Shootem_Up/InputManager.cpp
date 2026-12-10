@@ -3,19 +3,19 @@
 void InputManager::Update() {
     SDL_Event event;
     while (SDL_PollEvent(&event)) {
-        if (event.type == SDL_EVENT_QUIT)
+        if (event.type == SDL_EVENT_QUIT) // Si ont veut quitter alors ont passe la var quitRequested a true
             m_quitRequested = true;
 
-        if (event.type == SDL_EVENT_KEY_DOWN)
+        if (event.type == SDL_EVENT_KEY_DOWN) // Enregistre l'appui d'une touche dans le tableau d'état
             m_keysDown[event.key.scancode] = true;
 
-        if (event.type == SDL_EVENT_KEY_UP)
+        if (event.type == SDL_EVENT_KEY_UP) // Désenregistre l'appue d'une touche dans le tableau d'état
             m_keysDown[event.key.scancode] = false;
 
-        if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
-            if (event.button.button < MOUSE_BUTTON_COUNT)
-                m_mouseButtonsDown[event.button.button] = true;
-            m_mousePosition = { event.button.x, event.button.y };
+        if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) { 
+            if (event.button.button < MOUSE_BUTTON_COUNT) 
+                m_mouseButtonsDown[event.button.button] = true; // Enregistre l'appuie de la soursi dans le tableau
+            m_mousePosition = { event.button.x, event.button.y }; // Ont enregistre la position de la souris
         }
 
         if (event.type == SDL_EVENT_MOUSE_BUTTON_UP) {

@@ -1,8 +1,7 @@
 #pragma once
 #include "Entity.h"
 
-class Projectile : public Entity
-{
+class Projectile : public Entity {
 private:
 	Vector2 m_direction;
 	int m_damage;
@@ -19,6 +18,6 @@ public:
 	);
 
 	void Update(float deltaTime) override;
-	bool IsOutOfBounds(float width, float height) const;
+	bool IsOutOfScreen(float width, float height) const;
 	void DamageTarget(Entity& target) const;
 };

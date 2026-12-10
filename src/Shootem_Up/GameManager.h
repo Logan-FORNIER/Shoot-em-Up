@@ -6,6 +6,7 @@
 #include "RenderingManager.h"
 #include "player.h"
 #include "Projectile.h"
+#include "Enemy.h"
 
 class GameManager
 {
@@ -13,6 +14,7 @@ private:
 	bool m_isRunning = false;
 	std::unique_ptr<Player> m_player;
 	std::vector<std::unique_ptr<Projectile>> m_projectiles;
+	std::unique_ptr<Enemy> m_enemy;
 
 public:
 	GameManager() = default;

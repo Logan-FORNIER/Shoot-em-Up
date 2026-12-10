@@ -7,22 +7,22 @@
 
 int main(int argc, char* argv[])
 {
+	// Charge la Config
 	Config config;
 	if (!config.Load("../../config/config.txt")) {
 		SDL_Log("Config non chargee, utilisation des valeurs par defaut.");
 	}
 
+	// Création de la fenetre SDL
 	RenderingManager rm;
-	if (!rm.Init("Shootem Up")) {
-		return 1;
-	}
+	rm.Init();
 
-	{
-		GameManager gm;
-		gm.Initialize(rm, config);
-		gm.Run(rm, config);
-	}
+	// Lance le jeu
+	GameManager gm;
+	gm.Initialize(rm, config);
+	gm.Run(rm, config);
 
+	// Fermeture du jeu
 	rm.Shutdown();
 	SDL_Quit();
 	return 0;

@@ -5,7 +5,7 @@ RenderingManager::~RenderingManager()
 	Shutdown();
 }
 
-bool RenderingManager::Init(const char* title)
+bool RenderingManager::Init()
 {
 	if (!SDL_Init(SDL_INIT_VIDEO)) {
 		SDL_Log("Initialisation SDL impossible : %s", SDL_GetError());
@@ -23,7 +23,7 @@ bool RenderingManager::Init(const char* title)
 	m_width = static_cast<float>(mode->w);
 	m_height = static_cast<float>(mode->h);
 
-	if (!SDL_CreateWindowAndRenderer(title, mode->w, mode->h, 0, &m_window, &m_renderer)) {
+	if (!SDL_CreateWindowAndRenderer("ShootEm Up", mode->w, mode->h, 0, &m_window, &m_renderer)) {
 		SDL_Log("Creation fenetre/renderer impossible : %s", SDL_GetError());
 		SDL_Quit();
 		return false;
