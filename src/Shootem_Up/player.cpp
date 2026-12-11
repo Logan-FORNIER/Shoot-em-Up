@@ -71,6 +71,7 @@ std::unique_ptr<Projectile> Player::TryShoot(SDL_Renderer* renderer) {
 		Vector2{ 1.0f, 0.0f },
 		m_projectileSpeed,
 		m_projectileDamage,
-		m_projectileSize
+		m_projectileSize,
+		true
 	);
 }

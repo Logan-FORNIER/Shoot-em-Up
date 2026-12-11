@@ -7,11 +7,13 @@ Projectile::Projectile(
 	Vector2 direction,
 	float speed,
 	int damage,
-	Vector2 size
+	Vector2 size,
+	bool isFromPlayer
 )
 	: Entity(renderer, spritePath, position, size, speed, 1, size.x * 0.5f),
 	m_direction(direction.Normalized()),
-	m_damage(damage)
+	m_damage(damage),
+	m_isFromPlayer(isFromPlayer)
 {
 	m_sprite.m_srcRect = { 0.0f, 0.0f, 16.0f, 16.0f };
 	m_anim.frameWidth = 16.0f;

@@ -14,6 +14,8 @@ protected:
 	int m_maxHealth;
 	int m_currentHealth;
 
+	SDL_FlipMode m_flip = SDL_FLIP_NONE;
+
 	Sprite m_sprite;
 	Animation m_anim;
 

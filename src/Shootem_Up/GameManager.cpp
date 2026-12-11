@@ -26,32 +26,67 @@ void GameManager::Run(RenderingManager& rm, const Config& config) {
 			break;
 		}
 
-		m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
-		m_player->Update(deltaTime);
-		m_enemy->Update(deltaTime);
+		if (m_player && !m_player->IsDead()) {
+			m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
+			m_player->Update(deltaTime);
+		}
 
-		if (input.IsMouseButtonDown(SDL_BUTTON_LEFT)) {
-			if (std::unique_ptr<Projectile> proj = m_player->TryShoot(renderer)) {
-				m_projectiles.push_back(std::move(proj));
+		if (m_enemy && !m_enemy->IsDead()) {
+			m_enemy->Update(deltaTime);
+			if (m_player && !m_player->IsDead()) {
+				if (std::unique_ptr<Projectile>proj = m_enemy->TryShoot(renderer)) {
+					m_projectiles.push_back(std::move(proj));
+				}
+			}
+		}
+
+		if (m_player && !m_player->IsDead()) {
+			if (input.IsMouseButtonDown(SDL_BUTTON_LEFT)) {
+				if (std::unique_ptr<Projectile> proj = m_player->TryShoot(renderer)) {
+					m_projectiles.push_back(std::move(proj));
+				}
 			}
 		}
 
 		for (size_t i = 0; i < m_projectiles.size(); ) {
 			m_projectiles[i]->Update(deltaTime);
-			if (m_projectiles[i]->IsOutOfScreen(rm.GetWidth(), rm.GetHeight())) {
+
+			bool hit = false;
+			if (m_projectiles[i]->IsFromPlayer()) {
+				if (m_enemy && !m_enemy->IsDead() && m_projectiles[i]->Intersects(*m_enemy)) {
+					m_projectiles[i]->DamageTarget(*m_enemy);
+					hit = true;
+				}
+			}
+			else {
+				if (m_player && !m_player->IsDead() && m_projectiles[i]->Intersects(*m_player)) {
+					m_projectiles[i]->DamageTarget(*m_player);
+					hit = true;
+				}
+			}
+
+			if (hit || m_projectiles[i]->IsOutOfScreen(rm.GetWidth(), rm.GetHeight())) {
 				m_projectiles.erase(m_projectiles.begin() + i);
 			}
 			else {
-				++i;
+				i++;
 			}
 		}
-
+		
 		rm.Clear();
-		m_enemy->Draw(renderer);
+
+		if (m_enemy && !m_enemy->IsDead()) {
+			m_enemy->Draw(renderer);
+		}
+		
 		for (const std::unique_ptr<Projectile>& proj : m_projectiles) {
 			proj->Draw(renderer);
 		}
-		m_player->Draw(renderer);
+
+		if (m_player && !m_player->IsDead()) {
+			m_player->Draw(renderer);
+		}
+
 		rm.Present();
 
 		Uint64 elapsed = SDL_GetTicks() - start;

@@ -17,18 +17,18 @@ Entity::Entity(
 	m_currentHealth(health),
 	m_sprite(renderer, spritePath, size)
 {
-	m_sprite.SetCenteredPosition(m_position);
+	m_sprite.SetPosition(m_position);
 }
 
 void Entity::Update(float deltaTime)
 {
 	m_anim.Update(deltaTime, m_sprite.m_srcRect);
-	m_sprite.SetCenteredPosition(m_position);
+	m_sprite.SetPosition(m_position);
 }
 
 void Entity::Draw(SDL_Renderer* renderer) const
 {
-	m_sprite.Draw(renderer);
+	m_sprite.Draw(renderer, m_flip);
 }
 
 void Entity::Move(Vector2 direction, float deltaTime)
