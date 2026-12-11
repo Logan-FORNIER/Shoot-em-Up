@@ -30,7 +30,7 @@ void Sprite::SetPosition(Vector2 newPos)
 	m_dstRect.y = newPos.y;
 }
 
-void Sprite::Draw(SDL_Renderer* renderer, SDL_FlipMode flip)
+void Sprite::Draw(SDL_Renderer* renderer, SDL_FlipMode flip) const
 {
 	if (!m_sprite) { return; }
 

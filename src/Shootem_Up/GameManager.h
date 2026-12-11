@@ -1,30 +1,24 @@
 #pragma once
-#include <SDL3/SDL.h>
-
-#include <iostream>
+#include <memory>
 #include <vector>
 
-#include "InputManager.h"
 #include "Config.h"
 #include "RenderingManager.h"
-#include "Projectile.h"
 #include "player.h"
-#include "Circle.h"
+#include "Projectile.h"
+#include "Enemy.h"
 
 class GameManager
 {
 private:
-	Circle m_c1{ 50 };
-	Circle m_c2{ 30 };
-	bool isRunning = false;
-	Player* m_player = nullptr;
-	std::vector<Projectile*> m_projectiles;
+	bool m_isRunning = false;
+	std::unique_ptr<Player> m_player;
+	std::vector<std::unique_ptr<Projectile>> m_projectiles;
+	std::unique_ptr<Enemy> m_enemy;
 
 public:
 	GameManager() = default;
 
-	void Initialize(float w, float h, SDL_Renderer* renderer, RenderingManager& rm, const Config& config);
-	void Loop(SDL_Renderer* renderer, RenderingManager& rm, const Config& config);
-	void Shutdown();
+	void Initialize(RenderingManager& rm, const Config& config);
+	void Run(RenderingManager& rm, const Config& config);
 };
-

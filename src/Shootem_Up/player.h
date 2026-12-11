@@ -1,30 +1,25 @@
 #pragma once
+#include <memory>
+#include <string>
 #include "Entity.h"
-#include "Drawable.h"
-#include "RenderingManager.h"
-#include "InputManager.h"
-#include "Sprite.h"
-#include "Animation.h"
-#include "Shoot.h"
+#include "Config.h"
+#include "Projectile.h"
 
 class Player : public Entity
 {
+private:
+	float m_shootCooldown;
+	float m_shootTimer = 0.0f;
+
+	std::string m_projectilePath;
+	float m_projectileSpeed;
+	int m_projectileDamage;
+	Vector2 m_projectileSize;
+
 public:
-	Sprite m_sprite;
-	Animation m_anim;
+	Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos);
 
-	Player(SDL_Renderer* renderer, const char* path, int health, float speed, Vector2 size)
-		: Entity(renderer, path, health, speed, size),
-		m_sprite(renderer, path, size)
-	{
-		m_anim.frameWidth = 96.0f;
-		m_anim.frameHeight = 48.0f;
-		m_anim.Play(0, 4, 0.15f);
-		SetAttack(new Shoot(0.2f));
-	}
-
-	void PlayerInput(Drawable& form, RenderingManager& rm, float deltaTime);
-	void Update(float deltatime);
-	Projectile* TryShoot(SDL_Renderer* renderer);
+	void Input(float screenWidth, float screenHeight, float deltaTime);
+	void Update(float deltaTime) override;
+	std::unique_ptr<Projectile> TryShoot(SDL_Renderer* renderer);
 };
-

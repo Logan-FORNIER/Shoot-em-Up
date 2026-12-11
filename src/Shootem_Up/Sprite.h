@@ -14,5 +14,5 @@ public:
 	~Sprite();
 
 	void SetPosition(Vector2 newPos);
-	void Draw(SDL_Renderer* renderer, SDL_FlipMode flip = SDL_FLIP_NONE);
+	void Draw(SDL_Renderer* renderer, SDL_FlipMode flip = SDL_FLIP_NONE) const;
 };

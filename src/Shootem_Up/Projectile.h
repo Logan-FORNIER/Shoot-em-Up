@@ -1,22 +1,26 @@
 #pragma once
 #include "Entity.h"
-#include "Sprite.h"
-#include "Animation.h"
 
-class Projectile : public Entity
-{
+class Projectile : public Entity {
 private:
-	int m_damage;
-	float m_projectileSpeed;
 	Vector2 m_direction;
-	Sprite m_sprite;
-	Animation m_anim;
+	int m_damage;
+	bool m_isFromPlayer;
 
 public:
-	Projectile(SDL_Renderer* renderer, const char* path, Vector2 position, Vector2 direction, float speed, int damage = 10, Vector2 size = { 24.0f, 24.0f });
+	Projectile(
+		SDL_Renderer* renderer,
+		const char* spritePath,
+		Vector2 position,
+		Vector2 direction,
+		float speed,
+		int damage = 10,
+		Vector2 size = { 24.0f, 24.0f },
+		bool isFromPlayer = true
+	);
 
-	void Update(float deltaTime);
-	void Draw(SDL_Renderer* renderer);
-	bool IsOutOfBounds(float width, float height) const;
-	void DamageTarget(Entity* target);
+	void Update(float deltaTime) override;
+	bool IsOutOfScreen(float width, float height) const;
+	void DamageTarget(Entity& target) const;
+	bool IsFromPlayer() const { return m_isFromPlayer; }
 };

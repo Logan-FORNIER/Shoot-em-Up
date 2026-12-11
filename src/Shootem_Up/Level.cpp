@@ -25,7 +25,7 @@ Level::Level(std::istream& input)
 		if (m_columns.empty()) { m_columns.resize(line.size()); }
 		else if (line.size() != m_columns.size()) { throw std::invalid_argument("Invalid level row width"); }
 
-		for (std::size_t i = 0; i < line.size()-1; i++)
+		for (std::size_t i = 0; i < line.size() - 1; i++)
 		{
 			m_columns[i].push_back(CharToTile(line[i]));
 		}

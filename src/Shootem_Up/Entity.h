@@ -1,40 +1,46 @@
 #pragma once
 #include <SDL3/SDL.h>
 #include "Vector2.h"
-#include "Movement.h"
-#include "Attack.h"
+#include "Sprite.h"
+#include "Animation.h"
 
-class Entity {
-private:
-    int m_maxHealth;
-    int m_currentHealth;
-    Vector2 m_size;
+class Entity
+{
+protected:
+	Vector2 m_position;
+	Vector2 m_size;
+	float m_speed;
+	float m_radius;
+	int m_maxHealth;
+	int m_currentHealth;
 
-    Attack* m_attack = nullptr;
-    Movement* m_movement = nullptr;
-    SDL_Texture* m_texture = nullptr;
+	SDL_FlipMode m_flip = SDL_FLIP_NONE;
+
+	Sprite m_sprite;
+	Animation m_anim;
 
 public:
-    Entity(SDL_Renderer* renderer, const char* path, int health, float speed, Vector2 position, Vector2 size = { 50.f, 50.f })
-        : m_maxHealth(health), m_currentHealth(health), m_size(size)
-    {
-        (void)renderer;
-        (void)path;
-        m_movement = new Movement(speed, position);
-    }
+	Entity(
+		SDL_Renderer* renderer,
+		const char* spritePath,
+		Vector2 position,
+		Vector2 size,
+		float speed,
+		int health,
+		float radius
+	);
+	virtual ~Entity() = default;
 
-    virtual ~Entity()
-    {
-        delete m_movement;
-        delete m_attack;
-    }
+	virtual void Update(float deltaTime);
+	virtual void Draw(SDL_Renderer* renderer) const;
 
-    void TakeDamage(int damage);
-    void SetAttack(Attack* attack) { delete m_attack; m_attack = attack; }
+	void Move(Vector2 direction, float deltaTime);
+	void TakeDamage(int damage);
+	bool Intersects(const Entity& other) const;
 
-    Vector2 GetSize() const { return m_size; }
-    int GetCurrentHealth() const { return m_currentHealth; }
-    Movement* GetMovement() const { return m_movement; }
-    Attack* GetAttack() const { return m_attack; }
-    SDL_Texture* GetTexture() const { return m_texture; }
+	bool IsDead() const { return m_currentHealth <= 0; }
+	Vector2 GetPosition() const { return m_position; }
+	Vector2 GetSize() const { return m_size; }
+	float GetRadius() const { return m_radius; }
+	int GetCurrentHealth() const { return m_currentHealth; }
 };

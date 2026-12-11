@@ -4,4 +4,32 @@ MS_TARGET = 16
 
 PLAYER_HEALTH = 100
 PLAYER_SPEED = 600.f
-PLAYER_SPRITE_PATH = ../../../../res/Shootem_Up/SciFiStarships/starships/solar_dominion/ships/kestrel/kestrel_side_blue.png
+PLAYER_WIDTH = 128.f
+PLAYER_HEIGHT = 64.f
+PLAYER_HITBOX_RADIUS = 70.f
+PLAYER_SHOOT_COOLDOWN = 0.3f
+PLAYER_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/solar_dominion/ships/kestrel/kestrel_side_blue.png
+
+# Player Projectile
+
+PLAYER_PROJECTILE_1 = ../../res/Shootem_Up/SciFiStarships/starships/kit/bullets/orb_small/orb_small_cyan.png
+PLAYER_PROJECTILE_1_SPEED = 900.f
+PLAYER_PROJECTILE_1_DAMAGE = 10
+PLAYER_PROJECTILE_1_SIZE = 24.f
+
+
+# Enemy
+
+ENEMY_HEALTH = 30
+ENEMY_WIDTH = 100.f
+ENEMY_HEIGHT = 60.f
+ENEMY_HITBOX_RADIUS = 25.f
+ENEMY_SHOOT_COOLDOWN = 1.f
+ENEMY_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/ships/jackal/jackal_side.png
+
+# Enemy Projectile
+
+ENEMY_PROJECTILE_1 = ../../res/Shootem_Up/SciFiStarships/starships/kit/bullets/orb_small/orb_small_orange.png
+ENEMY_PROJECTILE_1_SPEED = 700.f
+ENEMY_PROJECTILE_1_DAMAGE = 35.f
+ENEMY_PROJECTILE_1_SIZE = 24.f

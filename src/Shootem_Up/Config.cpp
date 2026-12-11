@@ -4,8 +4,7 @@
 #include <fstream>
 #include <SDL3/SDL.h>
 
-std::string Config::Trim(const std::string& str)
-{
+std::string Config::Delete_Space(const std::string& str) {
     size_t start = 0;
     while (start < str.size() && std::isspace(static_cast<unsigned char>(str[start]))) {
         ++start;
@@ -56,7 +55,7 @@ bool Config::Load(const std::string& filepath)
             line = line.substr(0, commentPos);
         }
 
-        std::string trimmed = Trim(line);
+        std::string trimmed = Delete_Space(line);
         if (trimmed.empty()) {
             continue;
         }
@@ -66,8 +65,8 @@ bool Config::Load(const std::string& filepath)
             continue;
         }
 
-        std::string key = Trim(trimmed.substr(0, eqPos));
-        std::string value = Trim(trimmed.substr(eqPos + 1));
+        std::string key = Delete_Space(trimmed.substr(0, eqPos));
+        std::string value = Delete_Space(trimmed.substr(eqPos + 1));
 
         if (value.size() >= 2 &&
             ((value.front() == '"' && value.back() == '"') ||

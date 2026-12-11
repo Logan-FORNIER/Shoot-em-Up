@@ -1,83 +1,101 @@
 #include "GameManager.h"
+#include "InputManager.h"
+#include <SDL3/SDL.h>
 
-void GameManager::Initialize(float w, float h, SDL_Renderer* renderer, RenderingManager& rm, const Config& config) {
-	float playerSpeed = config.GetFloat("PLAYER_SPEED", 300.0f);
-	int playerHealth = config.GetInt("PLAYER_HEALTH", 100);
+void GameManager::Initialize(RenderingManager& rm, const Config& config) {
+	Vector2 center = { rm.GetWidth() * 0.5f, rm.GetHeight() * 0.5f };
+	m_player = std::make_unique<Player>(rm.GetRenderer(), config, center);
 
-	m_player = new Player(renderer, "../../res/Shootem_Up/SciFiStarships/starships/solar_dominion/ships/kestrel/kestrel_side_blue.png", playerHealth, playerSpeed, { 128.0f, 64.0f });
-	
-	m_c1.SetPosition({ w / 2.f, h / 2.f }, { 0.5f, 0.5f });
-	m_c1.Draw(renderer);
-
-	isRunning = true;	
-
-	Loop(renderer, rm, config);
+	Vector2 enemyPos = { rm.GetWidth() * 0.75f, rm.GetHeight() * 0.5f };
+	m_enemy = std::make_unique<Enemy>(rm.GetRenderer(), config, enemyPos);
+	m_isRunning = true;
 }
 
-void GameManager::Loop(SDL_Renderer* renderer, RenderingManager& rm, const Config& config) {
+void GameManager::Run(RenderingManager& rm, const Config& config) {
 	int msTarget = config.GetInt("MS_TARGET", 16);
-
-	InputManager& input = InputManager::Instance();
-
 	float deltaTime = msTarget / 1000.0f;
+	InputManager& input = InputManager::Instance();
+	SDL_Renderer* renderer = rm.GetRenderer();
 
-	while (isRunning) {
-		float start = static_cast<int>(SDL_GetTicks());
+	while (m_isRunning) {
+		Uint64 start = SDL_GetTicks();
 
 		input.Update();
 		if (input.IsQuitRequested() || input.IsKeyDown(SDL_SCANCODE_ESCAPE)) {
-			isRunning = false;
+			m_isRunning = false;
 			break;
 		}
 
-		m_player->PlayerInput(m_c1, rm, deltaTime);
-		m_player->Update(deltaTime);
+		if (m_player && !m_player->IsDead()) {
+			m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
+			m_player->Update(deltaTime);
+		}
 
-		if (input.IsMouseButtonDown(SDL_BUTTON_LEFT)) {
-			Projectile* proj = m_player->TryShoot(renderer);
-			if (proj) {
-				m_projectiles.push_back(proj);
+		if (m_enemy && !m_enemy->IsDead()) {
+			m_enemy->Update(deltaTime);
+			if (m_player && !m_player->IsDead()) {
+				if (std::unique_ptr<Projectile>proj = m_enemy->TryShoot(renderer)) {
+					m_projectiles.push_back(std::move(proj));
+				}
+			}
+		}
+
+		if (m_player && !m_player->IsDead()) {
+			if (input.IsMouseButtonDown(SDL_BUTTON_LEFT)) {
+				if (std::unique_ptr<Projectile> proj = m_player->TryShoot(renderer)) {
+					m_projectiles.push_back(std::move(proj));
+				}
 			}
 		}
 
 		for (size_t i = 0; i < m_projectiles.size(); ) {
 			m_projectiles[i]->Update(deltaTime);
-			if (m_projectiles[i]->IsOutOfBounds(rm.GetWidth(), rm.GetHeight())) {
-				delete m_projectiles[i];
+
+			bool hit = false;
+			if (m_projectiles[i]->IsFromPlayer()) {
+				if (m_enemy && !m_enemy->IsDead() && m_projectiles[i]->Intersects(*m_enemy)) {
+					m_projectiles[i]->DamageTarget(*m_enemy);
+					hit = true;
+				}
+			}
+			else {
+				if (m_player && !m_player->IsDead() && m_projectiles[i]->Intersects(*m_player)) {
+					m_projectiles[i]->DamageTarget(*m_player);
+					hit = true;
+				}
+			}
+
+			if (hit || m_projectiles[i]->IsOutOfScreen(rm.GetWidth(), rm.GetHeight())) {
 				m_projectiles.erase(m_projectiles.begin() + i);
 			}
 			else {
-				++i;
+				i++;
 			}
 		}
+		
+		rm.Clear();
 
-		rm.DrawColor();
-		rm.CleanRenderer();
-
-		for (Projectile* proj : m_projectiles) {
+		if (m_enemy && !m_enemy->IsDead()) {
+			m_enemy->Draw(renderer);
+		}
+		
+		for (const std::unique_ptr<Projectile>& proj : m_projectiles) {
 			proj->Draw(renderer);
 		}
 
-		m_player->m_sprite.Draw(renderer);
+		if (m_player && !m_player->IsDead()) {
+			m_player->Draw(renderer);
+		}
 
-		rm.RenderPresent();
+		rm.Present();
 
-		float elapsed = SDL_GetTicks() - start;
-		float remain = msTarget - elapsed;
-
-		if (elapsed < msTarget) {
-			SDL_Delay(remain);
+		Uint64 elapsed = SDL_GetTicks() - start;
+		if (elapsed < static_cast<Uint64>(msTarget)) {
+			SDL_Delay(static_cast<Uint32>(msTarget - elapsed));
 			deltaTime = msTarget / 1000.0f;
 		}
 		else {
 			deltaTime = elapsed / 1000.0f;
 		}
 	}
-}
-
-void GameManager::Shutdown() {
-	for (Projectile* proj : m_projectiles) {
-		delete proj;
-	}
-	m_projectiles.clear();
 }
