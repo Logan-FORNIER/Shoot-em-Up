@@ -1,5 +1,5 @@
 #pragma once
-#include <SDL3/SDL.h>
+#include "Parallax.h"
 
 class RenderingManager {
 private:
@@ -7,6 +7,8 @@ private:
 	SDL_Renderer* m_renderer = nullptr;
 	float m_width = 0.0f;
 	float m_height = 0.0f;
+
+	Parallax m_parallax;
 
 public:
 	RenderingManager() = default;

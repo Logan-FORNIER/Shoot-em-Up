@@ -29,6 +29,11 @@ bool RenderingManager::Init()
 		return false;
 	}
 
+
+	m_parallax.AddLayers(m_renderer, "../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer1.png", 1.f);
+
+	m_parallax.RenderParallax(m_renderer, 1, Vector2{ (float)mode->w, (float)mode->h });
+
 	return true;
 }
 

@@ -9,6 +9,22 @@ void GameManager::Initialize(RenderingManager& rm, const Config& config) {
 	Vector2 enemyPos = { rm.GetWidth() * 0.75f, rm.GetHeight() * 0.5f };
 	m_enemy = std::make_unique<Enemy>(rm.GetRenderer(), config, enemyPos);
 	m_isRunning = true;
+
+	std::ifstream levelFile(".. / .. / config/level.txt");
+	if (levelFile.is_open()) //Securité de chargement du Level.txt
+	{
+		try {
+			m_level = new Level(levelFile);
+			SpawnEntitiesFromLevel(rm.GetRenderer(), config);
+		}
+		catch (const std::invalid_argument& e) {
+			SDL_Log("Erreur de chargement du niveau : %s", e.what());
+		}
+	}
+	else {
+		SDL_Log("Impossible d'ouvrir level.txt");
+	}
+
 }
 
 void GameManager::Run(RenderingManager& rm, const Config& config) {
@@ -96,6 +112,25 @@ void GameManager::Run(RenderingManager& rm, const Config& config) {
 		}
 		else {
 			deltaTime = elapsed / 1000.0f;
+		}
+	}
+}
+
+void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config)
+{
+	if (!m_level) return; // securité si niveau n'existe pas
+
+	float tileSize = static_cast<float>(config.GetInt("TILE_SIZE", 64));
+
+	for (size_t y = 0; y < m_level->GetHeight(); y++)
+	{
+		for (size_t x = 0; x < m_level->GetWidth(); x++)
+		{
+			Tile tile = m_level->GetCell(x, y);
+
+			Vector2 position = { x * tileSize + tileSize * 0.5f, y * tileSize + tileSize * 0.5f };
+
+			//Todo : If (tile == 'X')
 		}
 	}
 }

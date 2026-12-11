@@ -5,7 +5,7 @@
 #include <vector>
 
 
-enum class Tile {
+enum class Tile { //types d'Entités
     Empty,
     Obstacle,
     EnemyHover,
@@ -14,10 +14,10 @@ enum class Tile {
     Boss
 };
 
-class Level
+class Level 
 {
 private:
-    std::vector<std::vector<Tile>> m_columns;
+    std::vector<std::vector<Tile>> m_columns; //stocke toutes les lignes de chaque colone
 
     static Tile CharToTile(char c);
 
