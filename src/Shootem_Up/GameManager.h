@@ -8,11 +8,10 @@
 #include "player.h"
 #include "Projectile.h"
 #include "Enemy.h"
-<<<<<<< HEAD
+
 #include "KamikazeEnemy.h"
-=======
+
 #include "Level.h"
->>>>>>> 9ad3871feeb4d28f5e62c771237a6a71369f5530
 
 class GameManager
 {
