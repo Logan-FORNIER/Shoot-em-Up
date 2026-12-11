@@ -20,14 +20,12 @@ void GameManager::Run(RenderingManager& rm, const Config& config) {
 	while (m_isRunning) {
 		Uint64 start = SDL_GetTicks();
 
-		// 1. Entrees
 		input.Update();
 		if (input.IsQuitRequested() || input.IsKeyDown(SDL_SCANCODE_ESCAPE)) {
 			m_isRunning = false;
 			break;
 		}
 
-		// 2. Mise a jour
 		m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
 		m_player->Update(deltaTime);
 		m_enemy->Update(deltaTime);
@@ -48,7 +46,6 @@ void GameManager::Run(RenderingManager& rm, const Config& config) {
 			}
 		}
 
-		// 3. Rendu
 		rm.Clear();
 		m_enemy->Draw(renderer);
 		for (const std::unique_ptr<Projectile>& proj : m_projectiles) {
@@ -57,7 +54,6 @@ void GameManager::Run(RenderingManager& rm, const Config& config) {
 		m_player->Draw(renderer);
 		rm.Present();
 
-		// 4. Regulation FPS
 		Uint64 elapsed = SDL_GetTicks() - start;
 		if (elapsed < static_cast<Uint64>(msTarget)) {
 			SDL_Delay(static_cast<Uint32>(msTarget - elapsed));
