@@ -6,8 +6,13 @@ void GameManager::Initialize(RenderingManager& rm, const Config& config) {
 	Vector2 center = { rm.GetWidth() * 0.5f, rm.GetHeight() * 0.5f };
 	m_player = std::make_unique<Player>(rm.GetRenderer(), config, center);
 
-	Vector2 enemyPos = { rm.GetWidth() * 0.75f, rm.GetHeight() * 0.5f };
-	m_enemy = std::make_unique<Enemy>(rm.GetRenderer(), config, enemyPos);
+	Vector2 enemyPos = { rm.GetWidth() + 100.0f, rm.GetHeight() * 0.5f };
+	float enemyStopX = rm.GetWidth() * 0.75f;
+	m_enemy.push_back(std::make_unique<Enemy>(rm.GetRenderer(), config, enemyPos, enemyStopX));
+
+	Vector2 kamikazePos = { rm.GetWidth() + 100.0f, rm.GetHeight() * 0.7f };
+	m_enemy.push_back(std::make_unique<KamikazeEnemy>(rm.GetRenderer(), config, kamikazePos));
+
 	m_isRunning = true;
 }
 
@@ -31,12 +36,27 @@ void GameManager::Run(RenderingManager& rm, const Config& config) {
 			m_player->Update(deltaTime);
 		}
 
-		if (m_enemy && !m_enemy->IsDead()) {
-			m_enemy->Update(deltaTime);
-			if (m_player && !m_player->IsDead()) {
-				if (std::unique_ptr<Projectile>proj = m_enemy->TryShoot(renderer)) {
+		for (int i = 0; i < m_enemy.size();) {
+			m_enemy[i]->Update(deltaTime, m_player->GetPosition());
+
+			if (!m_player->IsDead()) {
+				if (std::unique_ptr<Projectile> proj = m_enemy[i]->TryShoot(renderer)) {
 					m_projectiles.push_back(std::move(proj));
 				}
+
+				if (m_enemy[i]->Intersects(*m_player)) {
+					if (m_enemy[i]->GetContactDamage() > 0) {
+						m_player->TakeDamage(m_enemy[i]->GetContactDamage());
+					}
+					m_enemy[i]->TakeDamage(m_enemy[i]->GetCurrentHealth());
+				}
+			}
+
+			if (m_enemy[i]->IsDead()) {
+				m_enemy.erase(m_enemy.begin() + i);
+			}
+			else {
+				i++;
 			}
 		}
 
@@ -53,9 +73,12 @@ void GameManager::Run(RenderingManager& rm, const Config& config) {
 
 			bool hit = false;
 			if (m_projectiles[i]->IsFromPlayer()) {
-				if (m_enemy && !m_enemy->IsDead() && m_projectiles[i]->Intersects(*m_enemy)) {
-					m_projectiles[i]->DamageTarget(*m_enemy);
-					hit = true;
+				for (const std::unique_ptr<Enemy>& enemy : m_enemy) {
+					if (enemy && !enemy->IsDead() && m_projectiles[i]->Intersects(*enemy)) {
+						m_projectiles[i]->DamageTarget(*enemy);
+						hit = true;
+						break;
+					}
 				}
 			}
 			else {
@@ -74,11 +97,11 @@ void GameManager::Run(RenderingManager& rm, const Config& config) {
 		}
 		
 		rm.Clear();
-
-		if (m_enemy && !m_enemy->IsDead()) {
-			m_enemy->Draw(renderer);
-		}
 		
+		for (const std::unique_ptr<Enemy>& enemies : m_enemy) {
+			enemies->Draw(renderer);
+		}
+
 		for (const std::unique_ptr<Projectile>& proj : m_projectiles) {
 			proj->Draw(renderer);
 		}
