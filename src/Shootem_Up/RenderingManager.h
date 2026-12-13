@@ -16,6 +16,7 @@ public:
 
 	bool Init();
 	void Clear();
+	void DrawBackground(float deltaTime);
 	void Present() { SDL_RenderPresent(m_renderer); }
 	void Shutdown();
 

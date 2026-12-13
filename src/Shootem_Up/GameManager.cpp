@@ -20,7 +20,7 @@ void GameManager::Initialize(RenderingManager& rm, const Config& config) {
 	{
 		try {
 			m_level = new Level(levelFile);
-			SpawnEntitiesFromLevel(rm.GetRenderer(), config);
+			SpawnEntitiesFromLevel(rm.GetRenderer(), config, rm.GetHeight());
 		}
 		catch (const std::invalid_argument& e) {
 			SDL_Log("Erreur de chargement du niveau : %s", e.what());
@@ -113,6 +113,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config) {
 		}
 		
 		rm.Clear();
+		rm.DrawBackground(deltaTime);
 		
 		for (const std::unique_ptr<Enemy>& enemies : m_enemy) {
 			enemies->Draw(renderer);
@@ -139,9 +140,11 @@ void GameManager::Run(RenderingManager& rm, const Config& config) {
 	}
 }
 
-void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config)
+void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config, float screenHeight)
 {
 	if (!m_level) return; // securité si niveau n'existe pas
+
+	const float rowHeight = screenHeight / static_cast<float>(m_level->GetHeight());
 
 	float tileSize = static_cast<float>(config.GetInt("TILE_SIZE", 64));
 
@@ -151,9 +154,14 @@ void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& c
 		{
 			Tile tile = m_level->GetCell(x, y);
 
-			Vector2 position = { x * tileSize + tileSize * 0.5f, y * tileSize + tileSize * 0.5f };
+			Vector2 position = { (static_cast<float>(x) + 0.5f) * tileSize, (static_cast<float>(y) + 0.5f) * rowHeight };
 
-			//Todo : If (tile == 'X')
+			if (tile == Tile::EnemyHover) {m_enemy.push_back(std::make_unique<Enemy>
+				(renderer, config, position, position.x));
+			}
+			else if (tile == Tile::EnemyKamikaze) {m_enemy.push_back(std::make_unique<KamikazeEnemy>
+				(renderer, config, position));
+			}
 		}
 	}
 }

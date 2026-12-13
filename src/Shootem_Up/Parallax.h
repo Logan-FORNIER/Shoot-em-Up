@@ -12,6 +12,7 @@ struct ParallaxLayer {
     float speedFactor = 0.0f;
     float parallaxWidth = 0.0f;
     float ParallaxHeight = 0.0f;
+    float offsetX = 0.0f;
 };
 
 struct Parallax
@@ -20,7 +21,7 @@ struct Parallax
 
     void AddLayers(SDL_Renderer* renderer, const char* pngpath, float speedFactor);
 
-    void RenderParallax(SDL_Renderer* renderer, float camX, Vector2 screenSize);
+    void RenderParallax(SDL_Renderer* renderer, float deltaTime, Vector2 screenSize);
 
     void DestroyParallax();
 };

@@ -30,9 +30,21 @@ bool RenderingManager::Init()
 	}
 
 
-	m_parallax.AddLayers(m_renderer, "../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer1.png", 1.f);
+	m_parallax.AddLayers(m_renderer,
+		"../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer1.png",
+		0.2f);
 
-	m_parallax.RenderParallax(m_renderer, 1, Vector2{ (float)mode->w, (float)mode->h });
+	m_parallax.AddLayers(m_renderer,
+		"../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer2.png",
+		0.4f);
+
+	m_parallax.AddLayers(m_renderer,
+		"../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer3.png",
+		0.7f);
+
+	m_parallax.AddLayers(m_renderer,
+		"../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer4.png",
+		1.0f);
 
 	return true;
 }
@@ -46,6 +58,7 @@ void RenderingManager::Clear()
 void RenderingManager::Shutdown()
 {
 	if (m_renderer) {
+		m_parallax.DestroyParallax();
 		SDL_DestroyRenderer(m_renderer);
 		m_renderer = nullptr;
 	}
@@ -53,4 +66,9 @@ void RenderingManager::Shutdown()
 		SDL_DestroyWindow(m_window);
 		m_window = nullptr;
 	}
+}
+
+void RenderingManager::DrawBackground(float deltaTime)
+{
+	m_parallax.RenderParallax(m_renderer, deltaTime, { m_width, m_height });
 }
