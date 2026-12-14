@@ -15,7 +15,7 @@ int main(int argc, char* argv[])
 
 	// Création de la fenetre SDL
 	RenderingManager rm;
-	rm.Init();
+	rm.Init(config);
 
 	// Lance le jeu
 	GameManager gm;

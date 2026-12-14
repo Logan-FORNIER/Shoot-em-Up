@@ -18,7 +18,7 @@ KamikazeEnemy::KamikazeEnemy(SDL_Renderer* renderer, const Config& config, Vecto
 	m_sprite.m_srcRect = { 0.0f, 0.0f, 80.0f, 48.0f };
 	m_anim.frameWidth = 80.0f;
 	m_anim.frameHeight = 48.0f;
-	m_anim.Play(1, 4, 0.08f);
+	m_anim.PlayAnimation(1, 4, 0.08f);
 }
 
 void KamikazeEnemy::Update(float deltaTime, Vector2 playerPos) {

@@ -24,7 +24,7 @@ Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos, f
 	m_sprite.m_srcRect = { 0.0f, 0.0f, 96.0f, 48.0f };
 	m_anim.frameWidth = 96.0f;
 	m_anim.frameHeight = 48.0f;
-	m_anim.Play(0, 4, 0.15f);
+	if (event == Event::nothing ) { PlayIdleAnim(); }
 }
 
 void Player::Input(float screenWidth, float screenHeight, float deltaTime) {
@@ -41,10 +41,10 @@ void Player::Input(float screenWidth, float screenHeight, float deltaTime) {
 		Move(direction.Normalized(), deltaTime);
 		m_position.x = std::clamp(m_position.x, m_radius, screenWidth - m_radius);
 		m_position.y = std::clamp(m_position.y, m_radius, screenHeight - m_radius);
-		m_anim.Play(1, 4, 0.08f);
+		if (event == Event::nothing) { PlayMoveAnim(); }
 	}
 	else {
-		m_anim.Play(0, 4, 0.15f);
+		if (event == Event::nothing) { PlayIdleAnim(); }
 	}
 }
 

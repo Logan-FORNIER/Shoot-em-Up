@@ -11,8 +11,10 @@ struct Animation
 	float frameWidth = 32.0f;
 	float frameHeight = 32.0f;
 
-	void Update(float deltatime, SDL_FRect& srcRect);
+	bool isAnimationPlaying = false;
 
-	void Play(int newRow, int newFrameCount, float newDuration = 0.1f);
+	void UpdateAnimation(float deltatime, SDL_FRect& srcRect);
+
+	void PlayAnimation(int newRow, int newFrameCount, float newDuration = 0.1f);
 };
 

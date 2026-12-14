@@ -22,9 +22,7 @@ void Parallax::AddLayers(SDL_Renderer* renderer, const char* pngpath, float spee
 
 void Parallax::RenderParallax(SDL_Renderer* renderer, float deltaTime, Vector2 screenSize)
 {
-	if (screenSize.x <= 0.0f || screenSize.y <= 0.0f) {
-		return;
-	}
+	if (screenSize.x <= 0.0f || screenSize.y <= 0.0f) { return; }
 
 	constexpr float scrollSpeed = 100.0f;
 	for (ParallaxLayer& layer : layers)
@@ -33,13 +31,11 @@ void Parallax::RenderParallax(SDL_Renderer* renderer, float deltaTime, Vector2 s
 		const float scaleW = layer.parallaxWidth * scaleH;
 		layer.offsetX = std::fmod(
 			layer.offsetX + scrollSpeed * layer.speedFactor * deltaTime, scaleW);
-		if (layer.offsetX < 0.0f) {
-			layer.offsetX += scaleW;
-		}
+		if (layer.offsetX < 0.0f) { layer.offsetX += scaleW; }
 
 		float startPositionX = -layer.offsetX;
 
-		while (startPositionX < screenSize.x)
+		while (startPositionX < screenSize.x) //bouge parallax
 		{
 			SDL_FRect destRect = { startPositionX, 0.f, scaleW, screenSize.y };
 			SDL_RenderTexture(renderer, layer.parallaxTexture, nullptr, &destRect);

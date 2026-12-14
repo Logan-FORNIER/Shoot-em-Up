@@ -1,5 +1,6 @@
 #pragma once
 #include "Parallax.h"
+#include "Config.h"
 
 class RenderingManager {
 private:
@@ -14,7 +15,7 @@ public:
 	RenderingManager() {}
 	~RenderingManager();
 
-	bool Init();
+	bool Init(const Config& config);
 	void Clear();
 	void DrawBackground(float deltaTime);
 	void Present() { SDL_RenderPresent(m_renderer); }

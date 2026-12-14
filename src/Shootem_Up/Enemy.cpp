@@ -23,7 +23,7 @@ Enemy::Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, flo
 	m_sprite.m_srcRect = { 0.0f, 0.0f, 80.0f, 48.0f };
 	m_anim.frameWidth = 80.0f;
 	m_anim.frameHeight = 48.0f;
-	m_anim.Play(0, 4, 0.12f);
+	m_anim.PlayAnimation(0, 4, 0.12f);
 	m_flip = SDL_FLIP_HORIZONTAL;
 }
 

@@ -67,10 +67,12 @@ void GameManager::Run(RenderingManager& rm, const Config& config) {
 					m_enemy[i]->TakeDamage(m_enemy[i]->GetCurrentHealth());
 				}
 			}
-
-			if (m_enemy[i]->IsDead()) {
-				m_enemy.erase(m_enemy.begin() + i);
+			else
+			{
+				m_player->PlayDeathAnim();
 			}
+
+			if (m_enemy[i]->IsDead()) { m_enemy.erase(m_enemy.begin() + i); }
 			else {
 				i++;
 			}
