@@ -1,6 +1,5 @@
 #pragma once
-#include <istream>
-#include <stdexcept>
+#include <iostream>
 #include <string>
 #include <vector>
 

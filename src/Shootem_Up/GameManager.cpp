@@ -35,6 +35,7 @@ void GameManager::Initialize(RenderingManager& rm, const Config& config) {
 void GameManager::Run(RenderingManager& rm, const Config& config) {
 	int msTarget = config.GetInt("MS_TARGET", 16);
 	float deltaTime = msTarget / 1000.0f;
+	float TextTimer = 0.0f;
 	InputManager& input = InputManager::Instance();
 	SDL_Renderer* renderer = rm.GetRenderer();
 
@@ -47,87 +48,103 @@ void GameManager::Run(RenderingManager& rm, const Config& config) {
 			break;
 		}
 
-		if (m_player && !m_player->IsDead()) {
-			m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
-			m_player->Update(deltaTime);
+		if (m_state == GameState::Menu) {
+			TextTimer += deltaTime;
+
+			if (input.IsKeyDown(SDL_SCANCODE_SPACE) || input.IsKeyDown(SDL_SCANCODE_RETURN)) {
+				m_state = GameState::Playing;
+			}
+
+			rm.Clear();
+			rm.DrawBackground(deltaTime);
+			rm.DrawStartScreen(TextTimer);
+			rm.Present();
 		}
+		else if (m_state == GameState::Playing) {
+			if (m_player && !m_player->IsDead()) {
+				m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
+				m_player->Update(deltaTime);
+			}
 
-		for (int i = 0; i < m_enemy.size();) {
-			m_enemy[i]->Update(deltaTime, m_player->GetPosition());
+			for (int i = 0; i < m_enemy.size();) {
+				m_enemy[i]->Update(deltaTime, m_player->GetPosition());
 
-			if (!m_player->IsDead()) {
-				if (Projectile* proj = m_enemy[i]->TryShoot(renderer)) {
-					m_projectiles.push_back(std::move(proj));
-				}
-
-				if (m_enemy[i]->Intersects(*m_player)) {
-					if (m_enemy[i]->GetContactDamage() > 0) {
-						m_player->TakeDamage(m_enemy[i]->GetContactDamage());
+				if (!m_player->IsDead()) {
+					if (Projectile* proj = m_enemy[i]->TryShoot(renderer)) {
+						m_projectiles.push_back(std::move(proj));
 					}
-					m_enemy[i]->TakeDamage(m_enemy[i]->GetCurrentHealth());
+
+					if (m_enemy[i]->Intersects(*m_player)) {
+						if (m_enemy[i]->GetContactDamage() > 0) {
+							m_player->TakeDamage(m_enemy[i]->GetContactDamage());
+						}
+						m_enemy[i]->TakeDamage(m_enemy[i]->GetCurrentHealth());
+					}
+				}
+
+				if (m_enemy[i]->IsDead()) {
+					delete m_enemy[i];
+					m_enemy.erase(m_enemy.begin() + i);
+				}
+				else {
+					i++;
 				}
 			}
 
-			if (m_enemy[i]->IsDead()) {
-				m_enemy.erase(m_enemy.begin() + i);
-			}
-			else {
-				i++;
-			}
-		}
-
-		if (m_player && !m_player->IsDead()) {
-			if (input.IsMouseButtonDown(SDL_BUTTON_LEFT)) {
-				if (Projectile* proj = m_player->TryShoot(renderer)) {
-					m_projectiles.push_back(std::move(proj));
+			if (m_player && !m_player->IsDead()) {
+				if (input.IsMouseButtonDown(SDL_BUTTON_LEFT)) {
+					if (Projectile* proj = m_player->TryShoot(renderer)) {
+						m_projectiles.push_back(std::move(proj));
+					}
 				}
 			}
-		}
 
-		for (size_t i = 0; i < m_projectiles.size(); ) {
-			m_projectiles[i]->Update(deltaTime);
+			for (size_t i = 0; i < m_projectiles.size(); ) {
+				m_projectiles[i]->Update(deltaTime);
 
-			bool hit = false;
-			if (m_projectiles[i]->IsFromPlayer()) {
-				for (Enemy* enemy : m_enemy) {
-					if (enemy && !enemy->IsDead() && m_projectiles[i]->Intersects(*enemy)) {
-						m_projectiles[i]->DamageTarget(*enemy);
+				bool hit = false;
+				if (m_projectiles[i]->IsFromPlayer()) {
+					for (Enemy* enemy : m_enemy) {
+						if (enemy && !enemy->IsDead() && m_projectiles[i]->Intersects(*enemy)) {
+							m_projectiles[i]->DamageTarget(*enemy);
+							hit = true;
+							break;
+						}
+					}
+				}
+				else {
+					if (m_player && !m_player->IsDead() && m_projectiles[i]->Intersects(*m_player)) {
+						m_projectiles[i]->DamageTarget(*m_player);
 						hit = true;
-						break;
 					}
 				}
-			}
-			else {
-				if (m_player && !m_player->IsDead() && m_projectiles[i]->Intersects(*m_player)) {
-					m_projectiles[i]->DamageTarget(*m_player);
-					hit = true;
+
+				if (hit || m_projectiles[i]->IsOutOfScreen(rm.GetWidth(), rm.GetHeight())) {
+					delete m_projectiles[i];
+					m_projectiles.erase(m_projectiles.begin() + i);
+				}
+				else {
+					i++;
 				}
 			}
 
-			if (hit || m_projectiles[i]->IsOutOfScreen(rm.GetWidth(), rm.GetHeight())) {
-				m_projectiles.erase(m_projectiles.begin() + i);
+			rm.Clear();
+			rm.DrawBackground(deltaTime);
+
+			for (const Enemy* enemies : m_enemy) {
+				enemies->Draw(renderer);
 			}
-			else {
-				i++;
+
+			for (const Projectile* proj : m_projectiles) {
+				proj->Draw(renderer);
 			}
-		}
-		
-		rm.Clear();
-		rm.DrawBackground(deltaTime);
-		
-		for (const Enemy* enemies : m_enemy) {
-			enemies->Draw(renderer);
-		}
 
-		for (const Projectile* proj : m_projectiles) {
-			proj->Draw(renderer);
-		}
+			if (m_player && !m_player->IsDead()) {
+				m_player->Draw(renderer);
+			}
 
-		if (m_player && !m_player->IsDead()) {
-			m_player->Draw(renderer);
+			rm.Present();
 		}
-
-		rm.Present();
 
 		Uint64 elapsed = SDL_GetTicks() - start;
 		if (elapsed < static_cast<Uint64>(msTarget)) {

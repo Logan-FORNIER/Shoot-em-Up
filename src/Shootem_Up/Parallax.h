@@ -2,7 +2,6 @@
 #include <SDL3/SDL.h>
 #include <vector>
 #include <cmath>
-#include <string>
 #include "Config.h"
 
 #include "Vector2.h"

@@ -1,7 +1,7 @@
 #include "Config.h"
 #include <algorithm>
-#include <cctype>
 #include <fstream>
+#include <string>
 #include <SDL3/SDL.h>
 
 std::string Config::Delete_Space(const std::string& str) {
@@ -21,15 +21,6 @@ std::string Config::Delete_Space(const std::string& str) {
 bool Config::Load(const std::string& filepath)
 {
     std::ifstream file(filepath);
-    if (!file.is_open()) {
-        if (const char* basePath = SDL_GetBasePath()) {
-            file.open(std::string(basePath) + "../../" + filepath);
-        }
-    }
-    if (!file.is_open()) {
-        SDL_Log("Impossible d'ouvrir le fichier de config : %s", filepath.c_str());
-        return false;
-    }
 
     m_values.clear();
     std::string line;
@@ -50,23 +41,18 @@ bool Config::Load(const std::string& filepath)
             line.pop_back();
         }
 
-        size_t commentPos = line.find('#');
-        if (commentPos != std::string::npos) {
-            line = line.substr(0, commentPos);
-        }
-
-        std::string trimmed = Delete_Space(line);
-        if (trimmed.empty()) {
+        std::string lineClean = Delete_Space(line);
+        if (lineClean.empty()) {
             continue;
         }
 
-        size_t eqPos = trimmed.find('=');
-        if (eqPos == std::string::npos) {
+        size_t equal = lineClean.find('=');
+        if (equal >= line.size()) {
             continue;
         }
 
-        std::string key = Delete_Space(trimmed.substr(0, eqPos));
-        std::string value = Delete_Space(trimmed.substr(eqPos + 1));
+        std::string key = Delete_Space(lineClean.substr(0, equal));
+        std::string value = Delete_Space(lineClean.substr(equal + 1));
 
         if (value.size() >= 2 &&
             ((value.front() == '"' && value.back() == '"') ||

@@ -20,9 +20,9 @@ PLAYER_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/solar_dominio
 # Player Projectile
 
 PLAYER_PROJECTILE_1 = ../../res/Shootem_Up/SciFiStarships/starships/kit/bullets/orb_small/orb_small_cyan.png
-PLAYER_PROJECTILE_1_SPEED = 900.f
+PLAYER_PROJECTILE_1_SPEED = 1000.f
 PLAYER_PROJECTILE_1_DAMAGE = 10
-PLAYER_PROJECTILE_1_SIZE = 24.f
+PLAYER_PROJECTILE_1_SIZE = 48.f
 
 
 # Enemy
@@ -39,7 +39,7 @@ ENEMY_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders
 # Enemy Projectile
 
 ENEMY_PROJECTILE_1 = ../../res/Shootem_Up/SciFiStarships/starships/kit/bullets/orb_small/orb_small_orange.png
-ENEMY_PROJECTILE_1_SPEED = 700.f
+ENEMY_PROJECTILE_1_SPEED = 800.f
 ENEMY_PROJECTILE_1_DAMAGE = 35.f
 ENEMY_PROJECTILE_1_SIZE = 24.f
 

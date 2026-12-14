@@ -12,10 +12,17 @@
 
 #include "Level.h"
 
+enum class GameState
+{
+	Menu,
+	Playing
+};
+
 class GameManager
 {
 private:
 	bool m_isRunning = false;
+	GameState m_state = GameState::Menu;
 	Player* m_player;
 	std::vector<Projectile*> m_projectiles;
 	std::vector<Enemy*> m_enemy;

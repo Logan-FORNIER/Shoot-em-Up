@@ -1,5 +1,6 @@
 #pragma once
 #include "Parallax.h"
+#include <SDL3_ttf/SDL_ttf.h>
 
 class RenderingManager {
 private:
@@ -10,6 +11,12 @@ private:
 
 	Parallax m_parallax;
 
+	TTF_TextEngine* m_textEngine = nullptr;
+	TTF_Font* m_titleFont = nullptr;
+	TTF_Font* m_subtitleFont = nullptr;
+	TTF_Text* m_titleText = nullptr;
+	TTF_Text* m_startText = nullptr;
+
 public:
 	RenderingManager() {}
 	~RenderingManager();
@@ -17,6 +24,7 @@ public:
 	bool Init();
 	void Clear();
 	void DrawBackground(float deltaTime);
+	void DrawStartScreen(float timeSeconds);
 	void Present() { SDL_RenderPresent(m_renderer); }
 	void Shutdown();
 
