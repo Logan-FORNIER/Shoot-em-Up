@@ -26,12 +26,18 @@ void InputManager::Update() {
     }
 }
 
-bool InputManager::IsKeyDown(SDL_Scancode scancode) const {
-    return m_keysDown[scancode];
+bool InputManager::IsKeyDown(SDL_Scancode scancode) const
+{
+    bool isPressed = m_keysDown[scancode];
+    return isPressed;
 }
 
-bool InputManager::IsMouseButtonDown(Uint8 button) const {
-    if (button >= MOUSE_BUTTON_COUNT)
+bool InputManager::IsMouseButtonDown(Uint8 button) const
+{
+    if (button >= MOUSE_BUTTON_COUNT) {
         return false;
-    return m_mouseButtonsDown[button];
+    }
+
+    bool isPressed = m_mouseButtonsDown[button];
+    return isPressed;
 }

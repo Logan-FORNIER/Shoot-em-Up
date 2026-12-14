@@ -45,6 +45,12 @@ bool RenderingManager::Init(const Config& config)
 	m_startText = TTF_CreateText(m_textEngine, m_subtitleFont, "PRESS SPACE TO START", 0);
 	TTF_SetTextColor(m_startText, 255, 0, 0, 255);
 
+	m_gameOverText = TTF_CreateText(m_textEngine, m_titleFont, "GAME OVER", 0);
+	TTF_SetTextColor(m_gameOverText, 255, 0, 0, 255);
+
+	m_quitText = TTF_CreateText(m_textEngine, m_subtitleFont, "PRESS ESC TO QUIT", 0);
+	TTF_SetTextColor(m_quitText, 255, 255, 255, 255);
+
 	return true;
 }
 
@@ -58,6 +64,8 @@ void RenderingManager::Shutdown()
 {
 	if (m_titleText) { TTF_DestroyText(m_titleText); m_titleText = nullptr; }
 	if (m_startText) { TTF_DestroyText(m_startText); m_startText = nullptr; }
+	if (m_gameOverText) { TTF_DestroyText(m_gameOverText); m_gameOverText = nullptr; }
+	if (m_quitText) { TTF_DestroyText(m_quitText); m_quitText = nullptr; }
 	if (m_titleFont) { TTF_CloseFont(m_titleFont); m_titleFont = nullptr; }
 	if (m_subtitleFont) { TTF_CloseFont(m_subtitleFont); m_subtitleFont = nullptr; }
 
@@ -100,5 +108,15 @@ void RenderingManager::DrawStartScreen(float timeSeconds)
 	bool showStartText = static_cast<int>(timeSeconds * 2.0f) % 2 == 0;
 	if (showStartText) {
 		DrawCenteredText(m_startText, m_height * 0.55f);
+	}
+}
+
+void RenderingManager::DrawGameOverScreen(float timeSeconds)
+{
+	DrawCenteredText(m_gameOverText, m_height * 0.40f);
+
+	bool showQuitText = static_cast<int>(timeSeconds * 2.0f) % 2 == 0;
+	if (showQuitText) {
+		DrawCenteredText(m_quitText, m_height * 0.58f);
 	}
 }

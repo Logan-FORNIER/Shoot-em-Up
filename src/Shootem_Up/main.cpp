@@ -13,7 +13,7 @@ int main(int argc, char* argv[])
 		SDL_Log("Config non chargee, utilisation des valeurs par defaut.");
 	}
 
-	// Création de la fenetre SDL
+	// Création de la SDL
 	RenderingManager rm;
 	rm.Init(config);
 

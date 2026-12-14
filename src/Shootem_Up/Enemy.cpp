@@ -23,6 +23,10 @@ Enemy::Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, flo
 	SetupAnimation(80.0f, 48.0f);
 	m_anim.PlayAnimation(0, 4, 0.12f);
 	m_flip = SDL_FLIP_HORIZONTAL;
+	m_hitboxLeft = config.GetFloat("ENEMY_HB_LEFT", 0.0f);
+	m_hitboxRight = config.GetFloat("ENEMY_HB_RIGHT", 0.0f);
+	m_hitboxTop = config.GetFloat("ENEMY_HB_TOP", 0.0f);
+	m_hitboxBottom = config.GetFloat("ENEMY_HB_BOTTOM", 0.0f);
 }
 
 Enemy::Enemy(SDL_Renderer* renderer, const char* spritePath, Vector2 position, Vector2 size, float speed, int health, float radius, int contactDamage)
@@ -50,25 +54,33 @@ void Enemy::Update(float deltaTime, Vector2 playerPos)
 
 Projectile* Enemy::TryShoot(SDL_Renderer* renderer)
 {
-	if (m_position.x > m_stopX || m_shootTimer > 0.0f) {
+	if (m_position.x > m_stopX) {
+		return nullptr;
+	}
+
+	if (m_shootTimer > 0.0f) {
 		return nullptr;
 	}
 
 	m_shootTimer = m_shootCooldown;
 
-	Vector2 spawnPos = {
-		m_position.x + m_size.x,
-		m_position.y + m_size.x * 0.29f
-	};
+	Vector2 spawnPos;
+	spawnPos.x = m_position.x + m_size.x;
+	spawnPos.y = m_position.y + m_size.x * 0.29f;
 
-	return new Projectile(
+	Vector2 direction = { -1.0f, 0.0f };
+	bool isFromPlayer = false;
+
+	Projectile* proj = new Projectile(
 		renderer,
 		m_projectilePath.c_str(),
 		spawnPos,
-		Vector2{ -1.0f, 0.0f },
+		direction,
 		m_projectileSpeed,
 		m_projectileDamage,
 		m_projectileSize,
-		false
+		isFromPlayer
 	);
+
+	return proj;
 }

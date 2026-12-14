@@ -13,7 +13,8 @@
 enum class GameState
 {
 	Menu,
-	Playing
+	Playing,
+	GameOver
 };
 
 class GameManager

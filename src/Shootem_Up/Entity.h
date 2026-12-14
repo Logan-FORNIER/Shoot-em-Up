@@ -19,6 +19,11 @@ protected:
 	Sprite m_sprite;
 	Animation m_anim;
 
+	float m_hitboxLeft = 0.0f;
+	float m_hitboxRight = 0.0f;
+	float m_hitboxTop = 0.0f;
+	float m_hitboxBottom = 0.0f;
+
 	void SetupAnimation(float frameW, float frameH);
 
 public:
@@ -46,6 +51,7 @@ public:
 	void PlaySpawnAnim() { m_anim.PlayAnimation(4, 8, 0.1f, false); }
 
 	bool Intersects(const Entity& other) const;
+	SDL_FRect GetHitbox() const;
 	bool IsDead() const { return m_currentHealth <= 0; }
 
 	Vector2 GetPosition() const { return m_position; }

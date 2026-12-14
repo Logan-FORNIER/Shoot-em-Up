@@ -1,6 +1,5 @@
 #include "player.h"
 #include "InputManager.h"
-#include <algorithm>
 
 Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos, float screenHeight)
 	: Entity(
@@ -23,6 +22,10 @@ Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos, f
 {
 	SetupAnimation(96.0f, 48.0f);
 	PlayIdleAnim();
+	m_hitboxLeft = config.GetFloat("PLAYER_HB_LEFT", 0.0f);
+	m_hitboxRight = config.GetFloat("PLAYER_HB_RIGHT", 0.0f);
+	m_hitboxTop = config.GetFloat("PLAYER_HB_TOP", 0.0f);
+	m_hitboxBottom = config.GetFloat("PLAYER_HB_BOTTOM", 0.0f);
 }
 
 void Player::Input(float screenWidth, float screenHeight, float deltaTime)
@@ -38,8 +41,12 @@ void Player::Input(float screenWidth, float screenHeight, float deltaTime)
 	bool isMoving = (direction.x != 0.0f || direction.y != 0.0f);
 	if (isMoving) {
 		Move(direction.Normalized(), deltaTime);
-		m_position.x = std::clamp(m_position.x, m_radius, screenWidth - m_radius);
-		m_position.y = std::clamp(m_position.y, m_radius, screenHeight - m_radius);
+
+		if (m_position.x < 0.0f) { m_position.x = 0.0f; }
+		if (m_position.x > screenWidth - m_size.x) { m_position.x = screenWidth - m_size.x; }
+		if (m_position.y < 0.0f) { m_position.y = 0.0f; }
+		if (m_position.y > screenHeight - m_size.y) { m_position.y = screenHeight - m_size.y; }
+
 		PlayMoveAnim();
 	}
 	else {
@@ -64,19 +71,23 @@ Projectile* Player::TryShoot(SDL_Renderer* renderer)
 
 	m_shootTimer = m_shootCooldown;
 
-	Vector2 spawnPos = {
-		m_position.x + m_size.x,
-		m_position.y + m_size.x * 0.29f
-	};
+	Vector2 spawnPos;
+	spawnPos.x = m_position.x + m_size.x;
+	spawnPos.y = m_position.y + m_size.x * 0.29f;
 
-	return new Projectile(
+	Vector2 direction = { 1.0f, 0.0f };
+	bool isFromPlayer = true;
+
+	Projectile* proj = new Projectile(
 		renderer,
 		m_projectilePath.c_str(),
 		spawnPos,
-		Vector2{ 1.0f, 0.0f },
+		direction,
 		m_projectileSpeed,
 		m_projectileDamage,
 		m_projectileSize,
-		true
+		isFromPlayer
 	);
+
+	return proj;
 }

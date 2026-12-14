@@ -1,21 +1,25 @@
 #include "Config.h"
 #include <fstream>
 
-std::string Config::Delete_Space(const std::string& str) {
-	size_t start = 0;
+std::string Config::Delete_Space(const std::string& str)
+{
+	int start = 0;
 	while (start < str.size() && (str[start] == ' ' || str[start] == '\t')) {
 		start++;
 	}
 
-	size_t end = str.size();
+	int end = str.size();
 	while (end > start && (str[end - 1] == ' ' || str[end - 1] == '\t')) {
 		end--;
 	}
 
-	return str.substr(start, end - start);
+	int length = end - start;
+	std::string result = str.substr(start, length);
+	return result;
 }
 
-bool Config::Load(const std::string& filepath) {
+bool Config::Load(const std::string& filepath)
+{
 	std::ifstream file(filepath);
 	if (!file.is_open()) {
 		return false;
@@ -34,13 +38,16 @@ bool Config::Load(const std::string& filepath) {
 			continue;
 		}
 
-		size_t equal = lineClean.find('=');
-		if (equal == std::string::npos) {
+		int equal = lineClean.find('=');
+		if (equal == -1) {
 			continue;
 		}
 
-		std::string key = Delete_Space(lineClean.substr(0, equal));
-		std::string value = Delete_Space(lineClean.substr(equal + 1));
+		std::string delEqualKey = lineClean.substr(0, equal);
+		std::string delEqualValue = lineClean.substr(equal + 1);
+
+		std::string key = Delete_Space(delEqualKey);
+		std::string value = Delete_Space(delEqualValue);
 
 		if (!key.empty()) {
 			m_values[key] = value;
@@ -50,23 +57,34 @@ bool Config::Load(const std::string& filepath) {
 	return true;
 }
 
-std::string Config::GetString(const std::string& key, const std::string& defaultValue) const {
+std::string Config::GetString(const std::string& key, const std::string& defaultValue) const
+{
 	if (m_values.find(key) == m_values.end()) {
 		return defaultValue;
 	}
-	return m_values.at(key);
+
+	std::string value = m_values.at(key);
+	return value;
 }
 
-int Config::GetInt(const std::string& key, int defaultValue) const {
+int Config::GetInt(const std::string& key, int defaultValue) const
+{
 	if (m_values.find(key) == m_values.end()) {
 		return defaultValue;
 	}
-	return std::stoi(m_values.at(key));
+
+	std::string text = m_values.at(key);
+	int value = std::stoi(text);
+	return value;
 }
 
-float Config::GetFloat(const std::string& key, float defaultValue) const {
+float Config::GetFloat(const std::string& key, float defaultValue) const
+{
 	if (m_values.find(key) == m_values.end()) {
 		return defaultValue;
 	}
-	return std::stof(m_values.at(key));
+
+	std::string text = m_values.at(key);
+	float value = std::stof(text);
+	return value;
 }

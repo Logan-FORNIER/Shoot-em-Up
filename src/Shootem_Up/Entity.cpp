@@ -52,8 +52,27 @@ void Entity::TakeDamage(int damage)
 	PlayDamagedAnim();
 }
 
+SDL_FRect Entity::GetHitbox() const
+{
+	SDL_FRect hitbox;
+	hitbox.x = m_position.x + m_hitboxLeft;
+	hitbox.y = m_position.y + m_hitboxTop;
+	hitbox.w = m_size.x - m_hitboxLeft - m_hitboxRight;
+	hitbox.h = m_size.y - m_hitboxTop - m_hitboxBottom;
+
+	return hitbox;
+}
+
 bool Entity::Intersects(const Entity& other) const
 {
-	float distance = (m_position - other.m_position).Length();
-	return distance <= (m_radius + other.m_radius);
+	SDL_FRect hitboxA = GetHitbox();
+	SDL_FRect hitboxB = other.GetHitbox();
+
+	bool intersectX = hitboxA.x < hitboxB.x + hitboxB.w && hitboxA.x + hitboxA.w > hitboxB.x;
+	bool intersectY = hitboxA.y < hitboxB.y + hitboxB.h && hitboxA.y + hitboxA.h > hitboxB.y;
+
+	if (intersectX && intersectY) {
+		return true;
+	}
+	return false;
 }

@@ -29,16 +29,8 @@ void GameManager::Initialize(RenderingManager& rm, const Config& config)
 
 	std::ifstream levelFile(config.GetString("LEVEL_PATH", "../../config/level.txt"));
 	if (levelFile.is_open()) {
-		try {
-			m_level = new Level(levelFile);
-			SpawnEntitiesFromLevel(rm.GetRenderer(), config, rm.GetWidth(), rm.GetHeight());
-		}
-		catch (const std::invalid_argument& e) {
-			SDL_Log("Erreur de chargement du niveau : %s", e.what());
-		}
-	}
-	else {
-		SDL_Log("Impossible d'ouvrir level.txt");
+		m_level = new Level(levelFile);
+		SpawnEntitiesFromLevel(rm.GetRenderer(), config, rm.GetWidth(), rm.GetHeight());
 	}
 
 	m_isRunning = true;
@@ -53,7 +45,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 	SDL_Renderer* renderer = rm.GetRenderer();
 
 	while (m_isRunning) {
-		Uint64 start = SDL_GetTicks();
+		float start = SDL_GetTicks();
 
 		input.Update();
 		if (input.IsQuitRequested() || input.IsKeyDown(SDL_SCANCODE_ESCAPE)) {
@@ -73,7 +65,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			rm.Present();
 		}
 		else if (m_state == GameState::Playing) {
-			if (m_player && !m_player->IsDead()) {
+			if (!m_player->IsDead()) {
 				m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
 				m_player->Update(deltaTime);
 
@@ -87,11 +79,23 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			UpdateEnemies(renderer, deltaTime);
 			UpdateProjectiles(rm, deltaTime);
 			Render(rm, deltaTime);
+
+			if (m_player->IsDead()) {
+				m_state = GameState::GameOver;
+			}
+		}
+		else if (m_state == GameState::GameOver) {
+			textTimer += deltaTime;
+
+			rm.Clear();
+			rm.DrawBackground(deltaTime);
+			rm.DrawGameOverScreen(textTimer);
+			rm.Present();
 		}
 
-		Uint64 elapsed = SDL_GetTicks() - start;
-		if (elapsed < static_cast<Uint64>(msTarget)) {
-			SDL_Delay(static_cast<Uint32>(msTarget - elapsed));
+		float elapsed = SDL_GetTicks() - start;
+		if (elapsed < msTarget) {
+			SDL_Delay(msTarget - elapsed);
 			deltaTime = msTarget / 1000.0f;
 		}
 		else {
@@ -102,11 +106,11 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 
 void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
 {
-	for (size_t i = 0; i < m_enemies.size(); ) {
+	for (int i = 0; i < m_enemies.size(); ) {
 		Enemy* enemy = m_enemies[i];
 		enemy->Update(deltaTime, m_player->GetPosition());
 
-		if (m_player && !m_player->IsDead()) {
+		if (!m_player->IsDead()) {
 			if (Projectile* proj = enemy->TryShoot(renderer)) {
 				m_projectiles.push_back(proj);
 			}
@@ -131,7 +135,7 @@ void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
 
 void GameManager::UpdateProjectiles(RenderingManager& rm, float deltaTime)
 {
-	for (size_t i = 0; i < m_projectiles.size(); ) {
+	for (int i = 0; i < m_projectiles.size(); ) {
 		Projectile* proj = m_projectiles[i];
 		proj->Update(deltaTime);
 
@@ -145,7 +149,7 @@ void GameManager::UpdateProjectiles(RenderingManager& rm, float deltaTime)
 				}
 			}
 		}
-		else if (m_player && !m_player->IsDead() && proj->Intersects(*m_player)) {
+		else if (!m_player->IsDead() && proj->Intersects(*m_player)) {
 			proj->DamageTarget(*m_player);
 			hit = true;
 		}
@@ -173,7 +177,7 @@ void GameManager::Render(RenderingManager& rm, float deltaTime)
 	for (const Projectile* proj : m_projectiles) {
 		proj->Draw(renderer);
 	}
-	if (m_player && !m_player->IsDead()) {
+	if (!m_player->IsDead()) {
 		m_player->Draw(renderer);
 	}
 
@@ -187,8 +191,8 @@ void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& c
 	float tileW = screenWidth / static_cast<float>(m_level->GetWidth());
 	float tileH = screenHeight / static_cast<float>(m_level->GetHeight());
 
-	for (size_t y = 0; y < m_level->GetHeight(); y++) {
-		for (size_t x = 0; x < m_level->GetWidth(); x++) {
+	for (int y = 0; y < m_level->GetHeight(); y++) {
+		for (int x = 0; x < m_level->GetWidth(); x++) {
 			Tile tile = m_level->GetCell(x, y);
 			Vector2 pos = { (x + 0.5f) * tileW, (y + 0.5f) * tileH };
 
