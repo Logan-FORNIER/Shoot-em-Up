@@ -66,3 +66,11 @@ KAMIKAZE_HB_TOP = 40.f
 KAMIKAZE_HB_BOTTOM = 40.f
 KAMIKAZE_DAMAGE = 40
 KAMIKAZE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/ships/jackal/jackal_side_purple.png
+
+# Obstacles
+
+OBSTACLE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/frames/kit/obstacles/ast_rock_m/idle/00.png
+OBSTACLE_SIZE = 64
+OBSTACLE_HEALTH = 1
+OBSTACLE_SPEED = 200
+OBSTACLE_SPIN_SPEED = 90

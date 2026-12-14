@@ -10,6 +10,9 @@ GameManager::~GameManager()
 	for (Enemy* enemy : m_enemies) {
 		delete enemy;
 	}
+	for (Obstacle* obstacle : m_obstacles) {
+		delete obstacle;
+	}
 	for (Projectile* proj : m_projectiles) {
 		delete proj;
 	}
@@ -20,17 +23,9 @@ void GameManager::Initialize(RenderingManager& rm, const Config& config)
 	Vector2 center = { rm.GetWidth() * 0.5f, rm.GetHeight() * 0.5f };
 	m_player = new Player(rm.GetRenderer(), config, center, rm.GetHeight());
 
-	Vector2 enemyPos = { rm.GetWidth() + 100.0f, rm.GetHeight() * 0.5f };
-	float enemyStopX = rm.GetWidth() * 0.75f;
-	m_enemies.push_back(new Enemy(rm.GetRenderer(), config, enemyPos, enemyStopX, rm.GetHeight()));
-
-	Vector2 kamikazePos = { rm.GetWidth() + 100.0f, rm.GetHeight() * 0.7f };
-	m_enemies.push_back(new KamikazeEnemy(rm.GetRenderer(), config, kamikazePos, rm.GetHeight()));
-
 	std::ifstream levelFile(config.GetString("LEVEL_PATH", "../../config/level.txt"));
 	if (levelFile.is_open()) {
 		m_level = new Level(levelFile);
-		SpawnEntitiesFromLevel(rm.GetRenderer(), config, rm.GetWidth(), rm.GetHeight());
 	}
 
 	m_isRunning = true;
@@ -43,6 +38,8 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 	float textTimer = 0.0f;
 	InputManager& input = InputManager::Instance();
 	SDL_Renderer* renderer = rm.GetRenderer();
+	std::size_t nextColumn = 0;
+	float timeUntilNextColumn = 0.0f;
 
 	while (m_isRunning) {
 		float start = SDL_GetTicks();
@@ -65,6 +62,15 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			rm.Present();
 		}
 		else if (m_state == GameState::Playing) {
+			if (m_level && nextColumn < m_level->GetWidth()) {
+				timeUntilNextColumn -= deltaTime;
+				if (timeUntilNextColumn <= 0.0f) {
+					SpawnEntitiesFromLevel(renderer, config, rm.GetWidth(), rm.GetHeight(), nextColumn);
+					++nextColumn;
+					timeUntilNextColumn = 1.0f;
+				}
+			}
+
 			if (!m_player->IsDead()) {
 				m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
 				m_player->Update(deltaTime);
@@ -77,6 +83,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			}
 
 			UpdateEnemies(renderer, deltaTime);
+			UpdateObstacles(deltaTime);
 			UpdateProjectiles(rm, deltaTime);
 			Render(rm, deltaTime);
 
@@ -133,6 +140,21 @@ void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
 	}
 }
 
+void GameManager::UpdateObstacles(float deltaTime)
+{
+	for (auto it = m_obstacles.begin(); it != m_obstacles.end();) {
+		Obstacle* obstacle = *it;
+		obstacle->Update(deltaTime);
+
+		if (obstacle->IsOffScreen()) {
+			delete obstacle;
+			it = m_obstacles.erase(it);
+		} else {
+			++it;
+		}
+	}
+}
+
 void GameManager::UpdateProjectiles(RenderingManager& rm, float deltaTime)
 {
 	for (int i = 0; i < m_projectiles.size(); ) {
@@ -171,6 +193,9 @@ void GameManager::Render(RenderingManager& rm, float deltaTime)
 	rm.Clear();
 	rm.DrawBackground(deltaTime);
 
+	for (const Obstacle* obstacle : m_obstacles) {
+		obstacle->Draw(renderer);
+	}
 	for (const Enemy* enemy : m_enemies) {
 		enemy->Draw(renderer);
 	}
@@ -184,24 +209,29 @@ void GameManager::Render(RenderingManager& rm, float deltaTime)
 	rm.Present();
 }
 
-void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config, float screenWidth, float screenHeight)
+void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config,
+	float screenWidth, float screenHeight, std::size_t column)
 {
-	if (!m_level) { return; }
+	const float rowHeight = screenHeight / static_cast<float>(m_level->GetHeight());
+	const float spawnX = screenWidth + 100.0f;
+	const float enemyStopX = screenWidth * 0.75f;
 
-	float tileW = screenWidth / static_cast<float>(m_level->GetWidth());
-	float tileH = screenHeight / static_cast<float>(m_level->GetHeight());
+	for (std::size_t row = 0; row < m_level->GetHeight(); ++row) {
+		const Tile tile = m_level->GetCell(column, row);
+		const Vector2 position = {
+			spawnX,
+			(static_cast<float>(row) + 0.5f) * rowHeight
+		};
 
-	for (int y = 0; y < m_level->GetHeight(); y++) {
-		for (int x = 0; x < m_level->GetWidth(); x++) {
-			Tile tile = m_level->GetCell(x, y);
-			Vector2 pos = { (x + 0.5f) * tileW, (y + 0.5f) * tileH };
-
-			if (tile == Tile::EnemyHover) {
-				m_enemies.push_back(new Enemy(renderer, config, pos, pos.x, screenHeight));
-			}
-			else if (tile == Tile::EnemyKamikaze) {
-				m_enemies.push_back(new KamikazeEnemy(renderer, config, pos, screenHeight));
-			}
+		if (tile == Tile::EnemyHover) {
+			m_enemies.push_back(new Enemy(renderer, config, position, enemyStopX, screenHeight));
+		}
+		else if (tile == Tile::EnemyKamikaze) {
+			m_enemies.push_back(new KamikazeEnemy(renderer, config, position, screenHeight));
+		}
+		else if (tile == Tile::Obstacle) {
+			const float size = config.GetFloat("OBSTACLE_SIZE", 64.0f);
+			m_obstacles.push_back(new Obstacle(renderer, config, position, { size, size }));
 		}
 	}
 }
