@@ -48,9 +48,9 @@ public:
 
 	void PlayIdleAnim() { m_anim.PlayAnimation(0, 4, 0.15f); }
 	void PlayMoveAnim() { m_anim.PlayAnimation(1, 4, 0.08f); }
-	void PlayDamagedAnim() { m_anim.PlayAnimation(2, 4); }
-	void PlayDeathAnim() { m_anim.PlayAnimation(3, 10); }
-	void PlaySpawnAnim() { m_anim.PlayAnimation(4, 8); }
+	void PlayDamagedAnim() { m_anim.PlayAnimation(2, 4, 0.1f, false); }
+	void PlayDeathAnim() { m_anim.PlayAnimation(3, 10, 0.1f, false); }
+	void PlaySpawnAnim() { m_anim.PlayAnimation(4, 8, 0.1f, false); }
 
 	bool Intersects(const Entity& other) const;
 	bool IsDead() const { return m_currentHealth <= 0;}
