@@ -55,7 +55,7 @@ void Player::Update(float deltaTime) {
 	Entity::Update(deltaTime);
 }
 
-std::unique_ptr<Projectile> Player::TryShoot(SDL_Renderer* renderer) {
+Projectile* Player::TryShoot(SDL_Renderer* renderer) {
 	if (m_shootTimer > 0.0f) {
 		return nullptr;
 	}
@@ -67,7 +67,7 @@ std::unique_ptr<Projectile> Player::TryShoot(SDL_Renderer* renderer) {
 		m_position.y
 	};
 
-	return std::make_unique<Projectile>(
+	return new Projectile(
 		renderer,
 		m_projectilePath.c_str(),
 		spawnPos,

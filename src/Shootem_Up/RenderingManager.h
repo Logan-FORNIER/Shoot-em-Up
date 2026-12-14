@@ -11,7 +11,7 @@ private:
 	Parallax m_parallax;
 
 public:
-	RenderingManager() = default;
+	RenderingManager() {}
 	~RenderingManager();
 
 	bool Init();

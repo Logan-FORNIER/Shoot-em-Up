@@ -1,5 +1,4 @@
 #pragma once
-#include <memory>
 #include <string>
 #include "Entity.h"
 #include "Config.h"
@@ -21,5 +20,5 @@ public:
 
 	void Input(float screenWidth, float screenHeight, float deltaTime);
 	void Update(float deltaTime) override;
-	std::unique_ptr<Projectile> TryShoot(SDL_Renderer* renderer);
+	Projectile* TryShoot(SDL_Renderer* renderer);
 };

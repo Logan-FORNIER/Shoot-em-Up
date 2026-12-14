@@ -11,8 +11,8 @@ private:
 	bool m_mouseButtonsDown[MOUSE_BUTTON_COUNT] = {}; // Tableaux pour mettre les touches souris appuyer
 	Vector2 m_mousePosition = { 0.0f, 0.0f }; // Variable pour avoir la position de la souris sur l'axe x et y
 
-	InputManager() = default;
-	~InputManager() = default;
+	InputManager() {}
+	~InputManager() {}
 
 public:
 	static InputManager& Instance() {

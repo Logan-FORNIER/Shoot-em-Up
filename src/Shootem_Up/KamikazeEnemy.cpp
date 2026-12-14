@@ -27,6 +27,6 @@ void KamikazeEnemy::Update(float deltaTime, Vector2 playerPos) {
 	Entity::Update(deltaTime);
 }
 
-std::unique_ptr<Projectile> KamikazeEnemy::TryShoot(SDL_Renderer* renderer) {
+Projectile* KamikazeEnemy::TryShoot(SDL_Renderer* renderer) {
 	return nullptr;
 }

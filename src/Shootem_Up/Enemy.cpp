@@ -56,7 +56,7 @@ void Enemy::Update(float deltaTime, Vector2 playerPos) {
 	Entity::Update(deltaTime);
 }
 
-std::unique_ptr<Projectile> Enemy::TryShoot(SDL_Renderer* renderer) {
+Projectile* Enemy::TryShoot(SDL_Renderer* renderer) {
 	if (m_position.x > m_stopX) {
 		return nullptr;
 	}
@@ -72,7 +72,7 @@ std::unique_ptr<Projectile> Enemy::TryShoot(SDL_Renderer* renderer) {
 		m_position.y
 	};
 
-	return std::make_unique<Projectile>(
+	return new Projectile(
 		renderer,
 		m_projectilePath.c_str(),
 		spawnPos,
