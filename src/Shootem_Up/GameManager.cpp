@@ -156,7 +156,7 @@ void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& c
 
 			Vector2 position = { (static_cast<float>(x) + 0.5f) * tileSize, (static_cast<float>(y) + 0.5f) * rowHeight };
 
-			if (tile == Tile::EnemyHover) {m_enemy.push_back(std::make_unique<Enemy>
+			if (tile == Tile::EnemyHover) {m_enemy.push_back(std::make_unique<Enemy> 
 				(renderer, config, position, position.x));
 			}
 			else if (tile == Tile::EnemyKamikaze) {m_enemy.push_back(std::make_unique<KamikazeEnemy>
