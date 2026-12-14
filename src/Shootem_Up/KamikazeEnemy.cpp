@@ -10,9 +10,9 @@ KamikazeEnemy::KamikazeEnemy(SDL_Renderer* renderer, const Config& config, Vecto
 			screenHeight * config.GetFloat("KAMIKAZE_HEIGHT_RATIO", 0.06f)
 		},
 		config.GetFloat("KAMIKAZE_SPEED", 350.f),
-		config.GetInt("KAMIKAZE_HEALTH", 20),
+		config.GetInt("KAMIKAZE_HEALTH", 1),
 		screenHeight * config.GetFloat("KAMIKAZE_HEIGHT_RATIO", 0.06f) * 0.5f,
-		config.GetInt("KAMIKAZE_DAMAGE", 40)
+		config.GetInt("KAMIKAZE_DAMAGE", 1)
 	)
 {
 	SetupAnimation(80.0f, 48.0f);

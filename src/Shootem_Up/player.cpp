@@ -11,13 +11,13 @@ Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos, f
 			screenHeight * config.GetFloat("PLAYER_HEIGHT_RATIO", 0.08f)
 		},
 		config.GetFloat("PLAYER_SPEED", 600.0f),
-		config.GetInt("PLAYER_HEALTH", 100),
+		config.GetInt("PLAYER_HEALTH", 3),
 		screenHeight * config.GetFloat("PLAYER_HEIGHT_RATIO", 0.08f) * 0.5f
 	),
 	m_shootCooldown(config.GetFloat("PLAYER_SHOOT_COOLDOWN", 0.2f)),
 	m_projectilePath(config.GetString("PLAYER_PROJECTILE_1", "")),
 	m_projectileSpeed(config.GetFloat("PLAYER_PROJECTILE_1_SPEED", 900.0f)),
-	m_projectileDamage(config.GetInt("PLAYER_PROJECTILE_1_DAMAGE", 10)),
+	m_projectileDamage(config.GetInt("PLAYER_PROJECTILE_1_DAMAGE", 1)),
 	m_projectileSize({ config.GetFloat("PLAYER_PROJECTILE_1_SIZE", 24.0f), config.GetFloat("PLAYER_PROJECTILE_1_SIZE", 24.0f) })
 {
 	SetupAnimation(96.0f, 48.0f);

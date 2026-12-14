@@ -83,7 +83,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			}
 
 			UpdateEnemies(renderer, deltaTime);
-			UpdateObstacles(deltaTime);
+			UpdateObstacles(rm, deltaTime);
 			UpdateProjectiles(rm, deltaTime);
 			Render(rm, deltaTime);
 
@@ -140,13 +140,25 @@ void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
 	}
 }
 
-void GameManager::UpdateObstacles(float deltaTime)
+void GameManager::UpdateObstacles(RenderingManager& rm, float deltaTime)
 {
 	for (auto it = m_obstacles.begin(); it != m_obstacles.end();) {
 		Obstacle* obstacle = *it;
 		obstacle->Update(deltaTime);
 
-		if (obstacle->IsOffScreen()) {
+		// Applique les dégâts de contact si le joueur et l'obstacle sont encore actifs.
+		const bool hitPlayer = !obstacle->IsDead() &&
+			!m_player->IsDead() && obstacle->Intersects(*m_player);
+		if (hitPlayer) {
+			m_player->TakeDamage(obstacle->GetContactDamage());
+		}
+
+		// Laisse entrer les obstacles qui arrivent par la droite.
+		const bool hasExited = obstacle->GetPosition().x <= rm.GetWidth() &&
+			obstacle->IsOutOfScreen(rm.GetWidth(), rm.GetHeight());
+
+		// Retire l'obstacle après un contact, une destruction ou une sortie.
+		if (obstacle->IsDead() || hitPlayer || hasExited) {
 			delete obstacle;
 			it = m_obstacles.erase(it);
 		} else {
@@ -168,6 +180,16 @@ void GameManager::UpdateProjectiles(RenderingManager& rm, float deltaTime)
 					proj->DamageTarget(*enemy);
 					hit = true;
 					break;
+				}
+			}
+
+			if (!hit) {
+				for (Obstacle* obstacle : m_obstacles) {
+					if (!obstacle->IsDead() && proj->Intersects(*obstacle)) {
+						proj->DamageTarget(*obstacle);
+						hit = true;
+						break;
+					}
 				}
 			}
 		}

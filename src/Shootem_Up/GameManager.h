@@ -30,7 +30,7 @@ private:
 	Level* m_level = nullptr;
 
 	void UpdateEnemies(SDL_Renderer* renderer, float deltaTime);
-	void UpdateObstacles(float deltaTime);
+	void UpdateObstacles(RenderingManager& rm, float deltaTime);
 	void UpdateProjectiles(RenderingManager& rm, float deltaTime);
 	void Render(RenderingManager& rm, float deltaTime);
 	void SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config,

@@ -20,7 +20,6 @@ public:
 	);
 
 	void Update(float deltaTime) override;
-	bool IsOutOfScreen(float width, float height) const;
 	void DamageTarget(Entity& target) const;
 	bool IsFromPlayer() const { return m_isFromPlayer; }
 };

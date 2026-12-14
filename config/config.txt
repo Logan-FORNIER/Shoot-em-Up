@@ -13,7 +13,7 @@ MS_TARGET = 16
 # Player
 
 PLAYER_HEIGHT_RATIO = 0.08f
-PLAYER_HEALTH = 100
+PLAYER_HEALTH = 3
 PLAYER_SPEED = 850.f
 PLAYER_WIDTH = 128.f
 PLAYER_HEIGHT = 64.f
@@ -28,14 +28,14 @@ PLAYER_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/solar_dominio
 
 PLAYER_PROJECTILE_1 = ../../res/Shootem_Up/SciFiStarships/starships/kit/bullets/orb_small/orb_small_cyan.png
 PLAYER_PROJECTILE_1_SPEED = 1000.f
-PLAYER_PROJECTILE_1_DAMAGE = 10
+PLAYER_PROJECTILE_1_DAMAGE = 1
 PLAYER_PROJECTILE_1_SIZE = 48.f
 
 
 # Enemy
 
 ENEMY_HEIGHT_RATIO = 0.07f
-ENEMY_HEALTH = 30
+ENEMY_HEALTH = 1
 ENEMY_SPEED = 200.f
 ENEMY_WIDTH = 100.f
 ENEMY_HEIGHT = 60.f
@@ -50,13 +50,13 @@ ENEMY_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders
 
 ENEMY_PROJECTILE_1 = ../../res/Shootem_Up/SciFiStarships/starships/kit/bullets/orb_small/orb_small_orange.png
 ENEMY_PROJECTILE_1_SPEED = 800.f
-ENEMY_PROJECTILE_1_DAMAGE = 35.f
+ENEMY_PROJECTILE_1_DAMAGE = 1
 ENEMY_PROJECTILE_1_SIZE = 24.f
 
 # Kamikaze
 
 KAMIKAZE_HEIGHT_RATIO = 0.06f
-KAMIKAZE_HEALTH = 20
+KAMIKAZE_HEALTH = 1
 KAMIKAZE_SPEED = 350.f
 KAMIKAZE_WIDTH = 80.f
 KAMIKAZE_HEIGHT = 48.f
@@ -64,7 +64,7 @@ KAMIKAZE_HB_LEFT = 20.f
 KAMIKAZE_HB_RIGHT = 75.f
 KAMIKAZE_HB_TOP = 40.f
 KAMIKAZE_HB_BOTTOM = 40.f
-KAMIKAZE_DAMAGE = 40
+KAMIKAZE_DAMAGE = 1
 KAMIKAZE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/ships/jackal/jackal_side_purple.png
 
 # Obstacles
@@ -72,5 +72,6 @@ KAMIKAZE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_maraud
 OBSTACLE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/frames/kit/obstacles/ast_rock_m/idle/00.png
 OBSTACLE_SIZE = 64
 OBSTACLE_HEALTH = 1
+OBSTACLE_DAMAGE = 1
 OBSTACLE_SPEED = 200
 OBSTACLE_SPIN_SPEED = 90

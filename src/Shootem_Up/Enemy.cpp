@@ -10,14 +10,14 @@ Enemy::Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, flo
 			screenHeight * config.GetFloat("ENEMY_HEIGHT_RATIO", 0.07f)
 		},
 		config.GetFloat("ENEMY_SPEED", 200.0f),
-		config.GetInt("ENEMY_HEALTH", 30),
+		config.GetInt("ENEMY_HEALTH", 1),
 		screenHeight * config.GetFloat("ENEMY_HEIGHT_RATIO", 0.07f) * 0.5f
 	),
 	m_shootCooldown(config.GetFloat("ENEMY_SHOOT_COOLDOWN", 0.2f)),
 	m_stopX(stopX),
 	m_projectilePath(config.GetString("ENEMY_PROJECTILE_1", "")),
 	m_projectileSpeed(config.GetFloat("ENEMY_PROJECTILE_1_SPEED", 900.0f)),
-	m_projectileDamage(config.GetInt("ENEMY_PROJECTILE_1_DAMAGE", 10)),
+	m_projectileDamage(config.GetInt("ENEMY_PROJECTILE_1_DAMAGE", 1)),
 	m_projectileSize({ config.GetFloat("ENEMY_PROJECTILE_1_SIZE", 24.0f), config.GetFloat("ENEMY_PROJECTILE_1_SIZE", 24.0f) })
 {
 	SetupAnimation(80.0f, 48.0f);

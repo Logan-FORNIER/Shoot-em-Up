@@ -27,18 +27,6 @@ void Projectile::Update(float deltaTime)
 	Entity::Update(deltaTime); // Fait la mise a jour commun a tout les entités
 }
 
-bool Projectile::IsOutOfScreen(float width, float height) const
-{
-	float margin = 50.0f; // Marge des bords extérieurs
-
-	if (m_position.x < -margin || m_position.x > width + margin || m_position.y < -margin || m_position.y > height + margin) { // Vérification si le projectiles est bien en dehors de l'écran avec une marge de 50 px pour être sur
-		return true;
-	}
-	else {
-		return false;
-	}
-}
-
 void Projectile::DamageTarget(Entity& target) const
 {
 	target.TakeDamage(m_damage);
