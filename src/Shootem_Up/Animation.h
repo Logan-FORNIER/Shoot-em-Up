@@ -12,9 +12,11 @@ struct Animation
 	float frameHeight = 32.0f;
 
 	bool isAnimationPlaying = false;
+	bool loop = true;
 
 	void UpdateAnimation(float deltatime, SDL_FRect& srcRect);
 
-	void PlayAnimation(int newRow, int newFrameCount, float newDuration = 0.1f);
+	void PlayAnimation(int newRow, int newFrameCount,
+		float newDuration = 0.1f, bool newLoop = true);
 };
 
