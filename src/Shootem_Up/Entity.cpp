@@ -20,6 +20,13 @@ Entity::Entity(
 	m_sprite.SetPosition(m_position);
 }
 
+void Entity::SetupAnimation(float frameW, float frameH)
+{
+	m_sprite.m_srcRect = { 0.0f, 0.0f, frameW, frameH };
+	m_anim.frameWidth = frameW;
+	m_anim.frameHeight = frameH;
+}
+
 void Entity::Update(float deltaTime)
 {
 	m_anim.UpdateAnimation(deltaTime, m_sprite.m_srcRect);
@@ -38,14 +45,11 @@ void Entity::Move(Vector2 direction, float deltaTime)
 
 void Entity::TakeDamage(int damage)
 {
-	event = Event::takesDamage;
 	m_currentHealth -= damage;
 	if (m_currentHealth < 0) {
 		m_currentHealth = 0;
 	}
-	if (event == Event::takesDamage) { PlayDamagedAnim(); }
-	event = Event::nothing;
-
+	PlayDamagedAnim();
 }
 
 bool Entity::Intersects(const Entity& other) const

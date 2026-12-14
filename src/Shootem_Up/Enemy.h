@@ -1,5 +1,5 @@
 #pragma once
-#include <iostream>
+#include <string>
 #include "Entity.h"
 #include "Config.h"
 #include "Projectile.h"
@@ -21,13 +21,13 @@ protected:
 	);
 
 private:
-	float m_shootCooldown;
+	float m_shootCooldown = 0.0f;
 	float m_shootTimer = 0.0f;
-	float m_stopX;
+	float m_stopX = 0.0f;
 
 	std::string m_projectilePath;
-	float m_projectileSpeed;
-	int m_projectileDamage;
+	float m_projectileSpeed = 0.0f;
+	int m_projectileDamage = 0;
 	Vector2 m_projectileSize;
 
 public:

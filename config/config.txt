@@ -1,6 +1,10 @@
 # Level
 
 LEVEL_PATH = ../../config/level.txt
+PARALLAX_LAYER_1_PATH = ../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer1.png
+PARALLAX_LAYER_2_PATH = ../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer2.png
+PARALLAX_LAYER_3_PATH = ../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer3.png
+PARALLAX_LAYER_4_PATH = ../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer4.png
 
 # Environement
 
@@ -53,10 +57,3 @@ KAMIKAZE_HEIGHT = 48.f
 KAMIKAZE_HITBOX_RADIUS = 25.f
 KAMIKAZE_DAMAGE = 40
 KAMIKAZE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/ships/jackal/jackal_side_purple.png
-
-# Parallax
-
-PARALLAX_LAYER_1_PATH = ../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer1.png
-PARALLAX_LAYER_2_PATH = ../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer2.png
-PARALLAX_LAYER_3_PATH = ../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer3.png
-PARALLAX_LAYER_4_PATH = ../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer4.png

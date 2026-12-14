@@ -13,7 +13,7 @@ Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos, f
 		},
 		config.GetFloat("PLAYER_SPEED", 600.0f),
 		config.GetInt("PLAYER_HEALTH", 100),
-		screenHeight* config.GetFloat("PLAYER_HEIGHT_RATIO", 0.08f) * 0.5f
+		screenHeight * config.GetFloat("PLAYER_HEIGHT_RATIO", 0.08f) * 0.5f
 	),
 	m_shootCooldown(config.GetFloat("PLAYER_SHOOT_COOLDOWN", 0.2f)),
 	m_projectilePath(config.GetString("PLAYER_PROJECTILE_1", "")),
@@ -21,13 +21,12 @@ Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos, f
 	m_projectileDamage(config.GetInt("PLAYER_PROJECTILE_1_DAMAGE", 10)),
 	m_projectileSize({ config.GetFloat("PLAYER_PROJECTILE_1_SIZE", 24.0f), config.GetFloat("PLAYER_PROJECTILE_1_SIZE", 24.0f) })
 {
-	m_sprite.m_srcRect = { 0.0f, 0.0f, 96.0f, 48.0f };
-	m_anim.frameWidth = 96.0f;
-	m_anim.frameHeight = 48.0f;
-	if (event == Event::nothing ) { PlayIdleAnim(); }
+	SetupAnimation(96.0f, 48.0f);
+	PlayIdleAnim();
 }
 
-void Player::Input(float screenWidth, float screenHeight, float deltaTime) {
+void Player::Input(float screenWidth, float screenHeight, float deltaTime)
+{
 	InputManager& input = InputManager::Instance();
 	Vector2 direction = { 0.0f, 0.0f };
 
@@ -41,21 +40,24 @@ void Player::Input(float screenWidth, float screenHeight, float deltaTime) {
 		Move(direction.Normalized(), deltaTime);
 		m_position.x = std::clamp(m_position.x, m_radius, screenWidth - m_radius);
 		m_position.y = std::clamp(m_position.y, m_radius, screenHeight - m_radius);
-		if (event == Event::nothing) { PlayMoveAnim(); }
+		PlayMoveAnim();
 	}
 	else {
-		if (event == Event::nothing) { PlayIdleAnim(); }
+		PlayIdleAnim();
 	}
 }
 
-void Player::Update(float deltaTime) {
+void Player::Update(float deltaTime)
+{
 	if (m_shootTimer > 0.0f) {
-		m_shootTimer = std::max(0.0f, m_shootTimer - deltaTime);
+		m_shootTimer -= deltaTime;
+		if (m_shootTimer < 0.0f) { m_shootTimer = 0.0f; }
 	}
 	Entity::Update(deltaTime);
 }
 
-Projectile* Player::TryShoot(SDL_Renderer* renderer) {
+Projectile* Player::TryShoot(SDL_Renderer* renderer)
+{
 	if (m_shootTimer > 0.0f) {
 		return nullptr;
 	}

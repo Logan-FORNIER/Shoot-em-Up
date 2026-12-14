@@ -11,22 +11,22 @@ KamikazeEnemy::KamikazeEnemy(SDL_Renderer* renderer, const Config& config, Vecto
 		},
 		config.GetFloat("KAMIKAZE_SPEED", 350.f),
 		config.GetInt("KAMIKAZE_HEALTH", 20),
-		screenHeight* config.GetFloat("KAMIKAZE_HEIGHT_RATIO", 0.06f) * 0.5f,
+		screenHeight * config.GetFloat("KAMIKAZE_HEIGHT_RATIO", 0.06f) * 0.5f,
 		config.GetInt("KAMIKAZE_DAMAGE", 40)
 	)
 {
-	m_sprite.m_srcRect = { 0.0f, 0.0f, 80.0f, 48.0f };
-	m_anim.frameWidth = 80.0f;
-	m_anim.frameHeight = 48.0f;
-	m_anim.PlayAnimation(1, 4, 0.08f);
+	SetupAnimation(80.0f, 48.0f);
+	PlayMoveAnim();
 }
 
-void KamikazeEnemy::Update(float deltaTime, Vector2 playerPos) {
+void KamikazeEnemy::Update(float deltaTime, Vector2 playerPos)
+{
 	Vector2 direction = (playerPos - m_position).Normalized();
 	Move(direction, deltaTime);
 	Entity::Update(deltaTime);
 }
 
-Projectile* KamikazeEnemy::TryShoot(SDL_Renderer* renderer) {
+Projectile* KamikazeEnemy::TryShoot(SDL_Renderer* renderer)
+{
 	return nullptr;
 }

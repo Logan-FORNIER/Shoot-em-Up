@@ -12,8 +12,7 @@ bool RenderingManager::Init(const Config& config)
 		return false;
 	}
 
-	SDL_DisplayID display = SDL_GetPrimaryDisplay();
-	const SDL_DisplayMode* mode = SDL_GetDesktopDisplayMode(display);
+	const SDL_DisplayMode* mode = SDL_GetDesktopDisplayMode(SDL_GetPrimaryDisplay());
 	if (!mode) {
 		SDL_Log("Mode d'affichage introuvable : %s", SDL_GetError());
 		SDL_Quit();
@@ -29,20 +28,13 @@ bool RenderingManager::Init(const Config& config)
 		return false;
 	}
 
-
-	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_1_PATH", "").c_str(),
-		0.2f);
-
-	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_2_PATH", "").c_str(),
-		0.4f);
-
-	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_3_PATH", "").c_str(),
-		0.7f);
-
-	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_4_PATH", "").c_str(),
-		1.0f);
+	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_1_PATH", "").c_str(), 0.2f);
+	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_2_PATH", "").c_str(), 0.4f);
+	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_3_PATH", "").c_str(), 0.7f);
+	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_4_PATH", "").c_str(), 1.0f);
 
 	TTF_Init();
+
 	m_textEngine = TTF_CreateRendererTextEngine(m_renderer);
 	m_titleFont = TTF_OpenFont("C:/Windows/Fonts/arial.ttf", 72.0f);
 	m_subtitleFont = TTF_OpenFont("C:/Windows/Fonts/arial.ttf", 36.0f);
@@ -64,27 +56,16 @@ void RenderingManager::Clear()
 
 void RenderingManager::Shutdown()
 {
-	if (m_titleText) {
-		TTF_DestroyText(m_titleText);
-		m_titleText = nullptr;
-	}
-	if (m_startText) {
-		TTF_DestroyText(m_startText);
-		m_startText = nullptr;
-	}
-	if (m_titleFont) {
-		TTF_CloseFont(m_titleFont);
-		m_titleFont = nullptr;
-	}
-	if (m_subtitleFont) {
-		TTF_CloseFont(m_subtitleFont);
-		m_subtitleFont = nullptr;
-	}
+	if (m_titleText) { TTF_DestroyText(m_titleText); m_titleText = nullptr; }
+	if (m_startText) { TTF_DestroyText(m_startText); m_startText = nullptr; }
+	if (m_titleFont) { TTF_CloseFont(m_titleFont); m_titleFont = nullptr; }
+	if (m_subtitleFont) { TTF_CloseFont(m_subtitleFont); m_subtitleFont = nullptr; }
+
 	if (m_textEngine) {
 		TTF_DestroyRendererTextEngine(m_textEngine);
 		m_textEngine = nullptr;
+		TTF_Quit();
 	}
-	TTF_Quit();
 
 	if (m_renderer) {
 		m_parallax.DestroyParallax();
@@ -102,19 +83,22 @@ void RenderingManager::DrawBackground(float deltaTime)
 	m_parallax.RenderParallax(m_renderer, deltaTime, { m_width, m_height });
 }
 
+void RenderingManager::DrawCenteredText(TTF_Text* text, float posY)
+{
+	if (!text) { return; }
+
+	int textW = 0;
+	int textH = 0;
+	TTF_GetTextSize(text, &textW, &textH);
+	TTF_DrawRendererText(text, (m_width - textW) * 0.5f, posY - textH * 0.5f);
+}
+
 void RenderingManager::DrawStartScreen(float timeSeconds)
 {
-	if (m_titleText) {
-		int titleW = 0;
-		int titleH = 0;
-		TTF_GetTextSize(m_titleText, &titleW, &titleH);
-		TTF_DrawRendererText(m_titleText, (m_width - titleW) * 0.5f, m_height * 0.35f - titleH * 0.5f);
-	}
+	DrawCenteredText(m_titleText, m_height * 0.35f);
 
-	if (m_startText && std::fmod(timeSeconds, 1.0f) < 0.65f) {
-		int startW = 0;
-		int startH = 0;
-		TTF_GetTextSize(m_startText, &startW, &startH);
-		TTF_DrawRendererText(m_startText, (m_width - startW) * 0.5f, m_height * 0.55f - startH * 0.5f);
+	bool showStartText = static_cast<int>(timeSeconds * 2.0f) % 2 == 0;
+	if (showStartText) {
+		DrawCenteredText(m_startText, m_height * 0.55f);
 	}
 }

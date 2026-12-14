@@ -29,7 +29,7 @@ void Projectile::Update(float deltaTime)
 
 bool Projectile::IsOutOfScreen(float width, float height) const
 {
-	constexpr float margin = 50.0f; // Marge des bords extérieurs
+	float margin = 50.0f; // Marge des bords extérieurs
 
 	if (m_position.x < -margin || m_position.x > width + margin || m_position.y < -margin || m_position.y > height + margin) { // Vérification si le projectiles est bien en dehors de l'écran avec une marge de 50 px pour être sur
 		return true;

@@ -11,38 +11,29 @@ Enemy::Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, flo
 		},
 		config.GetFloat("ENEMY_SPEED", 200.0f),
 		config.GetInt("ENEMY_HEALTH", 30),
-		screenHeight* config.GetFloat("ENEMY_HEIGHT_RATIO", 0.07f) * 0.5f
+		screenHeight * config.GetFloat("ENEMY_HEIGHT_RATIO", 0.07f) * 0.5f
 	),
 	m_shootCooldown(config.GetFloat("ENEMY_SHOOT_COOLDOWN", 0.2f)),
+	m_stopX(stopX),
 	m_projectilePath(config.GetString("ENEMY_PROJECTILE_1", "")),
 	m_projectileSpeed(config.GetFloat("ENEMY_PROJECTILE_1_SPEED", 900.0f)),
 	m_projectileDamage(config.GetInt("ENEMY_PROJECTILE_1_DAMAGE", 10)),
-	m_projectileSize({ config.GetFloat("ENEMY_PROJECTILE_1_SIZE", 24.0f), config.GetFloat("ENEMY_PROJECTILE_1_SIZE", 24.0f) }),
-	m_stopX(stopX)
+	m_projectileSize({ config.GetFloat("ENEMY_PROJECTILE_1_SIZE", 24.0f), config.GetFloat("ENEMY_PROJECTILE_1_SIZE", 24.0f) })
 {
-	m_sprite.m_srcRect = { 0.0f, 0.0f, 80.0f, 48.0f };
-	m_anim.frameWidth = 80.0f;
-	m_anim.frameHeight = 48.0f;
+	SetupAnimation(80.0f, 48.0f);
 	m_anim.PlayAnimation(0, 4, 0.12f);
 	m_flip = SDL_FLIP_HORIZONTAL;
 }
 
 Enemy::Enemy(SDL_Renderer* renderer, const char* spritePath, Vector2 position, Vector2 size, float speed, int health, float radius, int contactDamage)
-	: Entity(
-		renderer,
-		spritePath,
-		position,
-		size,
-		speed,
-		health,
-		radius
-	),
+	: Entity(renderer, spritePath, position, size, speed, health, radius),
 	m_contactDamage(contactDamage)
 {
 	m_flip = SDL_FLIP_HORIZONTAL;
 }
 
-void Enemy::Update(float deltaTime, Vector2 playerPos) {
+void Enemy::Update(float deltaTime, Vector2 playerPos)
+{
 	if (m_position.x > m_stopX) {
 		Move({ -1.0f, 0.0f }, deltaTime);
 		if (m_position.x < m_stopX) {
@@ -51,17 +42,15 @@ void Enemy::Update(float deltaTime, Vector2 playerPos) {
 	}
 
 	if (m_shootTimer > 0.0f) {
-		m_shootTimer = std::max(0.0f, m_shootTimer - deltaTime);
+		m_shootTimer -= deltaTime;
+		if (m_shootTimer < 0.0f) { m_shootTimer = 0.0f; }
 	}
 	Entity::Update(deltaTime);
 }
 
-Projectile* Enemy::TryShoot(SDL_Renderer* renderer) {
-	if (m_position.x > m_stopX) {
-		return nullptr;
-	}
-
-	if (m_shootTimer > 0.0f) {
+Projectile* Enemy::TryShoot(SDL_Renderer* renderer)
+{
+	if (m_position.x > m_stopX || m_shootTimer > 0.0f) {
 		return nullptr;
 	}
 

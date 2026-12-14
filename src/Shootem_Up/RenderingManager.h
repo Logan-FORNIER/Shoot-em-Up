@@ -18,8 +18,10 @@ private:
 	TTF_Text* m_titleText = nullptr;
 	TTF_Text* m_startText = nullptr;
 
+	void DrawCenteredText(TTF_Text* text, float posY);
+
 public:
-	RenderingManager() {}
+	RenderingManager() = default;
 	~RenderingManager();
 
 	bool Init(const Config& config);

@@ -4,14 +4,6 @@
 #include "Sprite.h"
 #include "Animation.h"
 
-enum class Event
-{
-	nothing,
-	takesDamage,
-	dies,
-	spawns
-};
-
 class Entity
 {
 protected:
@@ -26,7 +18,8 @@ protected:
 
 	Sprite m_sprite;
 	Animation m_anim;
-	Event event = Event::nothing;
+
+	void SetupAnimation(float frameW, float frameH);
 
 public:
 	Entity(
@@ -38,7 +31,7 @@ public:
 		int health,
 		float radius
 	);
-	virtual ~Entity() {}
+	virtual ~Entity() = default;
 
 	virtual void Update(float deltaTime);
 	virtual void Draw(SDL_Renderer* renderer) const;
@@ -53,11 +46,10 @@ public:
 	void PlaySpawnAnim() { m_anim.PlayAnimation(4, 8); }
 
 	bool Intersects(const Entity& other) const;
-	bool IsDead() const { return m_currentHealth <= 0;}
+	bool IsDead() const { return m_currentHealth <= 0; }
 
 	Vector2 GetPosition() const { return m_position; }
 	Vector2 GetSize() const { return m_size; }
-
 	float GetRadius() const { return m_radius; }
 	int GetCurrentHealth() const { return m_currentHealth; }
 };

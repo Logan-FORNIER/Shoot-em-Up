@@ -7,9 +7,7 @@
 #include "player.h"
 #include "Projectile.h"
 #include "Enemy.h"
-
 #include "KamikazeEnemy.h"
-
 #include "Level.h"
 
 enum class GameState
@@ -23,17 +21,20 @@ class GameManager
 private:
 	bool m_isRunning = false;
 	GameState m_state = GameState::Menu;
-	Player* m_player;
+	Player* m_player = nullptr;
 	std::vector<Projectile*> m_projectiles;
-	std::vector<Enemy*> m_enemy;
-
+	std::vector<Enemy*> m_enemies;
 	Level* m_level = nullptr;
 
+	void UpdateEnemies(SDL_Renderer* renderer, float deltaTime);
+	void UpdateProjectiles(RenderingManager& rm, float deltaTime);
+	void Render(RenderingManager& rm, float deltaTime);
+	void SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config, float screenWidth, float screenHeight);
+
 public:
-	GameManager() {}
+	GameManager() = default;
+	~GameManager();
 
 	void Initialize(RenderingManager& rm, const Config& config);
 	void Run(RenderingManager& rm, const Config& config);
-
-	void SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config, float screenWidth, float screenHeight);
 };
