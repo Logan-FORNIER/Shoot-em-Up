@@ -4,23 +4,23 @@
 
 void GameManager::Initialize(RenderingManager& rm, const Config& config) {
 	Vector2 center = { rm.GetWidth() * 0.5f, rm.GetHeight() * 0.5f };
-	m_player = std::make_unique<Player>(rm.GetRenderer(), config, center);
+	m_player = std::make_unique<Player>(rm.GetRenderer(), config, center, rm.GetHeight());
 
 	Vector2 enemyPos = { rm.GetWidth() + 100.0f, rm.GetHeight() * 0.5f };
 	float enemyStopX = rm.GetWidth() * 0.75f;
-	m_enemy.push_back(std::make_unique<Enemy>(rm.GetRenderer(), config, enemyPos, enemyStopX));
+	m_enemy.push_back(std::make_unique<Enemy>(rm.GetRenderer(), config, enemyPos, enemyStopX, rm.GetHeight()));
 
 	Vector2 kamikazePos = { rm.GetWidth() + 100.0f, rm.GetHeight() * 0.7f };
-	m_enemy.push_back(std::make_unique<KamikazeEnemy>(rm.GetRenderer(), config, kamikazePos));
+	m_enemy.push_back(std::make_unique<KamikazeEnemy>(rm.GetRenderer(), config, kamikazePos, rm.GetHeight()));
 
 	m_isRunning = true;
 
-	std::ifstream levelFile(".. / .. / config/level.txt");
+	std::ifstream levelFile(config.GetString("LEVEL_PATH", "../../config/level.txt"));
 	if (levelFile.is_open()) //Securité de chargement du Level.txt
 	{
 		try {
 			m_level = new Level(levelFile);
-			SpawnEntitiesFromLevel(rm.GetRenderer(), config, rm.GetHeight());
+			SpawnEntitiesFromLevel(rm.GetRenderer(), config, rm.GetWidth(), rm.GetHeight());
 		}
 		catch (const std::invalid_argument& e) {
 			SDL_Log("Erreur de chargement du niveau : %s", e.what());
@@ -140,13 +140,12 @@ void GameManager::Run(RenderingManager& rm, const Config& config) {
 	}
 }
 
-void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config, float screenHeight)
+void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config, float screenWidth, float screenHeight)
 {
 	if (!m_level) return; // securité si niveau n'existe pas
 
-	const float rowHeight = screenHeight / static_cast<float>(m_level->GetHeight());
-
-	float tileSize = static_cast<float>(config.GetInt("TILE_SIZE", 64));
+	const float Width = screenWidth / static_cast<float>(m_level->GetWidth());
+	const float Height = screenHeight / static_cast<float>(m_level->GetHeight());
 
 	for (size_t y = 0; y < m_level->GetHeight(); y++)
 	{
@@ -154,13 +153,13 @@ void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& c
 		{
 			Tile tile = m_level->GetCell(x, y);
 
-			Vector2 position = { (static_cast<float>(x) + 0.5f) * tileSize, (static_cast<float>(y) + 0.5f) * rowHeight };
+			Vector2 position = { (static_cast<float>(x) + 0.5f) * Width, (static_cast<float>(y) + 0.5f) * Height };
 
-			if (tile == Tile::EnemyHover) {m_enemy.push_back(std::make_unique<Enemy> 
-				(renderer, config, position, position.x));
+			if (tile == Tile::EnemyHover) {
+				m_enemy.push_back(std::make_unique<Enemy>(renderer, config, position, position.x, screenHeight));
 			}
-			else if (tile == Tile::EnemyKamikaze) {m_enemy.push_back(std::make_unique<KamikazeEnemy>
-				(renderer, config, position));
+			else if (tile == Tile::EnemyKamikaze) {
+				m_enemy.push_back(std::make_unique<KamikazeEnemy>(renderer, config, position, screenHeight));
 			}
 		}
 	}

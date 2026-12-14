@@ -2,15 +2,18 @@
 #include "InputManager.h"
 #include <algorithm>
 
-Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos)
+Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos, float screenHeight)
 	: Entity(
 		renderer,
 		config.GetString("PLAYER_SPRITE_PATH", "").c_str(),
 		startPos,
-		{ config.GetFloat("PLAYER_WIDTH", 128.0f), config.GetFloat("PLAYER_HEIGHT", 64.0f) },
+		{
+			screenHeight * config.GetFloat("PLAYER_HEIGHT_RATIO", 0.08f) * (96.0f / 48.0f),
+			screenHeight * config.GetFloat("PLAYER_HEIGHT_RATIO", 0.08f)
+		},
 		config.GetFloat("PLAYER_SPEED", 600.0f),
 		config.GetInt("PLAYER_HEALTH", 100),
-		config.GetFloat("PLAYER_HITBOX_RADIUS", 50.0f)
+		screenHeight* config.GetFloat("PLAYER_HEIGHT_RATIO", 0.08f) * 0.5f
 	),
 	m_shootCooldown(config.GetFloat("PLAYER_SHOOT_COOLDOWN", 0.2f)),
 	m_projectilePath(config.GetString("PLAYER_PROJECTILE_1", "")),

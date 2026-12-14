@@ -1,14 +1,17 @@
 #include "Enemy.h"
 
-Enemy::Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, float stopX)
+Enemy::Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, float stopX, float screenHeight)
 	: Entity(
 		renderer,
 		config.GetString("ENEMY_SPRITE_PATH", "").c_str(),
 		position,
-		{ config.GetFloat("ENEMY_WIDTH", 100.0f), config.GetFloat("ENEMY_HEIGHT", 60.0f) },
+		{
+			screenHeight * config.GetFloat("ENEMY_HEIGHT_RATIO", 0.07f) * (80.0f / 48.0f),
+			screenHeight * config.GetFloat("ENEMY_HEIGHT_RATIO", 0.07f)
+		},
 		config.GetFloat("ENEMY_SPEED", 200.0f),
 		config.GetInt("ENEMY_HEALTH", 30),
-		config.GetFloat("ENEMY_HITBOX_RADIUS", 25.0f)
+		screenHeight* config.GetFloat("ENEMY_HEIGHT_RATIO", 0.07f) * 0.5f
 	),
 	m_shootCooldown(config.GetFloat("ENEMY_SHOOT_COOLDOWN", 0.2f)),
 	m_projectilePath(config.GetString("ENEMY_PROJECTILE_1", "")),

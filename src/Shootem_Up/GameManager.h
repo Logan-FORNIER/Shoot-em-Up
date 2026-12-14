@@ -29,5 +29,5 @@ public:
 	void Initialize(RenderingManager& rm, const Config& config);
 	void Run(RenderingManager& rm, const Config& config);
 
-	void SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config, float screenHeight);
+	void SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config, float screenWidth, float screenHeight);
 };

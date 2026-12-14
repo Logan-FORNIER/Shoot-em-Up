@@ -17,7 +17,7 @@ private:
 	Vector2 m_projectileSize;
 
 public:
-	Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos);
+	Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos, float screenHeight);
 
 	void Input(float screenWidth, float screenHeight, float deltaTime);
 	void Update(float deltaTime) override;
