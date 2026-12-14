@@ -65,7 +65,7 @@ Projectile* Enemy::TryShoot(SDL_Renderer* renderer)
 	m_shootTimer = m_shootCooldown;
 
 	Vector2 spawnPos;
-	spawnPos.x = m_position.x + m_size.x;
+	spawnPos.x = m_position.x;
 	spawnPos.y = m_position.y + m_size.x * 0.29f;
 
 	Vector2 direction = { -1.0f, 0.0f };
