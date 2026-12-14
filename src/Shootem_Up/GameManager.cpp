@@ -74,13 +74,17 @@ void GameManager::Run(RenderingManager& rm, const Config& config) {
 						m_projectiles.push_back(std::move(proj));
 					}
 
-					if (m_enemy[i]->Intersects(*m_player)) {
-						if (m_enemy[i]->GetContactDamage() > 0) {
-							m_player->TakeDamage(m_enemy[i]->GetContactDamage());
-						}
-						m_enemy[i]->TakeDamage(m_enemy[i]->GetCurrentHealth());
+				if (m_enemy[i]->Intersects(*m_player)) {
+					if (m_enemy[i]->GetContactDamage() > 0) {
+						m_player->TakeDamage(m_enemy[i]->GetContactDamage());
 					}
+					m_enemy[i]->TakeDamage(m_enemy[i]->GetCurrentHealth());
 				}
+			}
+			else
+			{
+				m_player->PlayDeathAnim();
+			}
 
 				if (m_enemy[i]->IsDead()) {
 					delete m_enemy[i];

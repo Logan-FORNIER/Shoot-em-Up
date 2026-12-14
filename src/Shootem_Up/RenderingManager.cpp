@@ -5,7 +5,7 @@ RenderingManager::~RenderingManager()
 	Shutdown();
 }
 
-bool RenderingManager::Init()
+bool RenderingManager::Init(const Config& config)
 {
 	if (!SDL_Init(SDL_INIT_VIDEO)) {
 		SDL_Log("Initialisation SDL impossible : %s", SDL_GetError());
@@ -30,20 +30,16 @@ bool RenderingManager::Init()
 	}
 
 
-	m_parallax.AddLayers(m_renderer,
-		"../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer1.png",
+	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_1_PATH", "").c_str(),
 		0.2f);
 
-	m_parallax.AddLayers(m_renderer,
-		"../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer2.png",
+	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_2_PATH", "").c_str(),
 		0.4f);
 
-	m_parallax.AddLayers(m_renderer,
-		"../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer3.png",
+	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_3_PATH", "").c_str(),
 		0.7f);
 
-	m_parallax.AddLayers(m_renderer,
-		"../../res/Shootem_Up/2D Space Parallax Backgrounds/Purple/T_PurpleBackground_Version2_Layer4.png",
+	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_4_PATH", "").c_str(),
 		1.0f);
 
 	TTF_Init();

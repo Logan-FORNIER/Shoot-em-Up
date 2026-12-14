@@ -4,6 +4,14 @@
 #include "Sprite.h"
 #include "Animation.h"
 
+enum class Event
+{
+	nothing,
+	takesDamage,
+	dies,
+	spawns
+};
+
 class Entity
 {
 protected:
@@ -18,6 +26,7 @@ protected:
 
 	Sprite m_sprite;
 	Animation m_anim;
+	Event event = Event::nothing;
 
 public:
 	Entity(
@@ -36,11 +45,19 @@ public:
 
 	void Move(Vector2 direction, float deltaTime);
 	void TakeDamage(int damage);
-	bool Intersects(const Entity& other) const;
 
-	bool IsDead() const { return m_currentHealth <= 0; }
+	void PlayIdleAnim() { m_anim.PlayAnimation(0, 4, 0.15f); }
+	void PlayMoveAnim() { m_anim.PlayAnimation(1, 4, 0.08f); }
+	void PlayDamagedAnim() { m_anim.PlayAnimation(2, 4); }
+	void PlayDeathAnim() { m_anim.PlayAnimation(3, 10); }
+	void PlaySpawnAnim() { m_anim.PlayAnimation(4, 8); }
+
+	bool Intersects(const Entity& other) const;
+	bool IsDead() const { return m_currentHealth <= 0;}
+
 	Vector2 GetPosition() const { return m_position; }
 	Vector2 GetSize() const { return m_size; }
+
 	float GetRadius() const { return m_radius; }
 	int GetCurrentHealth() const { return m_currentHealth; }
 };

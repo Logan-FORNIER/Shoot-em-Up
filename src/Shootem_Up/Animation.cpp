@@ -1,6 +1,6 @@
 #include "Animation.h"
 
-void Animation::Update(float deltatime, SDL_FRect& srcRect)
+void Animation::UpdateAnimation(float deltatime, SDL_FRect& srcRect)
 {
 	if (frameCount <= 1) { return; }
 
@@ -17,7 +17,7 @@ void Animation::Update(float deltatime, SDL_FRect& srcRect)
 	srcRect.h = frameHeight;
 }
 
-void Animation::Play(int newRow, int newFrameCount, float newDuration)
+void Animation::PlayAnimation(int newRow, int newFrameCount, float newDuration)
 {
 	if (row == newRow && frameCount == newFrameCount) { return; }
 
@@ -26,4 +26,5 @@ void Animation::Play(int newRow, int newFrameCount, float newDuration)
 	frameDuration = newDuration;
 	currentFrame = 0;
 	timer = 0.0f;
+
 }

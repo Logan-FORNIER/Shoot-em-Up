@@ -18,7 +18,7 @@ Projectile::Projectile(
 	m_sprite.m_srcRect = { 0.0f, 0.0f, 16.0f, 16.0f };
 	m_anim.frameWidth = 16.0f;
 	m_anim.frameHeight = 16.0f;
-	m_anim.Play(0, 4, 0.07f);
+	m_anim.PlayAnimation(0, 4, 0.07f);
 }
 
 void Projectile::Update(float deltaTime)

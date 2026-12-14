@@ -22,7 +22,7 @@ Entity::Entity(
 
 void Entity::Update(float deltaTime)
 {
-	m_anim.Update(deltaTime, m_sprite.m_srcRect);
+	m_anim.UpdateAnimation(deltaTime, m_sprite.m_srcRect);
 	m_sprite.SetPosition(m_position);
 }
 
@@ -38,10 +38,14 @@ void Entity::Move(Vector2 direction, float deltaTime)
 
 void Entity::TakeDamage(int damage)
 {
+	event = Event::takesDamage;
 	m_currentHealth -= damage;
 	if (m_currentHealth < 0) {
 		m_currentHealth = 0;
 	}
+	if (event == Event::takesDamage) { PlayDamagedAnim(); }
+	event = Event::nothing;
+
 }
 
 bool Entity::Intersects(const Entity& other) const
