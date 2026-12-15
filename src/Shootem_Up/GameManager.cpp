@@ -16,6 +16,10 @@ GameManager::~GameManager()
 	for (Projectile* proj : m_projectiles) {
 		delete proj;
 	}
+	for (HomingProjectile* hProj : m_homingProjectiles)
+	{
+		delete hProj;
+	}
 }
 
 void GameManager::Initialize(RenderingManager& rm, const Config& config)
@@ -78,6 +82,11 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 				if (input.IsMouseButtonDown(SDL_BUTTON_LEFT)) {
 					if (Projectile* proj = m_player->TryShoot(renderer)) {
 						m_projectiles.push_back(proj);
+					}
+				}
+				if (input.IsMouseButtonDown(SDL_BUTTON_RIGHT)) {
+					if (HomingProjectile* hProj = m_player->TryShootHoming(renderer)) {
+
 					}
 				}
 			}
@@ -238,6 +247,9 @@ void GameManager::Render(RenderingManager& rm, float deltaTime)
 	}
 	for (const Projectile* proj : m_projectiles) {
 		proj->Draw(renderer);
+	}
+	for (const HomingProjectile* hProj : m_homingProjectiles) {
+		hProj->Draw(renderer);
 	}
 
 	m_player->Draw(renderer);

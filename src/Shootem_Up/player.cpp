@@ -105,3 +105,38 @@ Projectile* Player::TryShoot(SDL_Renderer* renderer)
 
 	return proj;
 }
+HomingProjectile* Player::TryShootHoming(SDL_Renderer* renderer)
+{
+	if (m_shootTimer > 0.0f) {
+		return nullptr;
+	}
+
+	m_shootTimer = m_shootCooldown;
+
+	Vector2 spawnPos;
+	spawnPos.x = m_position.x + m_size.x;
+	spawnPos.y = m_position.y - 30;
+
+	Vector2 direction = { 1.0f, 0.0f };
+	bool isFromPlayer = true;
+	Vector2 animeSize = { 48.0f, 48.0f };
+	int animRow = 0;
+
+	HomingProjectile* hProj = new HomingProjectile(
+		renderer,
+		m_projectilePath.c_str(),
+		spawnPos,
+		direction,
+		m_projectileSpeed,
+		m_projectileDamage,
+		m_projectileSize,
+		isFromPlayer,
+		animeSize,
+		animRow
+	);
+
+	hProj->SetHitbox(m_projHitBoxLeft, m_projHitBoxRight, m_projHitBoxTop, m_projHitBoxBottom);
+
+	return hProj;
+}
+

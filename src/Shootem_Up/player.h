@@ -3,6 +3,7 @@
 #include "Entity.h"
 #include "Config.h"
 #include "Projectile.h"
+#include "HomingProjectile.h"
 
 class Player : public Entity
 {
@@ -26,4 +27,5 @@ public:
 	void Input(float screenWidth, float screenHeight, float deltaTime);
 	void Update(float deltaTime) override;
 	Projectile* TryShoot(SDL_Renderer* renderer);
+	HomingProjectile* TryShootHoming(SDL_Renderer* renderer);
 };
