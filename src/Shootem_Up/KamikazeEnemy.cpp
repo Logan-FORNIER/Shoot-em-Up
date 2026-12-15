@@ -18,9 +18,9 @@ KamikazeEnemy::KamikazeEnemy(SDL_Renderer* renderer, const Config& config, Vecto
 	SetupAnimation(96.0f, 48.0f);
 	PlaySpawnAnim();
 	m_hitboxLeft = config.GetFloat("KAMIKAZE_HB_LEFT", 0.0f);
-	m_hitboxRight = config.GetFloat("KAMIKAZE_HB_RIGHT", 0.0f);
-	m_hitboxTop = config.GetFloat("KAMIKAZE_HB_TOP", 0.0f);
-	m_hitboxBottom = config.GetFloat("KAMIKAZE_HB_BOTTOM", 0.0f);
+	m_hitboxRight = config.GetFloat("KAMIKAZE_HB_RIGHT", 30.0f);
+	m_hitboxTop = config.GetFloat("KAMIKAZE_HB_TOP", 5.0f);
+	m_hitboxBottom = config.GetFloat("KAMIKAZE_HB_BOTTOM", 5.0f);
 }
 
 void KamikazeEnemy::Update(float deltaTime, Vector2 playerPos)

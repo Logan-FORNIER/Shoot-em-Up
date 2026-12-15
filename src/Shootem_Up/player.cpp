@@ -26,10 +26,10 @@ Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos, f
 {
 	SetupAnimation(96.0f, 48.0f);
 	PlaySpawnAnim();
-	m_hitboxLeft = config.GetFloat("PLAYER_HB_LEFT", 0.0f);
-	m_hitboxRight = config.GetFloat("PLAYER_HB_RIGHT", 0.0f);
-	m_hitboxTop = config.GetFloat("PLAYER_HB_TOP", 0.0f);
-	m_hitboxBottom = config.GetFloat("PLAYER_HB_BOTTOM", 0.0f);
+	m_hitboxLeft = config.GetFloat("PLAYER_HB_LEFT", 40.0f);
+	m_hitboxRight = config.GetFloat("PLAYER_HB_RIGHT", 5.0f);
+	m_hitboxTop = config.GetFloat("PLAYER_HB_TOP", 65.0f);
+	m_hitboxBottom = config.GetFloat("PLAYER_HB_BOTTOM", 65.0f);
 }
 
 void Player::Input(float screenWidth, float screenHeight, float deltaTime)
@@ -81,7 +81,7 @@ Projectile* Player::TryShoot(SDL_Renderer* renderer)
 
 	Vector2 spawnPos;
 	spawnPos.x = m_position.x + m_size.x;
-	spawnPos.y = m_position.y + m_size.x * 0.10f;
+	spawnPos.y = m_position.y - 30;
 
 	Vector2 direction = { 1.0f, 0.0f };
 	bool isFromPlayer = true;
