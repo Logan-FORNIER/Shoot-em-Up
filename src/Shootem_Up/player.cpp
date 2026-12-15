@@ -11,7 +11,7 @@ Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos, f
 			screenHeight * config.GetFloat("PLAYER_HEIGHT_RATIO", 0.08f)
 		},
 		config.GetFloat("PLAYER_SPEED", 600.0f),
-		config.GetInt("PLAYER_HEALTH", 100),
+		config.GetInt("PLAYER_HEALTH", 3),
 		screenHeight * config.GetFloat("PLAYER_HEIGHT_RATIO", 0.08f) * 0.5f
 	),
 	m_shootCooldown(config.GetFloat("PLAYER_SHOOT_COOLDOWN", 0.2f)),

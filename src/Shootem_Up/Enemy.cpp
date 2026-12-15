@@ -10,7 +10,7 @@ Enemy::Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, flo
 			screenHeight * config.GetFloat("ENEMY_HEIGHT_RATIO", 0.07f)
 		},
 		config.GetFloat("ENEMY_SPEED", 200.0f),
-		config.GetInt("ENEMY_HEALTH", 30),
+		config.GetInt("ENEMY_HEALTH", 1),
 		screenHeight * config.GetFloat("ENEMY_HEIGHT_RATIO", 0.07f) * 0.5f
 	),
 	m_shootCooldown(config.GetFloat("ENEMY_SHOOT_COOLDOWN", 0.2f)),

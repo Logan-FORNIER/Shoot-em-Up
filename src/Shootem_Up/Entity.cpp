@@ -47,6 +47,13 @@ void Entity::Move(Vector2 direction, float deltaTime)
 	m_position = m_position + direction * (m_speed * deltaTime);
 }
 
+bool Entity::IsOutOfScreen(float width, float height) const
+{
+	constexpr float margin = 50.0f;
+	return m_position.x < -margin || m_position.x > width + margin ||
+		m_position.y < -margin || m_position.y > height + margin;
+}
+
 void Entity::TakeDamage(int damage)
 {
 	m_currentHealth -= damage;

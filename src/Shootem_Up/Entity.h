@@ -42,6 +42,7 @@ public:
 	virtual void Draw(SDL_Renderer* renderer) const;
 
 	void Move(Vector2 direction, float deltaTime);
+	bool IsOutOfScreen(float width, float height) const;
 	void TakeDamage(int damage);
 
 	void PlayIdleAnim() { m_anim.PlayAnimation(0, 4, 0.15f); }
