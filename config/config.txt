@@ -17,18 +17,19 @@ PLAYER_HEALTH = 3
 PLAYER_SPEED = 850.f
 PLAYER_WIDTH = 128.f
 PLAYER_HEIGHT = 64.f
-PLAYER_HB_LEFT = 50.f
-PLAYER_HB_RIGHT = 20.f
-PLAYER_HB_TOP = 30.f
-PLAYER_HB_BOTTOM = 30.f
+PLAYER_HITBOX_LEFT = 50.f
+PLAYER_HITBOX_RIGHT = 20.f
+PLAYER_HITBOX_TOP = 30.f
+PLAYER_HITBOX_BOTTOM = 30.f
 PLAYER_SHOOT_COOLDOWN = 0.3f
 PLAYER_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/solar_dominion/ships/sovereign/sovereign_side_blue.png
+PLAYER_LIFE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/kit/hud/life/life.png
 
 # Player Projectile
 
 PLAYER_PROJECTILE_1 = ../../res/Shootem_Up/SciFiStarships/starships/solar_dominion/ships/sovereign/weapon/sovereign_weapon_side.png
 PLAYER_PROJECTILE_1_SPEED = 1000.f
-PLAYER_PROJECTILE_1_DAMAGE = 10
+PLAYER_PROJECTILE_1_DAMAGE = 1
 PLAYER_PROJECTILE_1_SIZE = 150.f
 
 PLAYER_PROJECTILE_1_HITBOX_LEFT = 0.38f
@@ -44,10 +45,10 @@ ENEMY_HEALTH = 1
 ENEMY_SPEED = 200.f
 ENEMY_WIDTH = 100.f
 ENEMY_HEIGHT = 60.f
-ENEMY_HB_LEFT = 20.f
-ENEMY_HB_RIGHT = 75.f
-ENEMY_HB_TOP = 40.f
-ENEMY_HB_BOTTOM = 40.f
+ENEMY_HITBOX_LEFT = 20.f
+ENEMY_HITBOX_RIGHT = 75.f
+ENEMY_HITBOX_TOP = 40.f
+ENEMY_HITBOX_BOTTOM = 40.f
 ENEMY_SHOOT_COOLDOWN = 1.f
 ENEMY_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/ships/scrapjaw/scrapjaw_side.png
 
@@ -55,7 +56,7 @@ ENEMY_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders
 
 ENEMY_PROJECTILE_1 = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/ships/scrapjaw/weapon/scrapjaw_weapon_side.png
 ENEMY_PROJECTILE_1_SPEED = 800.f
-ENEMY_PROJECTILE_1_DAMAGE = 35.f
+ENEMY_PROJECTILE_1_DAMAGE = 1.f
 ENEMY_PROJECTILE_1_SIZE = 150.f
 
 ENEMY_PROJECTILE_1_HITBOX_LEFT = 0.38f
@@ -70,18 +71,17 @@ KAMIKAZE_HEALTH = 1
 KAMIKAZE_SPEED = 350.f
 KAMIKAZE_WIDTH = 96.f
 KAMIKAZE_HEIGHT = 48.f
-KAMIKAZE_HB_LEFT = 20.f
-KAMIKAZE_HB_RIGHT = 75.f
-KAMIKAZE_HB_TOP = 40.f
-KAMIKAZE_HB_BOTTOM = 40.f
-KAMIKAZE_DAMAGE = 40
-KAMIKAZE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/ships/skullbreaker/skullbreaker_side.png
+KAMIKAZE_HITBOX_LEFT = 20.f
+KAMIKAZE_HITBOX_RIGHT = 75.f
+KAMIKAZE_HITBOX_TOP = 40.f
+KAMIKAZE_HITBOX_BOTTOM = 40.f
 KAMIKAZE_DAMAGE = 1
+KAMIKAZE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/ships/skullbreaker/skullbreaker_side.png
 
 # Obstacles
 
 OBSTACLE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/frames/kit/obstacles/ast_rock_m/idle/00.png
-OBSTACLE_SIZE = 64
+OBSTACLE_SIZE = 256.0f
 OBSTACLE_HEALTH = 1
 OBSTACLE_DAMAGE = 1
 OBSTACLE_SPEED = 200

@@ -54,8 +54,11 @@ bool RenderingManager::Init(const Config& config)
 	m_quitText = TTF_CreateText(m_textEngine, m_subtitleFont, "PRESS ESC TO QUIT", 0);
 	TTF_SetTextColor(m_quitText, 255, 255, 255, 255);
 
-	m_hpText = TTF_CreateText(m_textEngine, m_subtitleFont, "HP: 100", 0);
-	TTF_SetTextColor(m_hpText, 255, 0, 0, 255);
+	float lifeH = m_height * 0.05f;
+	float lifeW = lifeH * (12.0f / 14.0f);
+
+	m_life = new Sprite(m_renderer, config.GetString("PLAYER_LIFE_SPRITE_PATH", "").c_str(), {lifeW, lifeH});
+	m_life->m_srcRect = { 0.0f, 0.0f, 12.0f, 14.0f };
 
 	return true;
 }
@@ -75,7 +78,8 @@ void RenderingManager::Shutdown()
 	if (m_titleFont) { TTF_CloseFont(m_titleFont); m_titleFont = nullptr; }
 	if (m_subtitleFont) { TTF_CloseFont(m_subtitleFont); m_subtitleFont = nullptr; }
 	if (m_victoryText) { TTF_DestroyText(m_victoryText); m_victoryText = nullptr; }
-	if (m_hpText) { TTF_DestroyText(m_hpText); m_hpText = nullptr; }
+
+	if (m_life) { delete m_life; m_life = nullptr; }
 
 	if (m_textEngine) {
 		TTF_DestroyRendererTextEngine(m_textEngine);
@@ -129,7 +133,8 @@ void RenderingManager::DrawGameOverScreen(float timeSeconds)
 	}
 }
 
-void RenderingManager::DrawVictoryScreen(float timeSecond) {
+void RenderingManager::DrawVictoryScreen(float timeSecond) 
+{
 	DrawCenteredText(m_victoryText, m_height * 0.40f);
 
 	bool showQuitText = static_cast<int>(timeSecond * 2.0f) % 2 == 0;
@@ -138,20 +143,11 @@ void RenderingManager::DrawVictoryScreen(float timeSecond) {
 	}
 }
 
-void RenderingManager::DrawPlayerHealth(int hp) {
-	std::string Health = "HP: " + std::to_string(hp);
-
-	TTF_SetTextString(m_hpText, Health.c_str(), 0);	
-
-	if (hp > 70) {
-		TTF_SetTextColor(m_hpText, 0, 255, 0, 255);
+void RenderingManager::DrawPlayerHealth(int hp) 
+{
+	for (int i = 0; i < hp; i++) {
+		float posX = 20.0f + i * (m_life->m_dstRect.w + 10.0f);
+		m_life->SetPosition({ posX, 20.0f });
+		m_life->Draw(m_renderer);
 	}
-	else if (hp > 30) {
-		TTF_SetTextColor(m_hpText, 255, 165, 0, 255);
-	}
-	else {
-		TTF_SetTextColor(m_hpText, 255, 0, 0, 255);
-	}
-
-	TTF_DrawRendererText(m_hpText, 20, 20);
 }

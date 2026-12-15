@@ -1,12 +1,16 @@
 #pragma once
 #include "Parallax.h"
 #include "Config.h"
+#include "Sprite.h"
 #include <SDL3_ttf/SDL_ttf.h>
 
 class RenderingManager {
 private:
 	SDL_Window* m_window = nullptr;
 	SDL_Renderer* m_renderer = nullptr;
+
+	Sprite* m_life = nullptr;
+
 	float m_width = 0.0f;
 	float m_height = 0.0f;
 
@@ -20,7 +24,6 @@ private:
 	TTF_Text* m_gameOverText = nullptr;
 	TTF_Text* m_quitText = nullptr;
 	TTF_Text* m_victoryText = nullptr;
-	TTF_Text* m_hpText = nullptr;
 
 	void DrawCenteredText(TTF_Text* text, float posY);
 
