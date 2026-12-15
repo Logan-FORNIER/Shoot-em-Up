@@ -1,0 +1,24 @@
+{
+  "name": "fx_fireslash",
+  "kind": "slash",
+  "cell": [
+    30,
+    29
+  ],
+  "animations": {
+    "swipe": {
+      "row": 0,
+      "frames": 6,
+      "frame_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "fx_fireslash.png"
+}

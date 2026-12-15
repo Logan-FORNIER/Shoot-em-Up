@@ -48,8 +48,14 @@ bool RenderingManager::Init(const Config& config)
 	m_gameOverText = TTF_CreateText(m_textEngine, m_titleFont, "GAME OVER", 0);
 	TTF_SetTextColor(m_gameOverText, 255, 0, 0, 255);
 
+	m_victoryText = TTF_CreateText(m_textEngine, m_titleFont, "VICTORY", 0);
+	TTF_SetTextColor(m_victoryText, 0, 255, 0, 255);
+
 	m_quitText = TTF_CreateText(m_textEngine, m_subtitleFont, "PRESS ESC TO QUIT", 0);
 	TTF_SetTextColor(m_quitText, 255, 255, 255, 255);
+
+	m_hpText = TTF_CreateText(m_textEngine, m_subtitleFont, "HP: 100", 0);
+	TTF_SetTextColor(m_hpText, 255, 0, 0, 255);
 
 	return true;
 }
@@ -68,6 +74,8 @@ void RenderingManager::Shutdown()
 	if (m_quitText) { TTF_DestroyText(m_quitText); m_quitText = nullptr; }
 	if (m_titleFont) { TTF_CloseFont(m_titleFont); m_titleFont = nullptr; }
 	if (m_subtitleFont) { TTF_CloseFont(m_subtitleFont); m_subtitleFont = nullptr; }
+	if (m_victoryText) { TTF_DestroyText(m_victoryText); m_victoryText = nullptr; }
+	if (m_hpText) { TTF_DestroyText(m_hpText); m_hpText = nullptr; }
 
 	if (m_textEngine) {
 		TTF_DestroyRendererTextEngine(m_textEngine);
@@ -119,4 +127,31 @@ void RenderingManager::DrawGameOverScreen(float timeSeconds)
 	if (showQuitText) {
 		DrawCenteredText(m_quitText, m_height * 0.58f);
 	}
+}
+
+void RenderingManager::DrawVictoryScreen(float timeSecond) {
+	DrawCenteredText(m_victoryText, m_height * 0.40f);
+
+	bool showQuitText = static_cast<int>(timeSecond * 2.0f) % 2 == 0;
+	if (showQuitText) {
+		DrawCenteredText(m_quitText, m_height * 0.58f);
+	}
+}
+
+void RenderingManager::DrawPlayerHealth(int hp) {
+	std::string Health = "HP: " + std::to_string(hp);
+
+	TTF_SetTextString(m_hpText, Health.c_str(), 0);	
+
+	if (hp > 70) {
+		TTF_SetTextColor(m_hpText, 0, 255, 0, 255);
+	}
+	else if (hp > 30) {
+		TTF_SetTextColor(m_hpText, 255, 165, 0, 255);
+	}
+	else {
+		TTF_SetTextColor(m_hpText, 255, 0, 0, 255);
+	}
+
+	TTF_DrawRendererText(m_hpText, 20, 20);
 }

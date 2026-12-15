@@ -1,0 +1,22 @@
+{
+  "name": "astral_debris_07",
+  "kind": "debris",
+  "cell": [
+    16,
+    16
+  ],
+  "animations": {
+    "tumble": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "loop": true
+    }
+  },
+  "sheet": "astral_debris_07.png"
+}

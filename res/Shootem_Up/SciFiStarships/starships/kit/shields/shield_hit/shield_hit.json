@@ -1,0 +1,35 @@
+{
+  "name": "shield_hit",
+  "group": "shields",
+  "cell": [
+    64,
+    64
+  ],
+  "columns": 6,
+  "animations": {
+    "shield": {
+      "row": 0,
+      "frames": 6,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "shield_hit.png",
+    "blue": "shield_hit_blue.png",
+    "green": "shield_hit_green.png",
+    "yellow": "shield_hit_yellow.png",
+    "red": "shield_hit_red.png",
+    "violet": "shield_hit_violet.png"
+  },
+  "colour": "cyan",
+  "radius": 27,
+  "note": "centre the 64x64 cell on the ship"
+}

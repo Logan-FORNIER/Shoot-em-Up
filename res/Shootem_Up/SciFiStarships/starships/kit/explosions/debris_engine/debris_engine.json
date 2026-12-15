@@ -1,0 +1,26 @@
+{
+  "name": "debris_engine",
+  "group": "explosions",
+  "cell": [
+    20,
+    20
+  ],
+  "columns": 4,
+  "animations": {
+    "tumble": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "loop": true
+    }
+  },
+  "sheets": {
+    "default": "debris_engine.png"
+  },
+  "note": "throw it out of an explosion; rotate or flip for variety"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "beam",
+  "group": "bullets",
+  "cell": [
+    16,
+    16
+  ],
+  "columns": 4,
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    },
+    "head": {
+      "row": 1,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheets": {
+    "default": "beam.png",
+    "orange": "beam_orange.png",
+    "yellow": "beam_yellow.png",
+    "green": "beam_green.png",
+    "cyan": "beam_cyan.png",
+    "blue": "beam_blue.png",
+    "violet": "beam_violet.png",
+    "pink": "beam_pink.png"
+  },
+  "colour": "red",
+  "hit_halfwidth": 3,
+  "orientation": "up",
+  "note": "beam tiles vertically (16 px); draw head at both ends"
+}

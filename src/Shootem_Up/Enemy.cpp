@@ -18,10 +18,14 @@ Enemy::Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, flo
 	m_projectilePath(config.GetString("ENEMY_PROJECTILE_1", "")),
 	m_projectileSpeed(config.GetFloat("ENEMY_PROJECTILE_1_SPEED", 900.0f)),
 	m_projectileDamage(config.GetInt("ENEMY_PROJECTILE_1_DAMAGE", 10)),
-	m_projectileSize({ config.GetFloat("ENEMY_PROJECTILE_1_SIZE", 24.0f), config.GetFloat("ENEMY_PROJECTILE_1_SIZE", 24.0f) })
+	m_projectileSize({ config.GetFloat("ENEMY_PROJECTILE_1_SIZE", 24.0f), config.GetFloat("ENEMY_PROJECTILE_1_SIZE", 24.0f) }),
+	m_projHitBoxLeft(config.GetFloat("ENEMY_PROJECTILE_1_HITBOX_LEFT", 0.38f)),
+	m_projHitBoxRight(config.GetFloat("ENEMY_PROJECTILE_1_HITBOX_RIGHT", 0.38f)),
+	m_projHitBoxTop(config.GetFloat("ENEMY_PROJECTILE_1_HITBOX_TOP", 0.38f)),
+	m_projHitBoxBottom(config.GetFloat("ENEMY_PROJECTILE_1_HITBOX_BOTTOM", 0.38f))
 {
 	SetupAnimation(80.0f, 48.0f);
-	m_anim.PlayAnimation(0, 4, 0.12f);
+	PlaySpawnAnim();
 	m_flip = SDL_FLIP_HORIZONTAL;
 	m_hitboxLeft = config.GetFloat("ENEMY_HB_LEFT", 0.0f);
 	m_hitboxRight = config.GetFloat("ENEMY_HB_RIGHT", 0.0f);
@@ -38,16 +42,29 @@ Enemy::Enemy(SDL_Renderer* renderer, const char* spritePath, Vector2 position, V
 
 void Enemy::Update(float deltaTime, Vector2 playerPos)
 {
-	if (m_position.x > m_stopX) {
-		Move({ -1.0f, 0.0f }, deltaTime);
-		if (m_position.x < m_stopX) {
-			m_position.x = m_stopX;
-		}
-	}
+	if (!IsDead()) {
+		if (m_position.x > m_stopX) {
+			Move({ -1.0f, 0.0f }, deltaTime);
 
-	if (m_shootTimer > 0.0f) {
-		m_shootTimer -= deltaTime;
-		if (m_shootTimer < 0.0f) { m_shootTimer = 0.0f; }
+			if (!GetIsAnimationDamagePlaying() && !GetIsAnimationSpawnPlaying()) {
+				PlayMoveAnim();
+			}
+			if (m_position.x < m_stopX) {
+				m_position.x = m_stopX;
+			}
+		}
+		else {
+			if (!GetIsAnimationDamagePlaying() && !GetIsAnimationSpawnPlaying()) {
+				PlayIdleAnim();
+			}
+		}
+
+		if (m_shootTimer > 0.0f) {
+			m_shootTimer -= deltaTime;
+			if (m_shootTimer < 0.0f) { m_shootTimer = 0.0f; }
+		}
+
+		
 	}
 	Entity::Update(deltaTime);
 }
@@ -66,10 +83,12 @@ Projectile* Enemy::TryShoot(SDL_Renderer* renderer)
 
 	Vector2 spawnPos;
 	spawnPos.x = m_position.x;
-	spawnPos.y = m_position.y + m_size.x * 0.29f;
+	spawnPos.y = m_position.y + m_size.x * 0.10f;
 
 	Vector2 direction = { -1.0f, 0.0f };
 	bool isFromPlayer = false;
+	Vector2 animeSize = { 48.0f, 48.0f };
+	int animRow = 0;
 
 	Projectile* proj = new Projectile(
 		renderer,
@@ -79,8 +98,12 @@ Projectile* Enemy::TryShoot(SDL_Renderer* renderer)
 		m_projectileSpeed,
 		m_projectileDamage,
 		m_projectileSize,
-		isFromPlayer
+		isFromPlayer,
+		animeSize,
+		animRow
 	);
+
+	proj->SetHitbox(m_projHitBoxLeft, m_projHitBoxRight, m_projHitBoxTop, m_projHitBoxBottom);
 
 	return proj;
 }

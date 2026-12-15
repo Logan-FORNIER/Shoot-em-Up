@@ -1,0 +1,23 @@
+{
+  "name": "life",
+  "group": "hud",
+  "cell": [
+    12,
+    14
+  ],
+  "columns": 1,
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "life.png"
+  },
+  "note": "static HUD piece"
+}

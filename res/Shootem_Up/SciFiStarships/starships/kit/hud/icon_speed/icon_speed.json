@@ -1,0 +1,22 @@
+{
+  "name": "icon_speed",
+  "group": "hud",
+  "cell": [
+    20,
+    18
+  ],
+  "columns": 1,
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "icon_speed.png"
+  }
+}

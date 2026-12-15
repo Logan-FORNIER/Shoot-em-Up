@@ -18,10 +18,14 @@ Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos, f
 	m_projectilePath(config.GetString("PLAYER_PROJECTILE_1", "")),
 	m_projectileSpeed(config.GetFloat("PLAYER_PROJECTILE_1_SPEED", 900.0f)),
 	m_projectileDamage(config.GetInt("PLAYER_PROJECTILE_1_DAMAGE", 10)),
-	m_projectileSize({ config.GetFloat("PLAYER_PROJECTILE_1_SIZE", 24.0f), config.GetFloat("PLAYER_PROJECTILE_1_SIZE", 24.0f) })
+	m_projectileSize({ config.GetFloat("PLAYER_PROJECTILE_1_SIZE", 24.0f), config.GetFloat("PLAYER_PROJECTILE_1_SIZE", 24.0f) }),
+	m_projHitBoxLeft(config.GetFloat("PLAYER_PROJECTILE_1_HITBOX_LEFT", 0.38f)),
+	m_projHitBoxRight(config.GetFloat("PLAYER_PROJECTILE_1_HITBOX_RIGHT", 0.38f)),
+	m_projHitBoxTop(config.GetFloat("PLAYER_PROJECTILE_1_HITBOX_TOP", 0.38f)),
+	m_projHitBoxBottom(config.GetFloat("PLAYER_PROJECTILE_1_HITBOX_BOTTOM", 0.38f))
 {
 	SetupAnimation(96.0f, 48.0f);
-	PlayIdleAnim();
+	PlaySpawnAnim();
 	m_hitboxLeft = config.GetFloat("PLAYER_HB_LEFT", 0.0f);
 	m_hitboxRight = config.GetFloat("PLAYER_HB_RIGHT", 0.0f);
 	m_hitboxTop = config.GetFloat("PLAYER_HB_TOP", 0.0f);
@@ -47,10 +51,14 @@ void Player::Input(float screenWidth, float screenHeight, float deltaTime)
 		if (m_position.y < 0.0f) { m_position.y = 0.0f; }
 		if (m_position.y > screenHeight - m_size.y) { m_position.y = screenHeight - m_size.y; }
 
-		PlayMoveAnim();
+		if (!GetIsAnimationDamagePlaying() && !GetIsAnimationSpawnPlaying()) {
+			PlayMoveAnim();
+		}
 	}
 	else {
-		PlayIdleAnim();
+		if (!GetIsAnimationDamagePlaying() && !GetIsAnimationSpawnPlaying()) {
+			PlayIdleAnim();
+		}
 	}
 }
 
@@ -73,10 +81,12 @@ Projectile* Player::TryShoot(SDL_Renderer* renderer)
 
 	Vector2 spawnPos;
 	spawnPos.x = m_position.x + m_size.x;
-	spawnPos.y = m_position.y + m_size.x * 0.29f;
+	spawnPos.y = m_position.y + m_size.x * 0.10f;
 
 	Vector2 direction = { 1.0f, 0.0f };
 	bool isFromPlayer = true;
+	Vector2 animeSize = { 48.0f, 48.0f };
+	int animRow = 0;
 
 	Projectile* proj = new Projectile(
 		renderer,
@@ -86,8 +96,12 @@ Projectile* Player::TryShoot(SDL_Renderer* renderer)
 		m_projectileSpeed,
 		m_projectileDamage,
 		m_projectileSize,
-		isFromPlayer
+		isFromPlayer,
+		animeSize,
+		animRow
 	);
+
+	proj->SetHitbox(m_projHitBoxLeft, m_projHitBoxRight, m_projHitBoxTop, m_projHitBoxBottom);
 
 	return proj;
 }

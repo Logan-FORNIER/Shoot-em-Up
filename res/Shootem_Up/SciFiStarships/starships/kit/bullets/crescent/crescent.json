@@ -1,0 +1,38 @@
+{
+  "name": "crescent",
+  "group": "bullets",
+  "cell": [
+    16,
+    16
+  ],
+  "columns": 8,
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 8,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheets": {
+    "default": "crescent.png",
+    "orange": "crescent_orange.png",
+    "yellow": "crescent_yellow.png",
+    "green": "crescent_green.png",
+    "cyan": "crescent_cyan.png",
+    "blue": "crescent_blue.png",
+    "violet": "crescent_violet.png",
+    "pink": "crescent_pink.png"
+  },
+  "colour": "red",
+  "hit_radius": 4
+}

@@ -1,0 +1,27 @@
+{
+  "name": "astral_explosion_l",
+  "kind": "stages",
+  "cell": [
+    96,
+    64
+  ],
+  "animations": {
+    "explode": {
+      "row": 0,
+      "frames": 9,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "astral_explosion_l.png"
+}

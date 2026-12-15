@@ -1,0 +1,44 @@
+{
+  "name": "astral_shot_shard",
+  "kind": "stages",
+  "cell": [
+    32,
+    32
+  ],
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    },
+    "charged": {
+      "row": 1,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    },
+    "charge": {
+      "row": 2,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "astral_shot_shard.png"
+}

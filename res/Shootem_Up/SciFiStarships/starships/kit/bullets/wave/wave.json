@@ -1,0 +1,35 @@
+{
+  "name": "wave",
+  "group": "bullets",
+  "cell": [
+    16,
+    24
+  ],
+  "columns": 4,
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheets": {
+    "default": "wave.png",
+    "orange": "wave_orange.png",
+    "yellow": "wave_yellow.png",
+    "green": "wave_green.png",
+    "cyan": "wave_cyan.png",
+    "blue": "wave_blue.png",
+    "violet": "wave_violet.png",
+    "pink": "wave_pink.png"
+  },
+  "colour": "red",
+  "hit_radius": 2,
+  "orientation": "up"
+}

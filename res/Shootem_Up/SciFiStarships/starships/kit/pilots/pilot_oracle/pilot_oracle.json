@@ -1,0 +1,24 @@
+{
+  "name": "pilot_oracle",
+  "group": "pilots",
+  "cell": [
+    64,
+    64
+  ],
+  "columns": 1,
+  "animations": {
+    "portrait": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "pilot_oracle.png"
+  },
+  "faction": "astral_covenant",
+  "note": "64x64, opaque; put it under the faction frame window"
+}

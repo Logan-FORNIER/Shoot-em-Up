@@ -1,0 +1,35 @@
+{
+  "name": "shot_missile",
+  "kind": "projectile",
+  "cell": [
+    48,
+    48
+  ],
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    },
+    "impact": {
+      "row": 1,
+      "frames": 6,
+      "frame_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "shot_missile.png"
+}

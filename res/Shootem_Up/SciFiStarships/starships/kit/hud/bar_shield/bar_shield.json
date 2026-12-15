@@ -1,0 +1,23 @@
+{
+  "name": "bar_shield",
+  "group": "hud",
+  "cell": [
+    62,
+    10
+  ],
+  "columns": 1,
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "bar_shield.png"
+  },
+  "note": "static HUD piece"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "banner_pause",
+  "group": "hud",
+  "cell": [
+    78,
+    23
+  ],
+  "columns": 1,
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "banner_pause.png"
+  },
+  "note": "static HUD piece"
+}

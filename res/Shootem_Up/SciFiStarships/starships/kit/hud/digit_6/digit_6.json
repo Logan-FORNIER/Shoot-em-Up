@@ -1,0 +1,22 @@
+{
+  "name": "digit_6",
+  "group": "hud",
+  "cell": [
+    10,
+    12
+  ],
+  "columns": 1,
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "digit_6.png"
+  }
+}

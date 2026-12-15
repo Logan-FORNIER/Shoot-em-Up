@@ -1,0 +1,32 @@
+{
+  "name": "vb_fx_engine",
+  "kind": "stages",
+  "cell": [
+    48,
+    32
+  ],
+  "animations": {
+    "loop": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    },
+    "ignite": {
+      "row": 1,
+      "frames": 3,
+      "frame_ms": [
+        70,
+        70,
+        70
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "vb_fx_engine.png"
+}

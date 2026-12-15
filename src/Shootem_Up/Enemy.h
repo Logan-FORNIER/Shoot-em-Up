@@ -30,6 +30,11 @@ private:
 	int m_projectileDamage = 0;
 	Vector2 m_projectileSize;
 
+	float m_projHitBoxLeft;
+	float m_projHitBoxRight;
+	float m_projHitBoxTop;
+	float m_projHitBoxBottom;
+
 public:
 	Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, float stopX, float screenHeight);
 	virtual void Update(float deltaTime, Vector2 playerPos);

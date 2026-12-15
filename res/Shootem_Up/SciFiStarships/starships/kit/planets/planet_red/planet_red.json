@@ -1,0 +1,19 @@
+{
+  "name": "planet_red",
+  "kind": "part",
+  "cell": [
+    44,
+    44
+  ],
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "planet_red.png"
+}

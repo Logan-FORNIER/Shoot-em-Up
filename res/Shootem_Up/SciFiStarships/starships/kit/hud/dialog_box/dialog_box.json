@@ -1,0 +1,23 @@
+{
+  "name": "dialog_box",
+  "group": "hud",
+  "cell": [
+    209,
+    19
+  ],
+  "columns": 1,
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "dialog_box.png"
+  },
+  "note": "static HUD piece"
+}

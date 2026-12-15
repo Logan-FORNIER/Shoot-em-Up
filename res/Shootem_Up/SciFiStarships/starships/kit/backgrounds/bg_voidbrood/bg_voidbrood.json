@@ -1,0 +1,11 @@
+{
+  "name": "bg_voidbrood",
+  "group": "backgrounds",
+  "tile": [
+    256,
+    384
+  ],
+  "seamless": "y",
+  "parallax": 0.1,
+  "note": "far layer of the scene, repeats vertically; put stars_mid / stars_near on top"
+}

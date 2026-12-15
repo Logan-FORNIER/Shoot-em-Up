@@ -1,0 +1,19 @@
+{
+  "name": "planet_ocean",
+  "kind": "part",
+  "cell": [
+    47,
+    46
+  ],
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "planet_ocean.png"
+}

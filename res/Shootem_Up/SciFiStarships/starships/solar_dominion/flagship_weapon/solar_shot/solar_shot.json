@@ -1,0 +1,22 @@
+{
+  "name": "solar_shot",
+  "kind": "stages",
+  "cell": [
+    16,
+    16
+  ],
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheet": "solar_shot.png"
+}

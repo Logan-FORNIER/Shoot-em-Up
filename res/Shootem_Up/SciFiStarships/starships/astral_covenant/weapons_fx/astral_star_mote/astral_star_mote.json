@@ -1,0 +1,22 @@
+{
+  "name": "astral_star_mote",
+  "kind": "stages",
+  "cell": [
+    32,
+    32
+  ],
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheet": "astral_star_mote.png"
+}

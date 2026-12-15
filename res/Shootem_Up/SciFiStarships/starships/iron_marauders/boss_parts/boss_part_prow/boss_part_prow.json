@@ -1,0 +1,19 @@
+{
+  "name": "boss_part_prow",
+  "kind": "part",
+  "cell": [
+    28,
+    33
+  ],
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "boss_part_prow.png"
+}

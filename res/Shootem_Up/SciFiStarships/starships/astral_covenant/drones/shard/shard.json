@@ -1,0 +1,277 @@
+{
+  "name": "shard",
+  "title": "Shard",
+  "cell": [
+    64,
+    64
+  ],
+  "views": {
+    "top": {
+      "sheets": {
+        "default": "shard_top.png"
+      },
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 10,
+      "hitbox": [
+        18,
+        14,
+        28,
+        26
+      ],
+      "core": [
+        30,
+        25,
+        4,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "boost": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "hit": {
+          "row": 2,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "destroy": {
+          "row": 3,
+          "frames": 10,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "warp": {
+          "row": 4,
+          "frames": 8,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    },
+    "side": {
+      "sheets": {
+        "default": "shard_side.png"
+      },
+      "cell": [
+        80,
+        48
+      ],
+      "columns": 10,
+      "hitbox": [
+        41,
+        15,
+        35,
+        18
+      ],
+      "core": [
+        56,
+        22,
+        4,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "boost": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "hit": {
+          "row": 2,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "destroy": {
+          "row": 3,
+          "frames": 10,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "warp": {
+          "row": 4,
+          "frames": 8,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    },
+    "top_down": {
+      "sheets": {
+        "default": "shard_top_down.png"
+      },
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 10,
+      "hitbox": [
+        18,
+        24,
+        28,
+        26
+      ],
+      "core": [
+        30,
+        35,
+        4,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "boost": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "hit": {
+          "row": 2,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "destroy": {
+          "row": 3,
+          "frames": 10,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "warp": {
+          "row": 4,
+          "frames": 8,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    }
+  }
+}

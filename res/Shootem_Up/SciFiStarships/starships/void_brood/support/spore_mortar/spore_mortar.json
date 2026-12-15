@@ -1,0 +1,310 @@
+{
+  "name": "spore_mortar",
+  "title": "Spore_Mortar",
+  "cell": [
+    64,
+    64
+  ],
+  "views": {
+    "top": {
+      "sheets": {
+        "default": "spore_mortar_top.png"
+      },
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 10,
+      "hitbox": [
+        11,
+        11,
+        41,
+        31
+      ],
+      "core": [
+        29,
+        24,
+        4,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "boost": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "hit": {
+          "row": 2,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "attack": {
+          "row": 3,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "destroy": {
+          "row": 4,
+          "frames": 10,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "warp": {
+          "row": 5,
+          "frames": 8,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    },
+    "side": {
+      "sheets": {
+        "default": "spore_mortar_side.png"
+      },
+      "cell": [
+        96,
+        48
+      ],
+      "columns": 10,
+      "hitbox": [
+        31,
+        11,
+        61,
+        26
+      ],
+      "core": [
+        59,
+        22,
+        4,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "boost": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "hit": {
+          "row": 2,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "attack": {
+          "row": 3,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "destroy": {
+          "row": 4,
+          "frames": 10,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "warp": {
+          "row": 5,
+          "frames": 8,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    },
+    "top_down": {
+      "sheets": {
+        "default": "spore_mortar_top_down.png"
+      },
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 10,
+      "hitbox": [
+        11,
+        22,
+        41,
+        31
+      ],
+      "core": [
+        29,
+        35,
+        4,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "boost": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "hit": {
+          "row": 2,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "attack": {
+          "row": 3,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "destroy": {
+          "row": 4,
+          "frames": 10,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "warp": {
+          "row": 5,
+          "frames": 8,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    }
+  }
+}

@@ -19,6 +19,8 @@ private:
 	TTF_Text* m_startText = nullptr;
 	TTF_Text* m_gameOverText = nullptr;
 	TTF_Text* m_quitText = nullptr;
+	TTF_Text* m_victoryText = nullptr;
+	TTF_Text* m_hpText = nullptr;
 
 	void DrawCenteredText(TTF_Text* text, float posY);
 
@@ -31,6 +33,8 @@ public:
 	void DrawBackground(float deltaTime);
 	void DrawStartScreen(float timeSeconds);
 	void DrawGameOverScreen(float timeSeconds);
+	void DrawVictoryScreen(float timeSecond);
+	void DrawPlayerHealth(int hp);
 	void Present() { SDL_RenderPresent(m_renderer); }
 	void Shutdown();
 

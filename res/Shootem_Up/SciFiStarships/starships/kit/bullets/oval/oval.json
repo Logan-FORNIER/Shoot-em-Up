@@ -1,0 +1,35 @@
+{
+  "name": "oval",
+  "group": "bullets",
+  "cell": [
+    16,
+    16
+  ],
+  "columns": 4,
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheets": {
+    "default": "oval.png",
+    "orange": "oval_orange.png",
+    "yellow": "oval_yellow.png",
+    "green": "oval_green.png",
+    "cyan": "oval_cyan.png",
+    "blue": "oval_blue.png",
+    "violet": "oval_violet.png",
+    "pink": "oval_pink.png"
+  },
+  "colour": "red",
+  "hit_radius": 3,
+  "orientation": "up"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "vb_fx_explosion_m",
+  "kind": "stages",
+  "cell": [
+    48,
+    64
+  ],
+  "animations": {
+    "explode": {
+      "row": 0,
+      "frames": 8,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "vb_fx_explosion_m.png"
+}

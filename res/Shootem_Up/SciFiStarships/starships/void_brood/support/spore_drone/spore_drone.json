@@ -1,0 +1,398 @@
+{
+  "name": "spore_drone",
+  "title": "Spore_Drone",
+  "cell": [
+    64,
+    64
+  ],
+  "views": {
+    "top": {
+      "sheets": {
+        "default": "spore_drone_top.png"
+      },
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 10,
+      "hitbox": [
+        19,
+        6,
+        26,
+        41
+      ],
+      "core": [
+        30,
+        24,
+        4,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "left_1": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "left_2": {
+          "row": 2,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "right_1": {
+          "row": 3,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "right_2": {
+          "row": 4,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "boost": {
+          "row": 5,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "hit": {
+          "row": 6,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "attack": {
+          "row": 7,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "destroy": {
+          "row": 8,
+          "frames": 10,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "warp": {
+          "row": 9,
+          "frames": 8,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    },
+    "side": {
+      "sheets": {
+        "default": "spore_drone_side.png"
+      },
+      "cell": [
+        80,
+        48
+      ],
+      "columns": 10,
+      "hitbox": [
+        26,
+        16,
+        50,
+        15
+      ],
+      "core": [
+        49,
+        21,
+        4,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "boost": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "hit": {
+          "row": 2,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "attack": {
+          "row": 3,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "destroy": {
+          "row": 4,
+          "frames": 10,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "warp": {
+          "row": 5,
+          "frames": 8,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    },
+    "top_down": {
+      "sheets": {
+        "default": "spore_drone_top_down.png"
+      },
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 10,
+      "hitbox": [
+        19,
+        17,
+        26,
+        41
+      ],
+      "core": [
+        30,
+        35,
+        4,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "left_1": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "left_2": {
+          "row": 2,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "right_1": {
+          "row": 3,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "right_2": {
+          "row": 4,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "boost": {
+          "row": 5,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "hit": {
+          "row": 6,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "attack": {
+          "row": 7,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "destroy": {
+          "row": 8,
+          "frames": 10,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "warp": {
+          "row": 9,
+          "frames": 8,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    }
+  }
+}

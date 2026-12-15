@@ -1,0 +1,37 @@
+{
+  "name": "shield_hex",
+  "group": "shields",
+  "cell": [
+    64,
+    64
+  ],
+  "columns": 8,
+  "animations": {
+    "shield": {
+      "row": 0,
+      "frames": 8,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheets": {
+    "default": "shield_hex.png",
+    "blue": "shield_hex_blue.png",
+    "green": "shield_hex_green.png",
+    "yellow": "shield_hex_yellow.png",
+    "red": "shield_hex_red.png",
+    "violet": "shield_hex_violet.png"
+  },
+  "colour": "cyan",
+  "radius": 27,
+  "note": "centre the 64x64 cell on the ship"
+}

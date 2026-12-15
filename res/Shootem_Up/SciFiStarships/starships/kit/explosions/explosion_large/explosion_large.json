@@ -1,0 +1,32 @@
+{
+  "name": "explosion_large",
+  "group": "explosions",
+  "cell": [
+    64,
+    64
+  ],
+  "columns": 10,
+  "animations": {
+    "explode": {
+      "row": 0,
+      "frames": 10,
+      "frame_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "explosion_large.png"
+  },
+  "radius": 23
+}

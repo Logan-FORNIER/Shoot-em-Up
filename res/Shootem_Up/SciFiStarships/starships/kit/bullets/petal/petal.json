@@ -1,0 +1,35 @@
+{
+  "name": "petal",
+  "group": "bullets",
+  "cell": [
+    16,
+    16
+  ],
+  "columns": 4,
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheets": {
+    "default": "petal.png",
+    "orange": "petal_orange.png",
+    "yellow": "petal_yellow.png",
+    "green": "petal_green.png",
+    "cyan": "petal_cyan.png",
+    "blue": "petal_blue.png",
+    "violet": "petal_violet.png",
+    "pink": "petal_pink.png"
+  },
+  "colour": "red",
+  "hit_radius": 2,
+  "orientation": "up"
+}

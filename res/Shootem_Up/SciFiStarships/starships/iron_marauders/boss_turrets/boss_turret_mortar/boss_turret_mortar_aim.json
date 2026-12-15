@@ -1,0 +1,97 @@
+{
+ "name": "boss_turret_mortar",
+ "cell": [
+  25,
+  25
+ ],
+ "pivot": [
+  12,
+  12
+ ],
+ "directions": 16,
+ "angle_deg": [
+  0.0,
+  22.5,
+  45.0,
+  67.5,
+  90.0,
+  112.5,
+  135.0,
+  157.5,
+  180.0,
+  202.5,
+  225.0,
+  247.5,
+  270.0,
+  292.5,
+  315.0,
+  337.5
+ ],
+ "tips": [
+  [
+   22,
+   12
+  ],
+  [
+   21,
+   16
+  ],
+  [
+   19,
+   19
+  ],
+  [
+   16,
+   21
+  ],
+  [
+   12,
+   22
+  ],
+  [
+   8,
+   21
+  ],
+  [
+   5,
+   19
+  ],
+  [
+   3,
+   16
+  ],
+  [
+   2,
+   12
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   5,
+   5
+  ],
+  [
+   8,
+   3
+  ],
+  [
+   12,
+   2
+  ],
+  [
+   16,
+   3
+  ],
+  [
+   19,
+   5
+  ],
+  [
+   21,
+   8
+  ]
+ ],
+ "how": "column i points at angle_deg[i] (0 = right, clockwise on screen): pick the column nearest to the angle from the pivot to the target, draw it with the pivot on the socket, spawn shots at tips[i]"
+}

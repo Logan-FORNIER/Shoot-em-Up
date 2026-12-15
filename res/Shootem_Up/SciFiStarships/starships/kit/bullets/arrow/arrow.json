@@ -1,0 +1,35 @@
+{
+  "name": "arrow",
+  "group": "bullets",
+  "cell": [
+    16,
+    16
+  ],
+  "columns": 4,
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheets": {
+    "default": "arrow.png",
+    "orange": "arrow_orange.png",
+    "yellow": "arrow_yellow.png",
+    "green": "arrow_green.png",
+    "cyan": "arrow_cyan.png",
+    "blue": "arrow_blue.png",
+    "violet": "arrow_violet.png",
+    "pink": "arrow_pink.png"
+  },
+  "colour": "red",
+  "hit_radius": 2,
+  "orientation": "up"
+}

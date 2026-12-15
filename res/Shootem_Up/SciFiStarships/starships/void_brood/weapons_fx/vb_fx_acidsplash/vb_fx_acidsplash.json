@@ -1,0 +1,25 @@
+{
+  "name": "vb_fx_acidsplash",
+  "kind": "stages",
+  "cell": [
+    64,
+    32
+  ],
+  "animations": {
+    "splash": {
+      "row": 0,
+      "frames": 7,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "vb_fx_acidsplash.png"
+}

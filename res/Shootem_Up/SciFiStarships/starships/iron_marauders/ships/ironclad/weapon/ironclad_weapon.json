@@ -1,0 +1,205 @@
+{
+  "name": "Slag Cannons",
+  "cell": [
+    48,
+    48
+  ],
+  "views": {
+    "top": {
+      "sheet": "ironclad_weapon_top.png",
+      "elements": {
+        "shot": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": true,
+          "spawn": [
+            0,
+            -10
+          ],
+          "speed": 6
+        },
+        "charged": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": true,
+          "spawn": [
+            0,
+            -11
+          ],
+          "speed": 4
+        },
+        "charge": {
+          "row": 2,
+          "frames": 8,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "muzzle": {
+          "row": 3,
+          "frames": 3,
+          "frame_ms": [
+            50,
+            50,
+            50
+          ],
+          "loop": false
+        },
+        "muzzle_big": {
+          "row": 4,
+          "frames": 3,
+          "frame_ms": [
+            50,
+            50,
+            50
+          ],
+          "loop": false
+        },
+        "impact": {
+          "row": 5,
+          "frames": 6,
+          "frame_ms": [
+            50,
+            50,
+            50,
+            50,
+            50,
+            50
+          ],
+          "loop": false
+        },
+        "impact_big": {
+          "row": 6,
+          "frames": 6,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    },
+    "side": {
+      "sheet": "ironclad_weapon_side.png",
+      "elements": {
+        "shot": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": true,
+          "spawn": [
+            10,
+            0
+          ],
+          "speed": 6
+        },
+        "charged": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": true,
+          "spawn": [
+            11,
+            0
+          ],
+          "speed": 4
+        },
+        "charge": {
+          "row": 2,
+          "frames": 8,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "muzzle": {
+          "row": 3,
+          "frames": 3,
+          "frame_ms": [
+            50,
+            50,
+            50
+          ],
+          "loop": false
+        },
+        "muzzle_big": {
+          "row": 4,
+          "frames": 3,
+          "frame_ms": [
+            50,
+            50,
+            50
+          ],
+          "loop": false
+        },
+        "impact": {
+          "row": 5,
+          "frames": 6,
+          "frame_ms": [
+            50,
+            50,
+            50,
+            50,
+            50,
+            50
+          ],
+          "loop": false
+        },
+        "impact_big": {
+          "row": 6,
+          "frames": 6,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    }
+  }
+}

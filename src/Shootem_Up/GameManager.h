@@ -14,7 +14,8 @@ enum class GameState
 {
 	Menu,
 	Playing,
-	GameOver
+	GameOver,
+	Victory
 };
 
 class GameManager
@@ -26,6 +27,7 @@ private:
 	std::vector<Projectile*> m_projectiles;
 	std::vector<Enemy*> m_enemies;
 	Level* m_level = nullptr;
+	Vector2 spawnPos;
 
 	void UpdateEnemies(SDL_Renderer* renderer, float deltaTime);
 	void UpdateProjectiles(RenderingManager& rm, float deltaTime);

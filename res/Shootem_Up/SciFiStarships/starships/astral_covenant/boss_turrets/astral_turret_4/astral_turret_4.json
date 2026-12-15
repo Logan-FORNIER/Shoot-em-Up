@@ -1,0 +1,50 @@
+{
+  "name": "astral_turret_4",
+  "kind": "turret",
+  "cell": [
+    64,
+    64
+  ],
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": true
+    },
+    "hit": {
+      "row": 1,
+      "frames": 4,
+      "frame_ms": [
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false
+    },
+    "destroy": {
+      "row": 2,
+      "frames": 10,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "astral_turret_4.png"
+}

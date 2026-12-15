@@ -2,22 +2,42 @@ SCI-FI STARSHIPS – COMPLETE COLLECTION  v1.0
 544 pieces (a ship counts 1 + its weapon sprites + its beam)
 
 SOLAR DOMINION
-  ships              8  kestrel
+  ships             64  starlance, twinfang, wraith, kestrel, sovereign, bastion, seraph, halberd
+  flagship           1  dawnbreaker
+  flagship_weapon    5  solar_beam, solar_charged, solar_impact, solar_muzzle, solar_shot
 
 IRON MARAUDERS
-  ships              8  jackal
+  ships             72  raider, jackal, cutlass, buccaneer, ironclad, wrecker, warhog, skullbreaker, scrapjaw
+  boss              14  leviathan, leviathan_hull
+  boss_turrets       7  boss_turret_eye, boss_turret_heavy, boss_turret_mortar, boss_turret_rockets, boss_turret_spire, boss_turret_triple, boss_turret_twin
+  boss_parts         6  boss_part_core, boss_part_engines, boss_part_pod_l, boss_part_pod_r, boss_part_prow, boss_part_spine
+  drones             5  drone_dart, drone_lootpod, drone_sawwing, drone_spikemine, drone_wing
+  turrets            5  turret_cannon, turret_dome, turret_rockets, turret_twin, tower_banner
+  projectiles        9  shot_fireball, shot_missile, shot_plasma, shot_rocket, shot_sawblade, shot_skullrocket, shot_slug, shot_tracer, shot_triple
+  effects            2  fx_explosion, fx_fireslash
 
 VOID BROOD
-  ships              8  scout
+  ships             69  scout, interceptor, fighter, heavyfighter, bomber, gunship, ravager, mantis
+  bosses            39  matriarch, matron, spinewyrm
+  support           10  spore_drone, leech_drone, shield_organism, seeder_pod, incubator_node, bio_turret, spore_mortar, tendril_nest, hive_beacon, biomass_outpost
+  weapons_fx        13  vb_shot_chainspore, vb_shot_larva, vb_shot_parasite, vb_mine_infection, vb_fx_acidsplash, vb_fx_burst_green, vb_fx_burst_purple, vb_fx_engine, vb_fx_explosion_l, vb_fx_explosion_m, vb_fx_shieldhit, vb_fx_slime, vb_fx_smoke
+  debris            14  vb_debris_01, vb_debris_02, vb_debris_03, vb_debris_04, vb_debris_05, vb_debris_06, vb_debris_07, vb_debris_08, vb_debris_09, vb_debris_10, vb_debris_11, vb_debris_12, vb_debris_13, vb_debris_14
 
 ASTRAL COVENANT
-  ships              8  glaive
+  ships             24  crescent, oracle, glaive
+  drones             2  shard, orbit
+  boss              13  celestial_ark
+  boss_turrets       4  astral_turret_1, astral_turret_2, astral_turret_3, astral_turret_4
+  weapons_fx        10  astral_shot_shard, astral_lance, astral_ringwave, astral_star_mote, astral_beam, astral_muzzle, astral_impact, astral_shieldhit, astral_explosion_m, astral_explosion_l
+  debris            11  astral_debris_01, astral_debris_02, astral_debris_03, astral_debris_04, astral_debris_05, astral_debris_06, astral_debris_07, astral_debris_08, astral_debris_09, astral_debris_10, astral_debris_11
 
 KIT
-  bullets            4  needle, orb_medium, orb_small, star
-  explosions         3  explosion_medium, explosion_small, spark
-  shields            1  shield_bubble
-  pickups            4  coin_gold, gem_score, pickup_shield, pickup_weapon
-  obstacles          1  ast_rock_m
-  backgrounds        4  bg_deep, stars_far, stars_mid, stars_near
-  hud                6  bar_health, crosshair, fill_green, icon_laser, icon_shield, panel_score
+  bullets           16  arrow, beam, cluster, crescent, diamond, mine, needle, orb_large, orb_medium, orb_small, oval, petal, ring, spiral, star, wave
+  explosions        14  debris_engine, debris_gear, debris_nut, debris_pipe, debris_plate, debris_wing, explosion_electric, explosion_giant, explosion_large, explosion_medium, explosion_nuclear, explosion_plasma, explosion_small, spark
+  shields            6  shield_break, shield_bubble, shield_front, shield_hex, shield_hit, shield_invulnerable
+  pickups           18  coin_bronze, coin_gold, coin_silver, crate_supply, crystal_energy, gem_score, medkit, pickup_bomb, pickup_drone, pickup_laser, pickup_life, pickup_magnet, pickup_missiles, pickup_power, pickup_shield, pickup_speed, pickup_spread, pickup_weapon
+  obstacles         16  ast_ice_l, ast_ice_m, ast_ice_s, ast_ore_l, ast_ore_m, ast_ore_s, ast_rock_l, ast_rock_m, ast_rock_s, mine_spiked, mine_proximity, satellite, beacon, wreck_engine, wreck_hull, wreck_wing
+  planets            8  planet_alien, planet_gasgiant, planet_jungle, planet_lava, planet_ocean, planet_red, moon_grey, moon_ice
+  backgrounds        9  bg_asteroids, bg_deep, bg_graveyard, bg_nebula, bg_planet, bg_voidbrood, stars_far, stars_mid, stars_near
+  hud               46  banner_gameover, banner_pause, banner_warning, bar_boss, bar_energy, bar_health, bar_shield, bomb, button_close, button_closesq, button_pause, button_play, crosshair, dialog_box, digit_0, digit_1, digit_2, digit_3, digit_4, digit_5, digit_6, digit_7, digit_8, digit_9, fill_cyan, fill_green, fill_yellow, icon_bomb, icon_coin, icon_crystal, icon_drone, icon_gem, icon_heart, icon_laser, icon_magnet, icon_missiles, icon_nuke, icon_overdrive, icon_repair, icon_shield, icon_speed, icon_spread, icon_timeslow, life, panel_score, radar
+  pilots            12  frame_astral_covenant, frame_iron_marauders, frame_solar_dominion, frame_void_brood, pilot_atlas, pilot_lumen, pilot_nova, pilot_nyx, pilot_oracle, pilot_razor, pilot_rook, pilot_vesper

@@ -1,0 +1,19 @@
+{
+  "name": "moon_grey",
+  "kind": "part",
+  "cell": [
+    27,
+    27
+  ],
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "moon_grey.png"
+}

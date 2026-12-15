@@ -1,0 +1,30 @@
+{
+  "name": "explosion_plasma",
+  "group": "explosions",
+  "cell": [
+    48,
+    48
+  ],
+  "columns": 8,
+  "animations": {
+    "explode": {
+      "row": 0,
+      "frames": 8,
+      "frame_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "explosion_plasma.png"
+  },
+  "radius": 20
+}

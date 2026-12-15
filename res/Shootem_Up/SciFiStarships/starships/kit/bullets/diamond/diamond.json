@@ -1,0 +1,35 @@
+{
+  "name": "diamond",
+  "group": "bullets",
+  "cell": [
+    16,
+    16
+  ],
+  "columns": 4,
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheets": {
+    "default": "diamond.png",
+    "orange": "diamond_orange.png",
+    "yellow": "diamond_yellow.png",
+    "green": "diamond_green.png",
+    "cyan": "diamond_cyan.png",
+    "blue": "diamond_blue.png",
+    "violet": "diamond_violet.png",
+    "pink": "diamond_pink.png"
+  },
+  "colour": "red",
+  "hit_radius": 2,
+  "orientation": "up"
+}

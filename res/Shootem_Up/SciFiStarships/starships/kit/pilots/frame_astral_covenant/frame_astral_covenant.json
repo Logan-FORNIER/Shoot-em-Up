@@ -1,0 +1,35 @@
+{
+  "name": "frame_astral_covenant",
+  "group": "pilots",
+  "cell": [
+    72,
+    88
+  ],
+  "columns": 1,
+  "animations": {
+    "frame": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "frame_astral_covenant.png"
+  },
+  "window": [
+    5,
+    9,
+    64,
+    64
+  ],
+  "name_band": [
+    14,
+    74,
+    46,
+    10
+  ],
+  "note": "portrait goes in the window; write the name in the band"
+}

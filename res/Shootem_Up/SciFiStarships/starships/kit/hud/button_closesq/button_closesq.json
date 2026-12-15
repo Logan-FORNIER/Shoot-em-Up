@@ -1,0 +1,30 @@
+{
+  "name": "button_closesq",
+  "group": "hud",
+  "cell": [
+    13,
+    11
+  ],
+  "columns": 1,
+  "animations": {
+    "normal": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    },
+    "pressed": {
+      "row": 1,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "button_closesq.png"
+  }
+}

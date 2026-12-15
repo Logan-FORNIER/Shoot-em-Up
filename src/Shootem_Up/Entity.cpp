@@ -36,6 +36,10 @@ void Entity::Update(float deltaTime)
 void Entity::Draw(SDL_Renderer* renderer) const
 {
 	m_sprite.Draw(renderer, m_flip);
+
+	SDL_FRect hitbox = GetHitbox();
+	SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
+	SDL_RenderRect(renderer, &hitbox);
 }
 
 void Entity::Move(Vector2 direction, float deltaTime)
@@ -46,10 +50,13 @@ void Entity::Move(Vector2 direction, float deltaTime)
 void Entity::TakeDamage(int damage)
 {
 	m_currentHealth -= damage;
-	if (m_currentHealth < 0) {
+	if (m_currentHealth <= 0) {
+		PlayDeathAnim();
 		m_currentHealth = 0;
 	}
-	PlayDamagedAnim();
+	else {
+		PlayDamagedAnim();
+	}
 }
 
 SDL_FRect Entity::GetHitbox() const
@@ -75,4 +82,31 @@ bool Entity::Intersects(const Entity& other) const
 		return true;
 	}
 	return false;
+}
+
+bool Entity::GetIsAnimationPlaying() {
+	if (m_anim.isAnimationPlaying) {
+		return true;
+	}
+	else {
+		return false;
+	}
+}
+
+bool Entity::GetIsAnimationDamagePlaying() {
+	if (m_anim.isAnimationPlaying && m_anim.row == 2) {
+		return true;
+	}
+	else {
+		return false;
+	}
+}
+
+bool Entity::GetIsAnimationSpawnPlaying() {
+	if (m_anim.isAnimationPlaying && m_anim.row == 4) {
+		return true;
+	}
+	else {
+		return false;
+	}
 }

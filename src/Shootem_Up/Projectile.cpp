@@ -8,17 +8,17 @@ Projectile::Projectile(
 	float speed,
 	int damage,
 	Vector2 size,
-	bool isFromPlayer
+	bool isFromPlayer,
+	Vector2 animeSize,
+	int animeRow
 )
 	: Entity(renderer, spritePath, position, size, speed, 1, size.x * 0.5f),
 	m_direction(direction.Normalized()),
 	m_damage(damage),
 	m_isFromPlayer(isFromPlayer)
 {
-	m_sprite.m_srcRect = { 0.0f, 0.0f, 16.0f, 16.0f };
-	m_anim.frameWidth = 16.0f;
-	m_anim.frameHeight = 16.0f;
-	m_anim.PlayAnimation(0, 4, 0.07f);
+	SetupAnimation(animeSize.x, animeSize.y);
+	m_anim.PlayAnimation(animeRow, 4, 0.07f);
 }
 
 void Projectile::Update(float deltaTime)
@@ -42,4 +42,11 @@ bool Projectile::IsOutOfScreen(float width, float height) const
 void Projectile::DamageTarget(Entity& target) const
 {
 	target.TakeDamage(m_damage);
+}
+
+void Projectile::SetHitbox(float left, float right, float top, float bottom) {
+	m_hitboxLeft = m_size.x * left;
+	m_hitboxRight = m_size.x * right;
+	m_hitboxTop = m_size.y * top;
+	m_hitboxBottom = m_size.y * bottom;
 }

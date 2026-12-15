@@ -1,0 +1,43 @@
+{
+  "name": "pickup_magnet",
+  "group": "pickups",
+  "cell": [
+    24,
+    24
+  ],
+  "columns": 8,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 8,
+      "frame_ms": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "loop": true
+    },
+    "collect": {
+      "row": 1,
+      "frames": 6,
+      "frame_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "pickup_magnet.png"
+  },
+  "pickup_radius": 8
+}

@@ -1,0 +1,48 @@
+{
+  "name": "cluster",
+  "group": "bullets",
+  "cell": [
+    32,
+    32
+  ],
+  "columns": 6,
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    },
+    "split": {
+      "row": 1,
+      "frames": 6,
+      "frame_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "cluster.png",
+    "orange": "cluster_orange.png",
+    "yellow": "cluster_yellow.png",
+    "green": "cluster_green.png",
+    "cyan": "cluster_cyan.png",
+    "blue": "cluster_blue.png",
+    "violet": "cluster_violet.png",
+    "pink": "cluster_pink.png"
+  },
+  "colour": "red",
+  "hit_radius": 6,
+  "note": "split: the six small orbs fly out at 60 degree steps; spawn orb_small bullets there"
+}

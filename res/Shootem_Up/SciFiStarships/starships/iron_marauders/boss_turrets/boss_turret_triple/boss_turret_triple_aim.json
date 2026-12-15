@@ -1,0 +1,97 @@
+{
+ "name": "boss_turret_triple",
+ "cell": [
+  27,
+  27
+ ],
+ "pivot": [
+  13,
+  13
+ ],
+ "directions": 16,
+ "angle_deg": [
+  0.0,
+  22.5,
+  45.0,
+  67.5,
+  90.0,
+  112.5,
+  135.0,
+  157.5,
+  180.0,
+  202.5,
+  225.0,
+  247.5,
+  270.0,
+  292.5,
+  315.0,
+  337.5
+ ],
+ "tips": [
+  [
+   24,
+   11
+  ],
+  [
+   24,
+   15
+  ],
+  [
+   22,
+   19
+  ],
+  [
+   19,
+   22
+  ],
+  [
+   15,
+   24
+  ],
+  [
+   11,
+   24
+  ],
+  [
+   7,
+   22
+  ],
+  [
+   4,
+   19
+  ],
+  [
+   2,
+   15
+  ],
+  [
+   2,
+   11
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   7,
+   4
+  ],
+  [
+   11,
+   2
+  ],
+  [
+   15,
+   2
+  ],
+  [
+   19,
+   4
+  ],
+  [
+   22,
+   7
+  ]
+ ],
+ "how": "column i points at angle_deg[i] (0 = right, clockwise on screen): pick the column nearest to the angle from the pivot to the target, draw it with the pivot on the socket, spawn shots at tips[i]"
+}

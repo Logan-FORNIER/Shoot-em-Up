@@ -1,0 +1,35 @@
+{
+  "name": "explosion_giant",
+  "group": "explosions",
+  "cell": [
+    96,
+    96
+  ],
+  "columns": 12,
+  "animations": {
+    "explode": {
+      "row": 0,
+      "frames": 12,
+      "frame_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "explosion_giant.png"
+  },
+  "radius": 46,
+  "note": "fire + shockwave ring"
+}

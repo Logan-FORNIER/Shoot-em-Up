@@ -1,0 +1,34 @@
+{
+  "name": "mine",
+  "group": "bullets",
+  "cell": [
+    24,
+    24
+  ],
+  "columns": 4,
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheets": {
+    "default": "mine.png",
+    "orange": "mine_orange.png",
+    "yellow": "mine_yellow.png",
+    "green": "mine_green.png",
+    "cyan": "mine_cyan.png",
+    "blue": "mine_blue.png",
+    "violet": "mine_violet.png",
+    "pink": "mine_pink.png"
+  },
+  "colour": "red",
+  "hit_radius": 5
+}

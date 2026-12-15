@@ -1,0 +1,310 @@
+{
+  "name": "bio_turret",
+  "title": "Bio_Turret",
+  "cell": [
+    64,
+    64
+  ],
+  "views": {
+    "top": {
+      "sheets": {
+        "default": "bio_turret_top.png"
+      },
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 10,
+      "hitbox": [
+        10,
+        11,
+        43,
+        31
+      ],
+      "core": [
+        29,
+        24,
+        4,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "boost": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "hit": {
+          "row": 2,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "attack": {
+          "row": 3,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "destroy": {
+          "row": 4,
+          "frames": 10,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "warp": {
+          "row": 5,
+          "frames": 8,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    },
+    "side": {
+      "sheets": {
+        "default": "bio_turret_side.png"
+      },
+      "cell": [
+        80,
+        48
+      ],
+      "columns": 10,
+      "hitbox": [
+        22,
+        11,
+        54,
+        25
+      ],
+      "core": [
+        47,
+        21,
+        4,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "boost": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "hit": {
+          "row": 2,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "attack": {
+          "row": 3,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "destroy": {
+          "row": 4,
+          "frames": 10,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "warp": {
+          "row": 5,
+          "frames": 8,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    },
+    "top_down": {
+      "sheets": {
+        "default": "bio_turret_top_down.png"
+      },
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 10,
+      "hitbox": [
+        10,
+        22,
+        43,
+        31
+      ],
+      "core": [
+        29,
+        35,
+        4,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "boost": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "hit": {
+          "row": 2,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "attack": {
+          "row": 3,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "destroy": {
+          "row": 4,
+          "frames": 10,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "warp": {
+          "row": 5,
+          "frames": 8,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    }
+  }
+}

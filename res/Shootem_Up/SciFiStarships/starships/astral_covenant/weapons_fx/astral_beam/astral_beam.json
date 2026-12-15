@@ -1,0 +1,44 @@
+{
+  "name": "astral_beam",
+  "kind": "stages",
+  "cell": [
+    48,
+    32
+  ],
+  "animations": {
+    "start": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    },
+    "beam": {
+      "row": 1,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    },
+    "end": {
+      "row": 2,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheet": "astral_beam.png"
+}

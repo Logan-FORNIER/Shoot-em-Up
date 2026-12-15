@@ -1,0 +1,33 @@
+{
+  "name": "astral_lance",
+  "kind": "stages",
+  "cell": [
+    80,
+    32
+  ],
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    },
+    "charged": {
+      "row": 1,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheet": "astral_lance.png"
+}

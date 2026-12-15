@@ -1,0 +1,33 @@
+{
+  "name": "shield_front",
+  "group": "shields",
+  "cell": [
+    64,
+    64
+  ],
+  "columns": 4,
+  "animations": {
+    "shield": {
+      "row": 0,
+      "frames": 4,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true
+    }
+  },
+  "sheets": {
+    "default": "shield_front.png",
+    "blue": "shield_front_blue.png",
+    "green": "shield_front_green.png",
+    "yellow": "shield_front_yellow.png",
+    "red": "shield_front_red.png",
+    "violet": "shield_front_violet.png"
+  },
+  "colour": "cyan",
+  "radius": 27,
+  "note": "centre the 64x64 cell on the ship"
+}

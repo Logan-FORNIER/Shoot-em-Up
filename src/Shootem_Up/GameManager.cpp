@@ -67,7 +67,6 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 		else if (m_state == GameState::Playing) {
 			if (!m_player->IsDead()) {
 				m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
-				m_player->Update(deltaTime);
 
 				if (input.IsMouseButtonDown(SDL_BUTTON_LEFT)) {
 					if (Projectile* proj = m_player->TryShoot(renderer)) {
@@ -76,12 +75,17 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 				}
 			}
 
+			m_player->Update(deltaTime);
 			UpdateEnemies(renderer, deltaTime);
 			UpdateProjectiles(rm, deltaTime);
 			Render(rm, deltaTime);
 
-			if (m_player->IsDead()) {
+			if (m_player->IsDead() && !m_player->GetIsAnimationPlaying()) {
 				m_state = GameState::GameOver;
+			}
+
+			if (m_enemies.empty() && !m_player->IsDead()) {
+				m_state = GameState::Victory;
 			}
 		}
 		else if (m_state == GameState::GameOver) {
@@ -90,6 +94,14 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			rm.Clear();
 			rm.DrawBackground(deltaTime);
 			rm.DrawGameOverScreen(textTimer);
+			rm.Present();
+		}
+		else if (m_state == GameState::Victory) {
+			textTimer += deltaTime;
+
+			rm.Clear();
+			rm.DrawBackground(deltaTime);
+			rm.DrawVictoryScreen(textTimer);
 			rm.Present();
 		}
 
@@ -123,7 +135,7 @@ void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
 			}
 		}
 
-		if (enemy->IsDead()) {
+		if (enemy->IsDead() && !enemy->GetIsAnimationPlaying()) {
 			delete enemy;
 			m_enemies.erase(m_enemies.begin() + i);
 		}
@@ -177,10 +189,9 @@ void GameManager::Render(RenderingManager& rm, float deltaTime)
 	for (const Projectile* proj : m_projectiles) {
 		proj->Draw(renderer);
 	}
-	if (!m_player->IsDead()) {
-		m_player->Draw(renderer);
-	}
 
+	m_player->Draw(renderer);
+	rm.DrawPlayerHealth(m_player->GetCurrentHealth());
 	rm.Present();
 }
 
@@ -196,11 +207,14 @@ void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& c
 			Tile tile = m_level->GetCell(x, y);
 			Vector2 pos = { (x + 0.5f) * tileW, (y + 0.5f) * tileH };
 
+			spawnPos.x = screenWidth;
+			spawnPos.y = pos.y;
+
 			if (tile == Tile::EnemyHover) {
-				m_enemies.push_back(new Enemy(renderer, config, pos, pos.x, screenHeight));
+				m_enemies.push_back(new Enemy(renderer, config, spawnPos, pos.x, screenHeight));
 			}
 			else if (tile == Tile::EnemyKamikaze) {
-				m_enemies.push_back(new KamikazeEnemy(renderer, config, pos, screenHeight));
+				m_enemies.push_back(new KamikazeEnemy(renderer, config, spawnPos, screenHeight));
 			}
 		}
 	}

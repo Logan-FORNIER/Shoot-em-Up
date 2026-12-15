@@ -1,0 +1,19 @@
+{
+  "name": "planet_alien",
+  "kind": "part",
+  "cell": [
+    49,
+    48
+  ],
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "planet_alien.png"
+}

@@ -1,0 +1,310 @@
+{
+  "name": "hive_beacon",
+  "title": "Hive_Beacon",
+  "cell": [
+    64,
+    64
+  ],
+  "views": {
+    "top": {
+      "sheets": {
+        "default": "hive_beacon_top.png"
+      },
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 10,
+      "hitbox": [
+        8,
+        11,
+        48,
+        31
+      ],
+      "core": [
+        30,
+        24,
+        4,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "boost": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "hit": {
+          "row": 2,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "attack": {
+          "row": 3,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "destroy": {
+          "row": 4,
+          "frames": 10,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "warp": {
+          "row": 5,
+          "frames": 8,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    },
+    "side": {
+      "sheets": {
+        "default": "hive_beacon_side.png"
+      },
+      "cell": [
+        80,
+        48
+      ],
+      "columns": 10,
+      "hitbox": [
+        23,
+        11,
+        53,
+        26
+      ],
+      "core": [
+        47,
+        22,
+        4,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "boost": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "hit": {
+          "row": 2,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "attack": {
+          "row": 3,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "destroy": {
+          "row": 4,
+          "frames": 10,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "warp": {
+          "row": 5,
+          "frames": 8,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    },
+    "top_down": {
+      "sheets": {
+        "default": "hive_beacon_top_down.png"
+      },
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 10,
+      "hitbox": [
+        8,
+        22,
+        48,
+        31
+      ],
+      "core": [
+        30,
+        35,
+        4,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "boost": {
+          "row": 1,
+          "frames": 4,
+          "frame_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "loop": true
+        },
+        "hit": {
+          "row": 2,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "attack": {
+          "row": 3,
+          "frames": 4,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        },
+        "destroy": {
+          "row": 4,
+          "frames": 10,
+          "frame_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "loop": false
+        },
+        "warp": {
+          "row": 5,
+          "frames": 8,
+          "frame_ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "loop": false
+        }
+      }
+    }
+  }
+}

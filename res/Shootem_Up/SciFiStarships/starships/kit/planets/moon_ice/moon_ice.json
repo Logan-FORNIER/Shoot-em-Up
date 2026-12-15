@@ -1,0 +1,19 @@
+{
+  "name": "moon_ice",
+  "kind": "part",
+  "cell": [
+    36,
+    37
+  ],
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "moon_ice.png"
+}

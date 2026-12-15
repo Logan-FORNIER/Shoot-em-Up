@@ -1,0 +1,23 @@
+{
+  "name": "fill_yellow",
+  "group": "hud",
+  "cell": [
+    41,
+    6
+  ],
+  "columns": 1,
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "fill_yellow.png"
+  },
+  "note": "fill strips: scale or crop them in x"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "radar",
+  "group": "hud",
+  "cell": [
+    25,
+    25
+  ],
+  "columns": 1,
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheets": {
+    "default": "radar.png"
+  },
+  "note": "static HUD piece"
+}

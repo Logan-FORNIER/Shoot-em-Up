@@ -15,6 +15,11 @@ private:
 	int m_projectileDamage;
 	Vector2 m_projectileSize;
 
+	float m_projHitBoxLeft;
+	float m_projHitBoxRight;
+	float m_projHitBoxTop;
+	float m_projHitBoxBottom;
+
 public:
 	Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos, float screenHeight);
 

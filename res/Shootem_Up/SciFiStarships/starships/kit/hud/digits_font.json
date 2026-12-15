@@ -1,0 +1,8 @@
+{
+  "glyphs": "0123456789",
+  "cell": [
+    10,
+    12
+  ],
+  "note": "monospaced: glyph n at x = n * cell width"
+}

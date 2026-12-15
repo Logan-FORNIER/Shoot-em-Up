@@ -1,0 +1,19 @@
+{
+  "name": "boss_part_spine",
+  "kind": "part",
+  "cell": [
+    20,
+    35
+  ],
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "boss_part_spine.png"
+}

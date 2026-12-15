@@ -1,0 +1,11 @@
+{
+  "name": "bg_planet",
+  "group": "backgrounds",
+  "tile": [
+    256,
+    384
+  ],
+  "seamless": "none",
+  "parallax": 0.1,
+  "note": "one-off backdrop (the planet fills the height): scroll it slowly once over stars_far, or keep it fixed; stars_mid / stars_near on top"
+}

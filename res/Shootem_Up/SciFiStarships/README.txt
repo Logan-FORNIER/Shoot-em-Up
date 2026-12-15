@@ -1,23 +1,3 @@
-SCI-FI STARSHIPS – COMPLETE COLLECTION · FREE SAMPLE
-====================================================
-
-About 10% of the Complete Collection, free, to try the series in your project:
-  - one ship of each faction with its own weapon: Kestrel (Solar Dominion), Jackal (Iron Marauders),
-    Scout (Void Brood), Glaive (Astral Covenant)
-  - bullets (small and medium orb, needle, star, in 8 colours), spark, small and medium explosion,
-    bubble shield, 4 power-ups and collectibles, a medium asteroid
-  - the deep space background and the 3 parallax star layers
-  - HUD: health bar and fill, score panel, crosshair, 2 icons
-CATALOG.txt lists the pieces of this sample.
-
-The full Complete Collection has every piece of the series: 4 factions, 30+ ships with their own weapons,
-6 bosses and flagships, hive and boss parts, effects, 16 bullet types, 8 explosions, 6 shields, 18 power-ups,
-16 obstacles, 8 planets, 6 backgrounds, the whole HUD with 16 icons and 8 pilot portraits.
-The Source Edition adds the Aseprite sources.
-
-The folders, views, animations, JSON and Godot files work as in the full pack: see below.
-
-
 SCI-FI STARSHIPS – PACK 7: COMPLETE COLLECTION
 ==============================================
 

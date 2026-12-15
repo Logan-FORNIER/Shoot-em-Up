@@ -1,0 +1,19 @@
+{
+  "name": "planet_gasgiant",
+  "kind": "part",
+  "cell": [
+    65,
+    45
+  ],
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "planet_gasgiant.png"
+}

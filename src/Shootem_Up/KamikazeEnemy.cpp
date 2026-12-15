@@ -6,7 +6,7 @@ KamikazeEnemy::KamikazeEnemy(SDL_Renderer* renderer, const Config& config, Vecto
 		config.GetString("KAMIKAZE_SPRITE_PATH", "").c_str(),
 		pos,
 		{
-			screenHeight * config.GetFloat("KAMIKAZE_HEIGHT_RATIO", 0.06f) * (80.0f / 48.0f),
+			screenHeight * config.GetFloat("KAMIKAZE_HEIGHT_RATIO", 0.06f) * (96.0f / 48.0f),
 			screenHeight * config.GetFloat("KAMIKAZE_HEIGHT_RATIO", 0.06f)
 		},
 		config.GetFloat("KAMIKAZE_SPEED", 350.f),
@@ -15,8 +15,8 @@ KamikazeEnemy::KamikazeEnemy(SDL_Renderer* renderer, const Config& config, Vecto
 		config.GetInt("KAMIKAZE_DAMAGE", 40)
 	)
 {
-	SetupAnimation(80.0f, 48.0f);
-	PlayMoveAnim();
+	SetupAnimation(96.0f, 48.0f);
+	PlaySpawnAnim();
 	m_hitboxLeft = config.GetFloat("KAMIKAZE_HB_LEFT", 0.0f);
 	m_hitboxRight = config.GetFloat("KAMIKAZE_HB_RIGHT", 0.0f);
 	m_hitboxTop = config.GetFloat("KAMIKAZE_HB_TOP", 0.0f);
@@ -25,8 +25,13 @@ KamikazeEnemy::KamikazeEnemy(SDL_Renderer* renderer, const Config& config, Vecto
 
 void KamikazeEnemy::Update(float deltaTime, Vector2 playerPos)
 {
-	Vector2 direction = (playerPos - m_position).Normalized();
-	Move(direction, deltaTime);
+	if (!IsDead()) {
+		Vector2 direction = (playerPos - m_position).Normalized();
+		Move(direction, deltaTime);
+		if (!GetIsAnimationDamagePlaying() && !GetIsAnimationSpawnPlaying()) {
+			PlayMoveAnim();
+		}
+	}
 	Entity::Update(deltaTime);
 }
 

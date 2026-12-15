@@ -1,0 +1,19 @@
+{
+  "name": "boss_part_pod_r",
+  "kind": "part",
+  "cell": [
+    15,
+    34
+  ],
+  "animations": {
+    "static": {
+      "row": 0,
+      "frames": 1,
+      "frame_ms": [
+        80
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "boss_part_pod_r.png"
+}

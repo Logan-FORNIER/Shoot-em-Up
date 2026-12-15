@@ -1,0 +1,26 @@
+{
+  "name": "fx_explosion",
+  "kind": "fx",
+  "cell": [
+    38,
+    38
+  ],
+  "animations": {
+    "explosion": {
+      "row": 0,
+      "frames": 8,
+      "frame_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": false
+    }
+  },
+  "sheet": "fx_explosion.png"
+}
