@@ -28,10 +28,10 @@ Enemy::Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, flo
 	SetupAnimation(80.0f, 48.0f);
 	PlaySpawnAnim();
 	m_flip = SDL_FLIP_HORIZONTAL;
-	m_hitboxLeft = config.GetFloat("ENEMY_HITBOX_LEFT", 0.0f);
-	m_hitboxRight = config.GetFloat("ENEMY_HITBOX_RIGHT", 0.0f);
-	m_hitboxTop = config.GetFloat("ENEMY_HITBOX_TOP", 0.0f);
-	m_hitboxBottom = config.GetFloat("ENEMY_HITBOX_BOTTOM", 0.0f);
+	m_hitboxLeft = config.GetFloat("ENEMY_HB_LEFT", 0.0f);
+	m_hitboxRight = config.GetFloat("ENEMY_HB_RIGHT", 30.0f);
+	m_hitboxTop = config.GetFloat("ENEMY_HB_TOP", 15.0f);
+	m_hitboxBottom = config.GetFloat("ENEMY_HB_BOTTOM", 15.0f);
 }
 
 Enemy::Enemy(SDL_Renderer* renderer, const char* spritePath, Vector2 position, Vector2 size, float speed, int health, float radius, int contactDamage)
@@ -84,7 +84,7 @@ Projectile* Enemy::TryShoot(SDL_Renderer* renderer)
 
 	Vector2 spawnPos;
 	spawnPos.x = m_position.x;
-	spawnPos.y = m_position.y + m_size.x * 0.10f;
+	spawnPos.y = m_position.y - 20;
 
 	Vector2 direction = { -1.0f, 0.0f };
 	bool isFromPlayer = false;
