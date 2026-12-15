@@ -38,6 +38,8 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 	float textTimer = 0.0f;
 	InputManager& input = InputManager::Instance();
 	SDL_Renderer* renderer = rm.GetRenderer();
+	std::size_t nextColumn = 0;
+	float timeUntilNextColumn = 0.0f;
 
 	while (m_isRunning) {
 		float start = SDL_GetTicks();
@@ -60,6 +62,16 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			rm.Present();
 		}
 		else if (m_state == GameState::Playing) {
+			// Chaque colonne du fichier correspond à une vague, même si elle est vide.
+			if (!m_player->IsDead() && m_level && nextColumn < m_level->GetWidth()) {
+				timeUntilNextColumn -= deltaTime;
+				if (timeUntilNextColumn <= 0.0f) {
+					SpawnEntitiesFromLevel(renderer, config, rm.GetWidth(), rm.GetHeight(), nextColumn);
+					++nextColumn;
+					timeUntilNextColumn = 1.0f;
+				}
+			}
+
 			if (!m_player->IsDead()) {
 				m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
 
@@ -72,6 +84,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 
 			m_player->Update(deltaTime);
 			UpdateEnemies(renderer, deltaTime);
+			UpdateObstacles(rm, deltaTime);
 			UpdateProjectiles(rm, deltaTime);
 			Render(rm, deltaTime);
 
@@ -79,7 +92,9 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 				m_state = GameState::GameOver;
 			}
 
-			if (m_enemies.empty() && !m_player->IsDead()) {
+			// Attend la dernière vague et la disparition de tous les ennemis avant la victoire.
+			if (m_level && m_level->GetWidth() > 0 && nextColumn == m_level->GetWidth() &&
+				m_enemies.empty() && !m_player->IsDead()) {
 				m_state = GameState::Victory;
 			}
 		}
@@ -230,27 +245,31 @@ void GameManager::Render(RenderingManager& rm, float deltaTime)
 	rm.Present();
 }
 
-void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config, float screenWidth, float screenHeight)
+void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config,
+	float screenWidth, float screenHeight, std::size_t column)
 {
-	if (!m_level) { return; }
+	// Répartit les lignes du fichier sur toute la hauteur de l'écran.
+	const float rowHeight = screenHeight / static_cast<float>(m_level->GetHeight());
 
-	float tileW = screenWidth / (float)m_level->GetWidth();
-	float tileH = screenHeight / (float)m_level->GetHeight();
+	// Fait apparaître les entités 100 pixels au-delà du bord droit.
+	const float spawnX = screenWidth + 100.0f;
 
-	for (int y = 0; y < m_level->GetHeight(); y++) {
-		for (int x = 0; x < m_level->GetWidth(); x++) {
-			Tile tile = m_level->GetCell(x, y);
-			Vector2 pos = { (x + 0.5f) * tileW, (y + 0.5f) * tileH };
+	for (std::size_t row = 0; row < m_level->GetHeight(); ++row) {
+		const Tile tile = m_level->GetCell(column, row);
+		const Vector2 position = {
+			spawnX,
+			(static_cast<float>(row) + 0.5f) * rowHeight
+		};
 
-			spawnPos.x = screenWidth + 100.0f;
-			spawnPos.y = pos.y;
-
-			if (tile == Tile::EnemyHover) {
-				m_enemies.push_back(new Enemy(renderer, config, spawnPos, pos.x, screenHeight));
-			}
-			else if (tile == Tile::EnemyKamikaze) {
-				m_enemies.push_back(new KamikazeEnemy(renderer, config, spawnPos, screenHeight));
-			}
+		if (tile == Tile::EnemyHover) {
+			m_enemies.push_back(new Enemy(renderer, config, position, screenWidth, screenHeight));
+		}
+		else if (tile == Tile::EnemyKamikaze) {
+			m_enemies.push_back(new KamikazeEnemy(renderer, config, position, screenHeight));
+		}
+		else if (tile == Tile::Obstacle) {
+			const float size = config.GetFloat("OBSTACLE_SIZE", 64.0f);
+			m_obstacles.push_back(new Obstacle(renderer, config, position, { size, size }));
 		}
 	}
 }

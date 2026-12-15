@@ -36,7 +36,7 @@ private:
 	float m_projHitBoxBottom;
 
 public:
-	Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, float stopX, float screenHeight);
+	Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, float screenWidth, float screenHeight);
 	virtual void Update(float deltaTime, Vector2 playerPos);
 	virtual Projectile* TryShoot(SDL_Renderer* renderer);
 	int GetContactDamage() const { return m_contactDamage; }

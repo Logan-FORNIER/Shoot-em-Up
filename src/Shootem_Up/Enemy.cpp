@@ -1,6 +1,6 @@
 #include "Enemy.h"
 
-Enemy::Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, float stopX, float screenHeight)
+Enemy::Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, float screenWidth, float screenHeight)
 	: Entity(
 		renderer,
 		config.GetString("ENEMY_SPRITE_PATH", "").c_str(),
@@ -14,7 +14,8 @@ Enemy::Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, flo
 		screenHeight * config.GetFloat("ENEMY_HEIGHT_RATIO", 0.07f) * 0.5f
 	),
 	m_shootCooldown(config.GetFloat("ENEMY_SHOOT_COOLDOWN", 0.2f)),
-	m_stopX(stopX),
+	// Le tireur s'arrête aux trois quarts de la largeur de l'écran.
+	m_stopX(screenWidth * 0.75f),
 	m_projectilePath(config.GetString("ENEMY_PROJECTILE_1", "")),
 	m_projectileSpeed(config.GetFloat("ENEMY_PROJECTILE_1_SPEED", 900.0f)),
 	m_projectileDamage(config.GetInt("ENEMY_PROJECTILE_1_DAMAGE", 10)),
