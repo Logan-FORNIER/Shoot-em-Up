@@ -38,8 +38,6 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 	float textTimer = 0.0f;
 	InputManager& input = InputManager::Instance();
 	SDL_Renderer* renderer = rm.GetRenderer();
-	std::size_t nextColumn = 0;
-	float timeUntilNextColumn = 0.0f;
 
 	while (m_isRunning) {
 		float start = SDL_GetTicks();
@@ -62,15 +60,6 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			rm.Present();
 		}
 		else if (m_state == GameState::Playing) {
-			if (m_level && nextColumn < m_level->GetWidth()) {
-				timeUntilNextColumn -= deltaTime;
-				if (timeUntilNextColumn <= 0.0f) {
-					SpawnEntitiesFromLevel(renderer, config, rm.GetWidth(), rm.GetHeight(), nextColumn);
-					++nextColumn;
-					timeUntilNextColumn = 1.0f;
-				}
-			}
-
 			if (!m_player->IsDead()) {
 				m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
 
@@ -83,7 +72,6 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 
 			m_player->Update(deltaTime);
 			UpdateEnemies(renderer, deltaTime);
-			UpdateObstacles(rm, deltaTime);
 			UpdateProjectiles(rm, deltaTime);
 			Render(rm, deltaTime);
 
@@ -242,21 +230,19 @@ void GameManager::Render(RenderingManager& rm, float deltaTime)
 	rm.Present();
 }
 
-void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config,
-	float screenWidth, float screenHeight, std::size_t column)
+void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config, float screenWidth, float screenHeight)
 {
-	const float rowHeight = screenHeight / static_cast<float>(m_level->GetHeight());
-	const float spawnX = screenWidth + 100.0f;
-	const float enemyStopX = screenWidth * 0.75f;
+	if (!m_level) { return; }
 
-	for (std::size_t row = 0; row < m_level->GetHeight(); ++row) {
-		const Tile tile = m_level->GetCell(column, row);
-		const Vector2 position = {
-			spawnX,
-			(static_cast<float>(row) + 0.5f) * rowHeight
-		};
+	float tileW = screenWidth / (float)m_level->GetWidth();
+	float tileH = screenHeight / (float)m_level->GetHeight();
 
-			spawnPos.x = screenWidth;
+	for (int y = 0; y < m_level->GetHeight(); y++) {
+		for (int x = 0; x < m_level->GetWidth(); x++) {
+			Tile tile = m_level->GetCell(x, y);
+			Vector2 pos = { (x + 0.5f) * tileW, (y + 0.5f) * tileH };
+
+			spawnPos.x = screenWidth + 100.0f;
 			spawnPos.y = pos.y;
 
 			if (tile == Tile::EnemyHover) {

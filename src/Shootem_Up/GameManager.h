@@ -35,8 +35,7 @@ private:
 	void UpdateObstacles(RenderingManager& rm, float deltaTime);
 	void UpdateProjectiles(RenderingManager& rm, float deltaTime);
 	void Render(RenderingManager& rm, float deltaTime);
-	void SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config,
-		float screenWidth, float screenHeight, std::size_t column);
+	void SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config, float screenWidth, float screenHeight);
 
 public:
 	GameManager() = default;
