@@ -11,6 +11,7 @@
 #include "Obstacle.h"
 #include "Boss.h"
 #include "Level.h"
+#include "HomingProjectile.h"
 
 enum class GameState
 {
@@ -27,6 +28,7 @@ private:
 	GameState m_state = GameState::Menu;
 	Player* m_player = nullptr;
 	std::vector<Projectile*> m_projectiles;
+	std::vector<HomingProjectile*> m_homingProjectiles;
 	std::vector<Enemy*> m_enemies;
 	std::vector<Obstacle*> m_obstacles;
 	Level* m_level = nullptr;

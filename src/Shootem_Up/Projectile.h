@@ -2,7 +2,7 @@
 #include "Entity.h"
 
 class Projectile : public Entity {
-private:
+protected:
 	Vector2 m_direction;
 	int m_damage;
 	bool m_isFromPlayer;
