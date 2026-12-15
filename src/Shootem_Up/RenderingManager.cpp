@@ -31,13 +31,13 @@ bool RenderingManager::Init(const Config& config)
 	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_1_PATH", "").c_str(), 0.2f);
 	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_2_PATH", "").c_str(), 0.4f);
 	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_3_PATH", "").c_str(), 0.7f);
-	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_4_PATH", "").c_str(), 1.0f);
+	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_4_PATH", "").c_str(), 1.2f);
 
 	TTF_Init();
 
 	m_textEngine = TTF_CreateRendererTextEngine(m_renderer);
-	m_titleFont = TTF_OpenFont("C:/Windows/Fonts/arial.ttf", 72.0f);
-	m_subtitleFont = TTF_OpenFont("C:/Windows/Fonts/arial.ttf", 36.0f);
+	m_titleFont = TTF_OpenFont("../../res/Shootem_Up/TitleFont/BrunoAceSC-Regular.ttf", 72.0f);
+	m_subtitleFont = TTF_OpenFont("../../res/Shootem_Up/TitleFont/PressStart2P-Regular.ttf", 36.0f);
 
 	m_titleText = TTF_CreateText(m_textEngine, m_titleFont, "SHOOT'EM UP", 0);
 	TTF_SetTextColor(m_titleText, 255, 255, 255, 255);
