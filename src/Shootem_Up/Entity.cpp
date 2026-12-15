@@ -69,10 +69,10 @@ void Entity::TakeDamage(int damage)
 SDL_FRect Entity::GetHitbox() const
 {
 	SDL_FRect hitbox;
-	hitbox.x = m_position.x + m_hitboxLeft;
-	hitbox.y = m_position.y + m_hitboxTop;
-	hitbox.w = m_size.x - m_hitboxLeft - m_hitboxRight;
-	hitbox.h = m_size.y - m_hitboxTop - m_hitboxBottom;
+	hitbox.x = m_position.x + (m_size.x * m_hitboxLeft);
+	hitbox.y = m_position.y + (m_size.y * m_hitboxTop);
+	hitbox.w = m_size.x * (1.0f - m_hitboxLeft - m_hitboxRight);
+	hitbox.h = m_size.y * (1.0f - m_hitboxTop - m_hitboxBottom);
 
 	return hitbox;
 }

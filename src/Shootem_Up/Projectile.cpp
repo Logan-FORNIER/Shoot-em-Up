@@ -33,8 +33,8 @@ void Projectile::DamageTarget(Entity& target) const
 }
 
 void Projectile::SetHitbox(float left, float right, float top, float bottom) {
-	m_hitboxLeft = m_size.x * left;
-	m_hitboxRight = m_size.x * right;
-	m_hitboxTop = m_size.y * top;
-	m_hitboxBottom = m_size.y * bottom;
+	m_hitboxLeft = left;
+	m_hitboxRight = right;
+	m_hitboxTop = top;
+	m_hitboxBottom = bottom;
 }

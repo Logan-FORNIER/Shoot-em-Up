@@ -20,7 +20,7 @@ private:
   ~InputManager() {}
 
 public:
-  static InputManager &Instance() {
+  static inline InputManager &Instance() {
     static InputManager instance;
     return instance;
   }
