@@ -26,10 +26,10 @@ Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos, f
 {
 	SetupAnimation(96.0f, 48.0f);
 	PlaySpawnAnim();
-	m_hitboxLeft = config.GetFloat("PLAYER_HB_LEFT", 40.0f);
-	m_hitboxRight = config.GetFloat("PLAYER_HB_RIGHT", 5.0f);
-	m_hitboxTop = config.GetFloat("PLAYER_HB_TOP", 65.0f);
-	m_hitboxBottom = config.GetFloat("PLAYER_HB_BOTTOM", 65.0f);
+	m_hitboxLeft = config.GetFloat("PLAYER_HITBOX_LEFT", 40.0f);
+	m_hitboxRight = config.GetFloat("PLAYER_HITBOX_RIGHT", 5.0f);
+	m_hitboxTop = config.GetFloat("PLAYER_HITBOX_TOP", 65.0f);
+	m_hitboxBottom = config.GetFloat("PLAYER_HITBOX_BOTTOM", 65.0f);
 }
 
 void Player::Input(float screenWidth, float screenHeight, float deltaTime)
