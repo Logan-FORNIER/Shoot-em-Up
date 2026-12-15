@@ -1,4 +1,5 @@
 #include "HomingProjectile.h"
+#include "Enemy.h"
 
 HomingProjectile::HomingProjectile(
 	SDL_Renderer* renderer,
@@ -17,37 +18,39 @@ HomingProjectile::HomingProjectile(
 	m_anim.PlayAnimation(animeRow, 4, 0.07f);
 }
 
-void HomingProjectile::findTarget(std::vector<Entity*> entities)
+void HomingProjectile::findTarget(const std::vector<Enemy*>& enemies)
 {
-	if (entities.empty()) {
-		return;
-	}
+	const Vector2 position = GetPosition();
 
-	Vector2 currentPos = GetPosition();
-	Vector2 closestPos = entities[0]->GetPosition();
-
-	float minDiffX = closestPos.x - currentPos.x;
-	float minDiffY = closestPos.y - currentPos.y;
-	float minDistanceSq = (minDiffX * minDiffX) + (minDiffY * minDiffY); // Calcule distance entre enemi et projectile
-
-	for (size_t i = 1; i < entities.size(); i++) {
-		Vector2 pos = entities[i]->GetPosition();
-		float diffX = pos.x - currentPos.x;
-		float diffY = pos.y - currentPos.y;
-		float distanceSq = (diffX * diffX) + (diffY * diffY); // Recalcule distance avec un autre enemi
-
-		if (distanceSq < minDistanceSq) {
-			minDistanceSq = distanceSq;
-			closestPos = pos;
+	// Cherche la position la plus proche seulement si le missile n'a pas de cible.
+	if (m_targetIndex == -1) {
+		float closestDistance = 0.0f;
+		for (int i = 0; i < static_cast<int>(enemies.size()); ++i) {
+			const Vector2 offset = enemies[i]->GetPosition() - position;
+			const float distance = Vector2::Dot(offset, offset);
+			if (m_targetIndex == -1 || distance < closestDistance) {
+				m_targetIndex = i;
+				closestDistance = distance;
+			}
 		}
 	}
 
-	//verification de la differance de distances
-	Vector2 dir = { closestPos.x - currentPos.x, closestPos.y - currentPos.y }; 
-	float length = std::sqrt((dir.x * dir.x) + (dir.y * dir.y));
+	// Sans cible, garde la direction actuelle.
+	if (m_targetIndex == -1) {
+		return;
+	}
 
-	if (length > 0.0f) {
-		// Met à jour directement le m_direction de Projectile
-		m_direction = dir / length;
+	const Vector2 offset = enemies[m_targetIndex]->GetPosition() - position;
+	if (offset != Vector2{}) {
+		m_direction = offset.Normalized();
+	}
+}
+
+void HomingProjectile::OnEnemyRemoved(int index)
+{
+	if (m_targetIndex == index) {
+		m_targetIndex = -1;
+	} else if (m_targetIndex > index) {
+		--m_targetIndex; // La même cible a reculé d'une case dans le vecteur.
 	}
 }

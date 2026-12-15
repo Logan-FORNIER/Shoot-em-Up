@@ -1,10 +1,14 @@
 #pragma once
 #include "Projectile.h"
 #include <vector>
-#include <cmath>
+
+class Enemy;
 
 class HomingProjectile : public Projectile
 {
+private:
+	int m_targetIndex = -1;
+
 public:
 	HomingProjectile(
 		SDL_Renderer* renderer,
@@ -19,6 +23,7 @@ public:
 		int animeRow = 0
 	);
 
-	void findTarget(std::vector<Entity*> vector);
+	void findTarget(const std::vector<Enemy*>& enemies);
+	void OnEnemyRemoved(int index);
 };
 

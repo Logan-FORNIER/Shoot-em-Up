@@ -85,8 +85,8 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 					}
 				}
 				if (input.IsMouseButtonDown(SDL_BUTTON_RIGHT)) {
-					if (HomingProjectile* hProj = m_player->TryShootHoming(renderer)) { // tire guidée
-
+					if (HomingProjectile* missile = m_player->TryShootHoming(renderer)) {
+						m_homingProjectiles.push_back(missile);
 					}
 				}
 			}
@@ -155,6 +155,10 @@ void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
 		}
 
 		if (enemy->IsDead() && !enemy->GetIsAnimationPlaying()) {
+			// Met à jour les indices des cibles avant de retirer l'ennemi.
+			for (HomingProjectile* missile : m_homingProjectiles) {
+				missile->OnEnemyRemoved(i);
+			}
 			delete enemy;
 			m_enemies.erase(m_enemies.begin() + i);
 		}
@@ -197,32 +201,7 @@ void GameManager::UpdateProjectiles(RenderingManager& rm, float deltaTime)
 		Projectile* proj = m_projectiles[i];
 		proj->Update(deltaTime);
 
-		bool hit = false;
-		if (proj->IsFromPlayer()) {
-			for (Enemy* enemy : m_enemies) {
-				if (!enemy->IsDead() && proj->Intersects(*enemy)) {
-					proj->DamageTarget(*enemy);
-					hit = true;
-					break;
-				}
-			}
-
-			if (!hit) {
-				for (Obstacle* obstacle : m_obstacles) {
-					if (!obstacle->IsDead() && proj->Intersects(*obstacle)) {
-						proj->DamageTarget(*obstacle);
-						hit = true;
-						break;
-					}
-				}
-			}
-		}
-		else if (!m_player->IsDead() && proj->Intersects(*m_player)) {
-			proj->DamageTarget(*m_player);
-			hit = true;
-		}
-
-		if (hit || proj->IsOutOfScreen(rm.GetWidth(), rm.GetHeight())) {
+		if (CheckProjectileHit(*proj) || proj->IsOutOfScreen(rm.GetWidth(), rm.GetHeight())) {
 			delete proj;
 			m_projectiles.erase(m_projectiles.begin() + i);
 		}
@@ -230,6 +209,44 @@ void GameManager::UpdateProjectiles(RenderingManager& rm, float deltaTime)
 			i++;
 		}
 	}
+
+	for (std::size_t i = 0; i < m_homingProjectiles.size();) {
+		HomingProjectile* missile = m_homingProjectiles[i];
+		missile->findTarget(m_enemies);
+		missile->Update(deltaTime);
+
+		if (CheckProjectileHit(*missile) ||
+			missile->IsOutOfScreen(rm.GetWidth(), rm.GetHeight())) {
+			delete missile;
+			m_homingProjectiles.erase(m_homingProjectiles.begin() + i);
+		} else {
+			++i;
+		}
+	}
+}
+
+bool GameManager::CheckProjectileHit(Projectile& shot)
+{
+	if (shot.IsFromPlayer()) {
+		for (Enemy* enemy : m_enemies) {
+			if (!enemy->IsDead() && shot.Intersects(*enemy)) {
+				shot.DamageTarget(*enemy);
+				return true;
+			}
+		}
+
+		for (Obstacle* obstacle : m_obstacles) {
+			if (!obstacle->IsDead() && shot.Intersects(*obstacle)) {
+				shot.DamageTarget(*obstacle);
+				return true;
+			}
+		}
+	} else if (!m_player->IsDead() && shot.Intersects(*m_player)) {
+		shot.DamageTarget(*m_player);
+		return true;
+	}
+
+	return false;
 }
 
 void GameManager::Render(RenderingManager& rm, float deltaTime)
