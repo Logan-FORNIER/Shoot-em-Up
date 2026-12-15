@@ -37,6 +37,9 @@ PLAYER_PROJECTILE_1_HITBOX_RIGHT = 0.38f
 PLAYER_PROJECTILE_1_HITBOX_TOP = 0.38f
 PLAYER_PROJECTILE_1_HITBOX_BOTTOM = 0.38f
 
+# Homing missile
+PLAYER_HOMING_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/projectiles/shot_missile/shot_missile.png
+
 
 # Enemy
 
