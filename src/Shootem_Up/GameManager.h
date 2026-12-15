@@ -9,6 +9,7 @@
 #include "Enemy.h"
 #include "KamikazeEnemy.h"
 #include "Obstacle.h"
+#include "Boss.h"
 #include "Level.h"
 
 enum class GameState

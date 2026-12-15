@@ -78,6 +78,20 @@ KAMIKAZE_HITBOX_BOTTOM = 40.f
 KAMIKAZE_DAMAGE = 1
 KAMIKAZE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/ships/skullbreaker/skullbreaker_side.png
 
+# Boss
+
+BOSS_HEIGHT_RATIO = 0.50f
+BOSS_HEALTH = 1
+BOSS_SPEED = 350.f
+BOSS_WIDTH = 320.f
+BOSS_HEIGHT = 112.f
+BOSS_HITBOX_LEFT = 20.f
+BOSS_HITBOX_RIGHT = 75.f
+BOSS_HITBOX_TOP = 40.f
+BOSS_HITBOX_BOTTOM = 40.f
+BOSS_DAMAGE = 1
+BOSS_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/boss/leviathan/leviathan_side.png
+
 # Obstacles
 
 OBSTACLE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/frames/kit/obstacles/ast_rock_m/idle/00.png
