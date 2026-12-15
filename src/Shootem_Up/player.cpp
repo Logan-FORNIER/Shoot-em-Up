@@ -105,7 +105,7 @@ Projectile* Player::TryShoot(SDL_Renderer* renderer)
 
 	return proj;
 }
-HomingProjectile* Player::TryShootHoming(SDL_Renderer* renderer)
+HomingProjectile* Player::TryShootHoming(SDL_Renderer* renderer) //meme chose mais pour Homing
 {
 	if (m_shootTimer > 0.0f) {
 		return nullptr;

@@ -56,7 +56,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 
 		if (m_state == GameState::Menu) {
 			textTimer += deltaTime;
-			if (input.IsKeyDown(SDL_SCANCODE_SPACE) || input.IsKeyDown(SDL_SCANCODE_RETURN)) {
+			if (input.IsKeyDown(SDL_SCANCODE_SPACE) || input.IsKeyDown(SDL_SCANCODE_RETURN)) { // start/exit
 				m_state = GameState::Playing;
 			}
 
@@ -80,12 +80,12 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 				m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
 
 				if (input.IsMouseButtonDown(SDL_BUTTON_LEFT)) {
-					if (Projectile* proj = m_player->TryShoot(renderer)) {
+					if (Projectile* proj = m_player->TryShoot(renderer)) { //tir normal
 						m_projectiles.push_back(proj);
 					}
 				}
 				if (input.IsMouseButtonDown(SDL_BUTTON_RIGHT)) {
-					if (HomingProjectile* hProj = m_player->TryShootHoming(renderer)) {
+					if (HomingProjectile* hProj = m_player->TryShootHoming(renderer)) { // tire guidée
 
 					}
 				}

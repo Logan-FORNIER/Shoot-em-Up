@@ -28,13 +28,13 @@ void HomingProjectile::findTarget(std::vector<Entity*> entities)
 
 	float minDiffX = closestPos.x - currentPos.x;
 	float minDiffY = closestPos.y - currentPos.y;
-	float minDistanceSq = (minDiffX * minDiffX) + (minDiffY * minDiffY);
+	float minDistanceSq = (minDiffX * minDiffX) + (minDiffY * minDiffY); // Calcule distance entre enemi et projectile
 
 	for (size_t i = 1; i < entities.size(); i++) {
 		Vector2 pos = entities[i]->GetPosition();
 		float diffX = pos.x - currentPos.x;
 		float diffY = pos.y - currentPos.y;
-		float distanceSq = (diffX * diffX) + (diffY * diffY);
+		float distanceSq = (diffX * diffX) + (diffY * diffY); // Recalcule distance avec un autre enemi
 
 		if (distanceSq < minDistanceSq) {
 			minDistanceSq = distanceSq;
@@ -42,7 +42,8 @@ void HomingProjectile::findTarget(std::vector<Entity*> entities)
 		}
 	}
 
-	Vector2 dir = { closestPos.x - currentPos.x, closestPos.y - currentPos.y };
+	//verification de la differance de distances
+	Vector2 dir = { closestPos.x - currentPos.x, closestPos.y - currentPos.y }; 
 	float length = std::sqrt((dir.x * dir.x) + (dir.y * dir.y));
 
 	if (length > 0.0f) {
