@@ -13,6 +13,7 @@ Boss::Boss(SDL_Renderer* renderer, const Config& config, Vector2 position, float
 		config.GetInt("BOSS_HEALTH", 1),
 		screenHeight* config.GetFloat("BOSS_HEIGHT_RATIO", 0.07f) * 0.5f,
 		config.GetInt("BOSS_DAMAGE", 1)
+
 	),
 	m_stopX(screenWidth * 0.60f),
 	m_shootCooldown(config.GetFloat("BOSS_SHOOT_COOLDOWN", 2.0f)),
@@ -26,6 +27,7 @@ Boss::Boss(SDL_Renderer* renderer, const Config& config, Vector2 position, float
 	m_projectileDiagonalDamage(config.GetInt("BOSS_DIAGONAL_PROJECTILE_DAMAGE", 1)),
 	m_projectileDiagonalSize({ screenHeight * config.GetFloat("BOSS_DIAGONAL_PROJECTILE_SIZE", 0.06f), screenHeight * config.GetFloat("BOSS_DIAGONAL_PROJECTILE_SIZE", 0.06f) })
 {
+	m_phase2ShotDelay = config.GetFloat("BOSS_PHASE2_SHOT_DELAY", 0.15f);
 	SetupAnimation(320.0f, 112.0f);
 	PlaySpawnAnim();
 	m_hitboxLeft = config.GetFloat("BOSS_HITBOX_LEFT", 0.0f);
@@ -52,6 +54,7 @@ Boss::Boss(SDL_Renderer* renderer, const Config& config, Vector2 position, float
 void Boss::Update(float deltaTime, Vector2 playerPos)
 {
 	if (!IsDead()) {
+		CheckPhaseAndChange();
 		if (m_position.x > m_stopX) {
 			Move({ -1.0f, 0.0f }, deltaTime);
 
@@ -82,6 +85,9 @@ void Boss::Update(float deltaTime, Vector2 playerPos)
 			if (!m_chargeAnim.isAnimationPlaying) {
 				isCharging = false;
 				isShoot = true;
+				if (m_currentPhase == BossPhase::Phase2) {
+					m_phase2TargetPosition = playerPos;
+				}
 			}
 		}
 
@@ -91,6 +97,10 @@ void Boss::Update(float deltaTime, Vector2 playerPos)
 
 Projectile* Boss::TryShoot(SDL_Renderer* renderer)
 {
+	if (m_currentPhase != BossPhase::Phase1) {
+		return nullptr;
+	}
+
 	if (m_position.x > m_stopX) {
 		return nullptr;
 	}
@@ -148,6 +158,9 @@ void Boss::Draw(SDL_Renderer* renderer) const
 }
 
 void Boss::TryShootArc(SDL_Renderer* renderer, std::vector<Projectile*>& projectiles) {
+	if (m_currentPhase != BossPhase::Phase1) {
+		return;
+	}
 	if (m_position.x > m_stopX) {
 		return;
 	}
@@ -182,5 +195,75 @@ void Boss::TryShootArc(SDL_Renderer* renderer, std::vector<Projectile*>& project
 		proj->SetHitbox(m_DiagonalHitBoxLeft, m_DiagonalHitBoxRight, m_DiagonalHitBoxTop, m_DiagonalHitBoxBottom);
 
 		projectiles.push_back(proj);
+	}
+}
+
+void Boss::CheckPhaseAndChange()
+{
+	if (GetCurrentHealth() <= m_maxHealth / 2) {
+		m_currentPhase = BossPhase::Phase2;
+	}
+}
+
+
+void Boss::TryShootPhase2(SDL_Renderer* renderer, std::vector<Projectile*>& projectiles)
+{
+	if (m_currentPhase != BossPhase::Phase2) {
+		return;
+	}
+
+	if (IsDead() || m_position.x > m_stopX || !isShoot || m_shootTimer > 0.0f) {
+		return;
+	}
+
+	Vector2 spawnPos;
+	spawnPos.x = m_position.x - m_projectileSize.x * 0.5f;
+	spawnPos.y = m_position.y + m_size.y * 0.5f - m_projectileSize.y * 0.5f;
+
+	if (m_phase2ShotsRemaining == 0) {
+		m_phase2ShotsRemaining = 5;
+
+		const float dx = m_phase2TargetPosition.x - spawnPos.x;
+		const float dy = m_phase2TargetPosition.y - spawnPos.y;
+		const float distance = SDL_sqrtf(dx * dx + dy * dy);
+
+		m_phase2Direction = { -1.0f, 0.0f };
+		if (distance > 0.0f) {
+			m_phase2Direction = { dx / distance, dy / distance };
+		}
+	}
+
+	bool isFromPlayer = false;
+	Vector2 animeSize = { 48.0f, 48.0f };
+	int animRow = 1;
+
+	Projectile* proj = new Projectile(
+		renderer,
+		m_projectilePath.c_str(),
+		spawnPos,
+		m_phase2Direction,
+		m_projectileSpeed,
+		m_projectileDamage,
+		m_projectileSize,
+		isFromPlayer,
+		animeSize,
+		animRow
+	);
+
+	proj->SetHitbox(
+		m_ChargedShootHitBoxLeft,
+		m_ChargedShootHitBoxRight,
+		m_ChargedShootHitBoxTop,
+		m_ChargedShootHitBoxBottom
+	);
+	projectiles.push_back(proj);
+
+	--m_phase2ShotsRemaining;
+	if (m_phase2ShotsRemaining > 0) {
+		m_shootTimer = m_phase2ShotDelay;
+	}
+	else {
+		isShoot = false;
+		m_shootTimer = m_shootCooldown;
 	}
 }

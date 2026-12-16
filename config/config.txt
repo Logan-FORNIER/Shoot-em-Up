@@ -101,6 +101,7 @@ BOSS_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/
 # Boss Projectile
 
 BOSS_SHOOT_COOLDOWN = 2.f
+BOSS_PHASE2_SHOT_DELAY = 0.15f
 BOSS_PROJECTILE_1_SPEED = 700.f
 BOSS_PROJECTILE_1_DAMAGE = 2
 BOSS_PROJECTILE_1_SIZE = 0.300f
