@@ -9,7 +9,9 @@ class Player : public Entity
 {
 private:
 	float m_shootCooldown;
+	float m_homingShotCooldown;
 	float m_shootTimer = 0.0f;
+	float m_homingShotTimer = 0.0f;
 
 	float m_invincibleDuration = 1.5f;
 	float m_invincibleTimer = 0.0f;

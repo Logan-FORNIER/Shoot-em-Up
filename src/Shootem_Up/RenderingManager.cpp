@@ -22,12 +22,14 @@ bool RenderingManager::Init(const Config& config)
 	m_width = static_cast<float>(mode->w);
 	m_height = static_cast<float>(mode->h);
 
+	// Creation d'une fenêtre de la taille de l'ecran
 	if (!SDL_CreateWindowAndRenderer("ShootEm Up", mode->w, mode->h, 0, &m_window, &m_renderer)) {
 		SDL_Log("Creation fenetre/renderer impossible : %s", SDL_GetError());
 		SDL_Quit();
 		return false;
 	}
 
+	//Ajout des layers du parallax
 	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_1_PATH", "").c_str(), 0.2f);
 	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_2_PATH", "").c_str(), 0.4f);
 	m_parallax.AddLayers(m_renderer, config.GetString("PARALLAX_LAYER_3_PATH", "").c_str(), 0.7f);
@@ -35,6 +37,7 @@ bool RenderingManager::Init(const Config& config)
 
 	TTF_Init();
 
+	// Font des textes
 	m_textEngine = TTF_CreateRendererTextEngine(m_renderer);
 	m_titleFont = TTF_OpenFont("../../res/Shootem_Up/TitleFont/BrunoAceSC-Regular.ttf", 72.0f);
 	m_subtitleFont = TTF_OpenFont("../../res/Shootem_Up/TitleFont/PressStart2P-Regular.ttf", 36.0f);
@@ -60,7 +63,7 @@ bool RenderingManager::Init(const Config& config)
 	std::vector<const char*> lines = {
 		"CREDITS",
 		"DEV :",
-		"Edouard",
+		"Edouard Raphaël LAFFONT",
 		"Logan FORNIER",
 		"ASSET :",
 		"Sci-Fi Starships by MEKAI GAMES",
@@ -90,12 +93,14 @@ bool RenderingManager::Init(const Config& config)
 		m_creditsText.push_back(text);
 	}
 
+	// Calcul Scores
 	float lifeH = m_height * 0.05f;
 	float lifeW = lifeH * (12.0f / 14.0f);
 
 	float scoreH = m_height * 0.03f;
 	float scoreW = scoreH * (118.0f / 15.f);
 
+	// Rendering des sprites
 	m_life = new Sprite(m_renderer, config.GetString("PLAYER_LIFE_SPRITE_PATH", "").c_str(), {lifeW, lifeH});
 	m_life->m_srcRect = { 0.0f, 0.0f, 12.0f, 14.0f };
 
@@ -117,7 +122,7 @@ void RenderingManager::Clear()
 	SDL_RenderClear(m_renderer);
 }
 
-void RenderingManager::Shutdown()
+void RenderingManager::Shutdown() // On arrete tout et detruit tout
 {
 	if (m_titleText) { TTF_DestroyText(m_titleText); m_titleText = nullptr; }
 	if (m_startText) { TTF_DestroyText(m_startText); m_startText = nullptr; }
@@ -156,7 +161,7 @@ void RenderingManager::Shutdown()
 	}
 }
 
-void RenderingManager::DrawBackground(float deltaTime)
+void RenderingManager::DrawBackground(float deltaTime) // Render de la Parallax
 {
 	m_parallax.RenderParallax(m_renderer, deltaTime, { m_width, m_height });
 }

@@ -16,8 +16,8 @@ public:
 		Vector2 position,
 		Vector2 direction,
 		float speed,
-		int damage = 10,
-		Vector2 size = { 24.0f, 24.0f },
+		int damage = 2,
+		Vector2 size = { 12.0f, 12.0f },
 		bool isFromPlayer = true,
 		Vector2 animeSize = { 16.0f, 16.0f },
 		int animeRow = 0
