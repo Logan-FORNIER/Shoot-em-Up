@@ -26,11 +26,7 @@ KamikazeEnemy::KamikazeEnemy(SDL_Renderer* renderer, const Config& config, Vecto
 void KamikazeEnemy::Update(float deltaTime, Vector2 playerPos)
 {
 	if (!IsDead()) {
-		Vector2 direction = (playerPos - m_position).Normalized();
-		Move(direction, deltaTime);
-		if (!GetIsAnimationDamagePlaying() && !GetIsAnimationSpawnPlaying()) {
-			PlayMoveAnim();
-		}
+		m_movement.FollowPlayer(*this, playerPos, deltaTime);
 	}
 	Entity::Update(deltaTime);
 }

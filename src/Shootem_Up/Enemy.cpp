@@ -44,21 +44,7 @@ Enemy::Enemy(SDL_Renderer* renderer, const char* spritePath, Vector2 position, V
 void Enemy::Update(float deltaTime, Vector2 playerPos)
 {
 	if (!IsDead()) {
-		if (m_position.x > m_stopX) {
-			Move({ -1.0f, 0.0f }, deltaTime);
-
-			if (!GetIsAnimationDamagePlaying() && !GetIsAnimationSpawnPlaying()) {
-				PlayMoveAnim();
-			}
-			if (m_position.x < m_stopX) {
-				m_position.x = m_stopX;
-			}
-		}
-		else {
-			if (!GetIsAnimationDamagePlaying() && !GetIsAnimationSpawnPlaying()) {
-				PlayIdleAnim();
-			}
-		}
+		m_movement.StayAt(*this, m_stopX, deltaTime);
 
 		if (m_shootTimer > 0.0f) {
 			m_shootTimer -= deltaTime;

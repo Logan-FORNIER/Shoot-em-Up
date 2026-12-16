@@ -179,10 +179,6 @@ void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
 
 		if (enemy->IsDead() && !enemy->GetIsAnimationPlaying()) {
 			m_deadEnemy++;
-			// Met à jour les indices des cibles avant de retirer l'ennemi.
-			for (HomingProjectile* missile : m_homingProjectiles) {
-				missile->OnEnemyRemoved(i);
-			}
 			delete enemy;
 			m_enemies.erase(m_enemies.begin() + i);
 		}

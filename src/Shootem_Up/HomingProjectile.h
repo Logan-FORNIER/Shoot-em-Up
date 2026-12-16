@@ -6,9 +6,6 @@ class Enemy;
 
 class HomingProjectile : public Projectile
 {
-private:
-	int m_targetIndex = -1;
-
 public:
 	HomingProjectile(
 		SDL_Renderer* renderer,
@@ -24,6 +21,5 @@ public:
 	);
 
 	void findTarget(const std::vector<Enemy*>& enemies);
-	void OnEnemyRemoved(int index);
 };
 
