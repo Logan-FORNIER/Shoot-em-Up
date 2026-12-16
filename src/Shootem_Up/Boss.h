@@ -23,6 +23,7 @@ private:
 	BossPhase m_currentPhase = BossPhase::Phase1;
 	Vector2 m_phase2TargetPosition;
 	float m_phase2ShotDelay = 0.0f;
+	float m_phase2Cooldown = 0.0f;
 	int m_phase2ShotsRemaining = 0;
 	Vector2 m_phase2Direction;
 

@@ -28,6 +28,7 @@ Boss::Boss(SDL_Renderer* renderer, const Config& config, Vector2 position, float
 	m_projectileDiagonalSize({ screenHeight * config.GetFloat("BOSS_DIAGONAL_PROJECTILE_SIZE", 0.06f), screenHeight * config.GetFloat("BOSS_DIAGONAL_PROJECTILE_SIZE", 0.06f) })
 {
 	m_phase2ShotDelay = config.GetFloat("BOSS_PHASE2_SHOT_DELAY", 0.15f);
+	m_phase2Cooldown = config.GetFloat("BOSS_PHASE2_COOLDOWN", 4.0f);
 	SetupAnimation(320.0f, 112.0f);
 	PlaySpawnAnim();
 	m_hitboxLeft = config.GetFloat("BOSS_HITBOX_LEFT", 0.0f);
