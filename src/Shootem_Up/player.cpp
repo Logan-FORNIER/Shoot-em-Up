@@ -15,6 +15,7 @@ Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos, f
 		screenHeight * config.GetFloat("PLAYER_HEIGHT_RATIO", 0.08f) * 0.5f
 	),
 	m_shootCooldown(config.GetFloat("PLAYER_SHOOT_COOLDOWN", 0.2f)),
+	m_homingShotCooldown(config.GetFloat("PLAYER_HOMINGSHOT_COOLDOWN ", 3.0f)),
 	m_projectilePath(config.GetString("PLAYER_PROJECTILE_1", "")),
 	m_homingSpritePath(config.GetString("PLAYER_HOMING_SPRITE_PATH", m_projectilePath)),
 	m_projectileSpeed(config.GetFloat("PLAYER_PROJECTILE_1_SPEED", 900.0f)),
@@ -69,6 +70,10 @@ void Player::Update(float deltaTime)
 		m_shootTimer -= deltaTime;
 		if (m_shootTimer < 0.0f) { m_shootTimer = 0.0f; }
 	}
+	if (m_homingShotTimer > 0.0f) {
+		m_homingShotTimer -= deltaTime;
+		if (m_homingShotTimer < 0.0f) { m_homingShotTimer = 0.0f; }
+	}
 
 
 	if (m_invincibleTimer > 0.0f) {
@@ -93,7 +98,7 @@ Projectile* Player::TryShoot(SDL_Renderer* renderer)
 
 	Vector2 spawnPos;
 	spawnPos.x = m_position.x + (m_size.x * 0.50);
-	spawnPos.y = m_position.y + 30;
+	spawnPos.y = m_position.y - 30;
 
 	Vector2 direction = { 1.0f, 0.0f };
 	bool isFromPlayer = true;
@@ -120,11 +125,11 @@ Projectile* Player::TryShoot(SDL_Renderer* renderer)
 
 HomingProjectile* Player::TryShootHoming(SDL_Renderer* renderer) //meme chose mais pour Homing
 {
-	if (m_shootTimer > 0.0f) {
+	if (m_homingShotTimer > 0.0f) {
 		return nullptr;
 	}
 
-	m_shootTimer = m_shootCooldown;
+	m_homingShotTimer = m_homingShotCooldown;
 
 	Vector2 spawnPos;
 	spawnPos.x = m_position.x + m_size.x;

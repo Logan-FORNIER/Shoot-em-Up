@@ -14,7 +14,7 @@ PopCat = ../../res/Shootem_Up/popcatchristmas.png
 # Player
 
 PLAYER_HEIGHT_RATIO = 0.08f
-PLAYER_HEALTH = 3
+PLAYER_HEALTH = 10
 PLAYER_SPEED = 850.f
 PLAYER_WIDTH = 128.f
 PLAYER_HEIGHT = 64.f
@@ -22,7 +22,8 @@ PLAYER_HITBOX_LEFT = 0.28f
 PLAYER_HITBOX_RIGHT = 0.04f
 PLAYER_HITBOX_TOP = 0.25f
 PLAYER_HITBOX_BOTTOM = 0.25f
-PLAYER_SHOOT_COOLDOWN = 0.3f
+PLAYER_SHOOT_COOLDOWN = 0.2f
+PLAYER_HOMINGSHOT_COOLDOWN = 3.0f
 PLAYER_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/solar_dominion/ships/sovereign/sovereign_side_blue.png
 PLAYER_LIFE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/kit/hud/life/life.png
 PLAYER_SCORE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/kit/hud/panel_score/panel_score.png
@@ -46,7 +47,7 @@ PLAYER_HOMING_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_m
 # Enemy
 
 ENEMY_HEIGHT_RATIO = 0.07f
-ENEMY_HEALTH = 1
+ENEMY_HEALTH = 2
 ENEMY_SPEED = 200.f
 ENEMY_WIDTH = 100.f
 ENEMY_HEIGHT = 60.f
@@ -80,13 +81,13 @@ KAMIKAZE_HITBOX_LEFT = 0.04f
 KAMIKAZE_HITBOX_RIGHT = 0.32f
 KAMIKAZE_HITBOX_TOP = 0.13f
 KAMIKAZE_HITBOX_BOTTOM = 0.13f
-KAMIKAZE_DAMAGE = 1
+KAMIKAZE_DAMAGE = 2
 KAMIKAZE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/ships/skullbreaker/skullbreaker_side.png
 
 # Boss
 
 BOSS_HEIGHT_RATIO = 0.30f
-BOSS_HEALTH = 1
+BOSS_HEALTH = 15
 BOSS_SPEED = 350.f
 BOSS_WIDTH = 320.f
 BOSS_HEIGHT = 112.f
@@ -94,14 +95,14 @@ BOSS_HITBOX_LEFT = 0.01f
 BOSS_HITBOX_RIGHT = 0.27f
 BOSS_HITBOX_TOP = 0.07f
 BOSS_HITBOX_BOTTOM = 0.07f
-BOSS_DAMAGE = 1
+BOSS_DAMAGE = 2
 BOSS_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/boss/leviathan/leviathan_side.png
 
 # Boss Projectile
 
 BOSS_SHOOT_COOLDOWN = 2.f
 BOSS_PROJECTILE_1_SPEED = 700.f
-BOSS_PROJECTILE_1_DAMAGE = 1
+BOSS_PROJECTILE_1_DAMAGE = 2
 BOSS_PROJECTILE_1_SIZE = 0.300f
 BOSS_PROJECTILE_1 = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/boss/leviathan/weapon/leviathan_weapon_side.png
 
@@ -122,13 +123,14 @@ BOSS_DIAGONAL_PROJECTILE_HITBOX_RIGHT = 0.19f
 BOSS_DIAGONAL_PROJECTILE_HITBOX_TOP = 0.19f
 BOSS_DIAGONAL_PROJECTILE_HITBOX_BOTTOM = 0.22f
 
-# Obstacles
 
 ENEMY_PROJECTILE_1 = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/ships/scrapjaw/weapon/scrapjaw_weapon_side.png
 
+# Obstacles
+
 OBSTACLE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/frames/kit/obstacles/ast_rock_m/idle/00.png
-OBSTACLE_SIZE = 256.0f
-OBSTACLE_HEALTH = 1
-OBSTACLE_DAMAGE = 1
+OBSTACLE_SIZE = 200.0f
+OBSTACLE_HEALTH = 8
+OBSTACLE_DAMAGE = 2
 OBSTACLE_SPEED = 200
 OBSTACLE_SPIN_SPEED = 90

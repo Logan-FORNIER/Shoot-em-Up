@@ -20,5 +20,5 @@ struct Vector2
 
 	float Length() const;
 	Vector2 Normalized() const;
-	static float Dot(const Vector2& v1, const Vector2& v2);
+	static float Dot(const Vector2& v1, const Vector2& v2); // Produit scalaire
 };

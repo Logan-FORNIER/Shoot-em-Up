@@ -25,7 +25,7 @@ void HomingProjectile::findTarget(const std::vector<Enemy*>& enemies)
 	// Cherche la position la plus proche seulement si le missile n'a pas de cible.
 	if (m_targetIndex == -1) {
 		float closestDistance = 0.0f;
-		for (int i = 0; i < static_cast<int>(enemies.size()); ++i) {
+		for (int i = 0; i < enemies.size(); ++i) {
 			const Vector2 offset = enemies[i]->GetPosition() - position;
 			const float distance = Vector2::Dot(offset, offset);
 			if (m_targetIndex == -1 || distance < closestDistance) {

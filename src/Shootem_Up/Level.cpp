@@ -20,10 +20,8 @@ Level::Level(std::istream& input)
 	{
 		if (!line.empty() && line.back() == '\r') { line.pop_back(); } //si c vide et derniere
 
-		if (line.empty()) { throw std::invalid_argument("Empty level row"); } //si c vide
 
 		if (m_columns.empty()) { m_columns.resize(line.size()); }
-		else if (line.size() != m_columns.size()) { throw std::invalid_argument("Invalid level row width"); }
 
 		for (std::size_t i = 0; i < line.size(); i++)
 		{

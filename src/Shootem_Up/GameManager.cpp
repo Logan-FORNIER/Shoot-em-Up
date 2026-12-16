@@ -194,7 +194,7 @@ void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
 
 void GameManager::UpdateObstacles(RenderingManager& rm, float deltaTime)
 {
-	for (auto it = m_obstacles.begin(); it != m_obstacles.end();) {
+	for (auto it = m_obstacles.begin(); it != m_obstacles.end();) { //TODO: no	auto
 		Obstacle* obstacle = *it;
 		obstacle->Update(deltaTime);
 
@@ -303,7 +303,7 @@ void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& c
 	float screenWidth, float screenHeight, std::size_t column)
 {
 	// Répartit les lignes du fichier sur toute la hauteur de l'écran.
-	const float rowHeight = screenHeight / static_cast<float>(m_level->GetHeight());
+	const float rowHeight = screenHeight / static_cast<float>(m_level->GetHeight() +1);
 
 	// Fait apparaître les entités 100 pixels au-delà du bord droit.
 	const float spawnX = screenWidth + 100.0f;
