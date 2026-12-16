@@ -3,8 +3,6 @@
 #include "Vector2.h"
 #include "Sprite.h"
 #include "Animation.h"
-#include "Movement.h"
-#include "Attack.h"
 
 class Entity
 {
@@ -20,9 +18,6 @@ protected:
 
 	Sprite m_sprite;
 	Animation m_anim;
-
-	Movement m_movement;
-	Attack m_attack;
 
 	float m_hitboxLeft = 0.0f;
 	float m_hitboxRight = 0.0f;
@@ -49,8 +44,6 @@ public:
 	void Move(Vector2 direction, float deltaTime);
 	bool IsOutOfScreen(float width, float height) const;
 	virtual void TakeDamage(int damage);
-
-	void SetPosition(Vector2 position) { m_position = position; }
 
 	void PlayIdleAnim() { m_anim.PlayAnimation(0, 4, 0.15f); }
 	void PlayMoveAnim() { m_anim.PlayAnimation(1, 4, 0.08f); }

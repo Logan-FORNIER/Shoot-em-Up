@@ -19,14 +19,11 @@ Projectile::Projectile(
 {
 	SetupAnimation(animeSize.x, animeSize.y);
 	m_anim.PlayAnimation(animeRow, 4, 0.07f);
-	if (!isFromPlayer) {
-		m_flip = SDL_FLIP_HORIZONTAL;
-	}
 }
 
 void Projectile::Update(float deltaTime)
 {
-	m_movement.Straight(*this, m_direction, deltaTime);
+	Move(m_direction, deltaTime);
 	Entity::Update(deltaTime); // Fait la mise a jour commun a tout les entités
 }
 
