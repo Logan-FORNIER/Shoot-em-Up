@@ -97,9 +97,22 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			if (!m_player->IsDead() && m_level && m_nextColumn < m_level->GetWidth()) {
 				m_timeUntilNextColumn -= deltaTime;
 				if (m_timeUntilNextColumn <= 0.0f) {
-					SpawnEntitiesFromLevel(renderer, config, rm.GetWidth(), rm.GetHeight(), m_nextColumn);
-					++m_nextColumn;
-					m_timeUntilNextColumn = 1.0f;
+					bool waitForEnemies = false;
+
+					if (!m_enemies.empty()) {
+						for (std::size_t row = 0; row < m_level->GetHeight(); ++row) {
+							if (m_level->GetCell(m_nextColumn, row) == Tile::Boss) {
+								waitForEnemies = true;
+								break;
+							}
+						}
+					}
+
+					if (!waitForEnemies) {
+						SpawnEntitiesFromLevel(renderer, config, rm.GetWidth(), rm.GetHeight(), m_nextColumn);
+						++m_nextColumn;
+						m_timeUntilNextColumn = 1.0f;
+					}
 				}
 			}
 

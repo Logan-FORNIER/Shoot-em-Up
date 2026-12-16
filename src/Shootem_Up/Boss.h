@@ -13,6 +13,7 @@ class Boss : public Enemy
 {
 private:
 	float m_stopX = 0.0f;
+	float m_phase2DirectionY = 1.0f;
 	float m_shootTimer = 0.0f;
 	float m_shootCooldown = 0.0f;
 
@@ -62,6 +63,7 @@ public:
 	void CheckPhaseAndChange();
 
 	void TryShootPhase2(SDL_Renderer* renderer, std::vector<Projectile*>& projectiles) override;
+	void MovePhase2(float deltaTime);
 
 	void SpawnSawDrone();
 

@@ -66,7 +66,14 @@ void Boss::Update(float deltaTime, Vector2 playerPos)
 			}
 		}
 		else {
-			if (!GetIsAnimationDamagePlaying() && !GetIsAnimationSpawnPlaying()) {
+			if (m_currentPhase == BossPhase::Phase2) {
+				MovePhase2(deltaTime);
+
+				if (!GetIsAnimationDamagePlaying() && !GetIsAnimationSpawnPlaying()) {
+					PlayMoveAnim();
+				}
+			}
+			else if (!GetIsAnimationDamagePlaying() && !GetIsAnimationSpawnPlaying()) {
 				PlayIdleAnim();
 			}
 		}
@@ -265,5 +272,19 @@ void Boss::TryShootPhase2(SDL_Renderer* renderer, std::vector<Projectile*>& proj
 	else {
 		isShoot = false;
 		m_shootTimer = m_shootCooldown;
+	}
+}
+
+void Boss::MovePhase2(float deltaTime)
+{
+	Move({ 0.0f, m_phase2DirectionY }, deltaTime);
+
+	if (m_position.y >= 600.0f) {
+		m_position.y = 600.0f;
+		m_phase2DirectionY = -1.0f;
+	}
+	else if (m_position.y <= 100.0f) {
+		m_position.y = 100.0f;
+		m_phase2DirectionY = 1.0f;
 	}
 }
