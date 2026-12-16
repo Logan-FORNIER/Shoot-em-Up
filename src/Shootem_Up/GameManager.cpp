@@ -75,12 +75,6 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 				}
 			}
 
-			int previousHp = m_player->GetCurrentHealth();
-
-			if (previousHp != m_player->GetCurrentHealth()) {
-
-			}
-
 			if (!m_player->IsDead()) {
 				m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
 
