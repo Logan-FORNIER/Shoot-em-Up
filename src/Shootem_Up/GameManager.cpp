@@ -59,7 +59,6 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			if (input.IsKeyDown(SDL_SCANCODE_SPACE) || input.IsKeyDown(SDL_SCANCODE_RETURN)) { // start/exit
 				m_state = GameState::Playing;
 			}
-
 			rm.Clear();
 			rm.DrawBackground(deltaTime);
 			rm.DrawStartScreen(textTimer);
@@ -74,6 +73,12 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 					++nextColumn;
 					timeUntilNextColumn = 1.0f;
 				}
+			}
+
+			int previousHp = m_player->GetCurrentHealth();
+
+			if (previousHp != m_player->GetCurrentHealth()) {
+
 			}
 
 			if (!m_player->IsDead()) {

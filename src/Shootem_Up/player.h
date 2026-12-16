@@ -11,6 +11,10 @@ private:
 	float m_shootCooldown;
 	float m_shootTimer = 0.0f;
 
+	float m_invincibleDuration = 1.5f;
+	float m_invincibleTimer = 0.0f;
+	bool m_invincible = false;
+
 	std::string m_projectilePath;
 	std::string m_homingSpritePath;
 	float m_projectileSpeed;
@@ -27,6 +31,8 @@ public:
 
 	void Input(float screenWidth, float screenHeight, float deltaTime);
 	void Update(float deltaTime) override;
+	void TakeDamage(int damage) override;
+	bool GetIsInvincible() const { return m_invincible; }
 	Projectile* TryShoot(SDL_Renderer* renderer);
 	HomingProjectile* TryShootHoming(SDL_Renderer* renderer);
 };

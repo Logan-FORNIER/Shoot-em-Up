@@ -69,6 +69,17 @@ void Player::Update(float deltaTime)
 		m_shootTimer -= deltaTime;
 		if (m_shootTimer < 0.0f) { m_shootTimer = 0.0f; }
 	}
+
+
+	if (m_invincibleTimer > 0.0f) {
+		m_invincibleTimer -= deltaTime;
+		if (m_invincibleTimer < 0.0f) 
+		{ 
+			m_invincibleTimer = 0.0f; 
+			m_invincible = false;
+		}
+	}
+
 	Entity::Update(deltaTime);
 }
 
@@ -106,6 +117,7 @@ Projectile* Player::TryShoot(SDL_Renderer* renderer)
 
 	return proj;
 }
+
 HomingProjectile* Player::TryShootHoming(SDL_Renderer* renderer) //meme chose mais pour Homing
 {
 	if (m_shootTimer > 0.0f) {
@@ -141,3 +153,16 @@ HomingProjectile* Player::TryShootHoming(SDL_Renderer* renderer) //meme chose ma
 	return hProj;
 }
 
+void Player::TakeDamage(int damage) {
+	if (m_invincible == true) {
+		return;
+	}
+	else {
+		Entity::TakeDamage(damage);
+	}
+
+	if (!IsDead()) {
+		m_invincible = true;
+		m_invincibleTimer = m_invincibleDuration;
+	}
+}

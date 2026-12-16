@@ -59,8 +59,12 @@ bool RenderingManager::Init(const Config& config)
 
 	std::vector<const char*> lines = {
 		"CREDITS",
-		"DEV : Logan FORNIER, Edouard",
-		"ASSET : Sci-Fi Starships by MEKAI GAMES, 2D Space Parallax Backgrounds by Groggy Goblin Games",
+		"DEV :",
+		"Edouard",
+		"Logan FORNIER",
+		"ASSET :",
+		"Sci-Fi Starships by MEKAI GAMES",
+		"2D Space Parallax Backgrounds by Groggy Goblin Games",
 		"MERCI D'AVOIR JOUE !"
 	};
 

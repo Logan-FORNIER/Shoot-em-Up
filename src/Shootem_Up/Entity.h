@@ -43,7 +43,7 @@ public:
 
 	void Move(Vector2 direction, float deltaTime);
 	bool IsOutOfScreen(float width, float height) const;
-	void TakeDamage(int damage);
+	virtual void TakeDamage(int damage);
 
 	void PlayIdleAnim() { m_anim.PlayAnimation(0, 4, 0.15f); }
 	void PlayMoveAnim() { m_anim.PlayAnimation(1, 4, 0.08f); }
