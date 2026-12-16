@@ -39,6 +39,7 @@ private:
 	void UpdateEnemies(SDL_Renderer* renderer, float deltaTime);
 	void UpdateObstacles(RenderingManager& rm, float deltaTime);
 	void UpdateProjectiles(RenderingManager& rm, float deltaTime);
+	bool CheckProjectileHit(Projectile& shot);
 	void Render(RenderingManager& rm, float deltaTime);
 	void SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config,
 	float screenWidth, float screenHeight, std::size_t column);

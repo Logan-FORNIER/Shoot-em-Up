@@ -16,6 +16,7 @@ Player::Player(SDL_Renderer* renderer, const Config& config, Vector2 startPos, f
 	),
 	m_shootCooldown(config.GetFloat("PLAYER_SHOOT_COOLDOWN", 0.2f)),
 	m_projectilePath(config.GetString("PLAYER_PROJECTILE_1", "")),
+	m_homingSpritePath(config.GetString("PLAYER_HOMING_SPRITE_PATH", m_projectilePath)),
 	m_projectileSpeed(config.GetFloat("PLAYER_PROJECTILE_1_SPEED", 900.0f)),
 	m_projectileDamage(config.GetInt("PLAYER_PROJECTILE_1_DAMAGE", 10)),
 	m_projectileSize({ config.GetFloat("PLAYER_PROJECTILE_1_SIZE", 24.0f), config.GetFloat("PLAYER_PROJECTILE_1_SIZE", 24.0f) }),
@@ -124,7 +125,7 @@ HomingProjectile* Player::TryShootHoming(SDL_Renderer* renderer) //meme chose ma
 
 	HomingProjectile* hProj = new HomingProjectile(
 		renderer,
-		m_projectilePath.c_str(),
+		m_homingSpritePath.c_str(),
 		spawnPos,
 		direction,
 		m_projectileSpeed,

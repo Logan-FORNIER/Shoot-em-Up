@@ -12,6 +12,7 @@ private:
 	float m_shootTimer = 0.0f;
 
 	std::string m_projectilePath;
+	std::string m_homingSpritePath;
 	float m_projectileSpeed;
 	int m_projectileDamage;
 	Vector2 m_projectileSize;
