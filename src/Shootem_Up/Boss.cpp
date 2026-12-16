@@ -158,50 +158,29 @@ void Boss::TryShootArc(SDL_Renderer* renderer, std::vector<Projectile*>& project
 
 	isShootArc = false;
 
-	Vector2 bulletSize = m_projectileSize * 0.5;
+	int count = 8;
+
+	float stepDeg = 15.0f;
+	float startDeg = -((count - 1) * stepDeg) / 2.0f;
 
 	Vector2 spawnPos;
-	spawnPos.x = m_position.x - bulletSize.x * 0.5f;
-	spawnPos.y = m_position.y + m_size.y * 0.5f - bulletSize.y * 0.5f;
+	spawnPos.x = m_position.x - m_projectileDiagonalSize.x * 0.5f;
+	spawnPos.y = m_position.y + m_size.y * 0.5f - m_projectileDiagonalSize.y * 0.5f;
 
 	bool isFromPlayer = false;
 	Vector2 diagonalAnimeSize = { 32.0f, 32.0f };
 	int diagonalAnimRow = 0;
 
-	Vector2 diagonalUpLeft = { -1.0f, -0.5f };
-	Vector2 diagonalDownLeft = { -1.0f, 0.5f };
+	for (int i = 0; i < count; i++) {
+		float angleDeg = startDeg + i * stepDeg;
+		float angleRad = angleDeg * (SDL_PI_F / 180.0f);
 
-	Projectile* diagonalProjUp = new Projectile(
-		renderer,
-		m_projectileDiagonalPath.c_str(),
-		spawnPos,
-		diagonalUpLeft,
-		m_projectileDiagonalSpeed,
-		m_projectileDamage,
-		m_projectileDiagonalSize,
-		isFromPlayer,
-		diagonalAnimeSize,
-		diagonalAnimRow
-	);
+		Vector2 dir = { -SDL_cosf(angleRad), SDL_sinf(angleRad) };
 
-	diagonalProjUp->SetHitbox(m_DiagonalHitBoxLeft, m_DiagonalHitBoxRight, m_DiagonalHitBoxTop, m_DiagonalHitBoxBottom);
+		Projectile* proj = new Projectile(renderer, m_projectileDiagonalPath.c_str(), spawnPos, dir, m_projectileDiagonalSpeed, m_projectileDiagonalDamage, m_projectileDiagonalSize, isFromPlayer, diagonalAnimeSize, diagonalAnimRow);
 
-	projectiles.push_back(diagonalProjUp);
+		proj->SetHitbox(m_DiagonalHitBoxLeft, m_DiagonalHitBoxRight, m_DiagonalHitBoxTop, m_DiagonalHitBoxBottom);
 
-	Projectile* diagonalProjDown = new Projectile(
-		renderer,
-		m_projectileDiagonalPath.c_str(),
-		spawnPos,
-		diagonalDownLeft,
-		m_projectileDiagonalSpeed,
-		m_projectileDamage,
-		m_projectileDiagonalSize,
-		isFromPlayer,
-		diagonalAnimeSize,
-		diagonalAnimRow
-	);
-
-	diagonalProjDown->SetHitbox(m_DiagonalHitBoxLeft, m_DiagonalHitBoxRight, m_DiagonalHitBoxTop, m_DiagonalHitBoxBottom);
-
-	projectiles.push_back(diagonalProjDown);
+		projectiles.push_back(proj);
+	}
 }
