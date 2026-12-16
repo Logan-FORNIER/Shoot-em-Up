@@ -3,6 +3,12 @@
 #include "Enemy.h"
 #include "Entity.h"
 
+enum class BossPhase
+{
+	Phase1,
+	Phase2
+};
+
 class Boss : public Enemy
 {
 private:
@@ -12,6 +18,12 @@ private:
 
 	bool isCharging = false;
 	bool isShoot = false;
+
+	BossPhase m_currentPhase = BossPhase::Phase1;
+	Vector2 m_phase2TargetPosition;
+	float m_phase2ShotDelay = 0.0f;
+	int m_phase2ShotsRemaining = 0;
+	Vector2 m_phase2Direction;
 
 	float m_ChargedShootHitBoxLeft;
 	float m_ChargedShootHitBoxRight;
@@ -46,6 +58,10 @@ public:
 	void Draw(SDL_Renderer* renderer) const override;
 	Projectile* TryShoot(SDL_Renderer* renderer) override;
 	void TryShootArc(SDL_Renderer* renderer, std::vector<Projectile*>& projectiles) override;
+
+	void CheckPhaseAndChange();
+
+	void TryShootPhase2(SDL_Renderer* renderer, std::vector<Projectile*>& projectiles) override;
 
 	void SpawnSawDrone();
 

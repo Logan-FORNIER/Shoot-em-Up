@@ -202,6 +202,7 @@ void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
 			}
 
 			enemy->TryShootArc(renderer, m_projectiles);
+			enemy->TryShootPhase2(renderer, m_projectiles);
 
 			if (enemy->Intersects(*m_player)) {
 				if (enemy->GetContactDamage() > 0) {

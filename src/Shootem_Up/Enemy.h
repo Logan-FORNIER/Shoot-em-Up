@@ -23,5 +23,6 @@ public:
 	virtual void Update(float deltaTime, Vector2 playerPos) = 0;
 	virtual Projectile* TryShoot(SDL_Renderer* renderer);
 	virtual void TryShootArc(SDL_Renderer* renderer, std::vector<Projectile*>& projectiles);
+	virtual void TryShootPhase2(SDL_Renderer* renderer, std::vector<Projectile*>& projectiles);
 	int GetContactDamage() const { return m_contactDamage; }
 };
