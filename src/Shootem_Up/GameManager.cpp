@@ -192,7 +192,7 @@ void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
 
 void GameManager::UpdateObstacles(RenderingManager& rm, float deltaTime)
 {
-	for (auto it = m_obstacles.begin(); it != m_obstacles.end();) {
+	for (auto it = m_obstacles.begin(); it != m_obstacles.end();) { //TODO: no	auto
 		Obstacle* obstacle = *it;
 		obstacle->Update(deltaTime);
 
