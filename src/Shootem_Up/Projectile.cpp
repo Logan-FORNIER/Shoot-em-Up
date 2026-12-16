@@ -19,6 +19,9 @@ Projectile::Projectile(
 {
 	SetupAnimation(animeSize.x, animeSize.y);
 	m_anim.PlayAnimation(animeRow, 4, 0.07f);
+	if (!isFromPlayer) {
+		m_flip = SDL_FLIP_HORIZONTAL;
+	}
 }
 
 void Projectile::Update(float deltaTime)

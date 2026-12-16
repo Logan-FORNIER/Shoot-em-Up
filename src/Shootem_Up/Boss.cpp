@@ -103,18 +103,7 @@ Projectile* Boss::TryShoot(SDL_Renderer* renderer)
 	Vector2 animeSize = { 48.0f, 48.0f };
 	int animRow = 1;
 
-	Projectile* proj = new Projectile(
-		renderer,
-		m_projectilePath.c_str(),
-		spawnPos,
-		direction,
-		m_projectileSpeed,
-		m_projectileDamage,
-		m_projectileSize,
-		isFromPlayer,
-		animeSize,
-		animRow
-	);
+	Projectile* proj = m_attack.Shot(renderer, m_projectilePath.c_str(), spawnPos, direction, m_projectileSpeed, m_projectileDamage, m_projectileSize, isFromPlayer, animeSize, animRow);
 
 	proj->SetHitbox(m_ChargedShootHitBoxLeft, m_ChargedShootHitBoxRight, m_ChargedShootHitBoxTop, m_ChargedShootHitBoxBottom);
 
@@ -154,40 +143,5 @@ void Boss::TryShootArc(SDL_Renderer* renderer, std::vector<Projectile*>& project
 	Vector2 diagonalAnimeSize = { 32.0f, 32.0f };
 	int diagonalAnimRow = 0;
 
-	Vector2 diagonalUpLeft = { -1.0f, -0.5f };
-	Vector2 diagonalDownLeft = { -1.0f, 0.5f };
-
-	Projectile* diagonalProjUp = new Projectile(
-		renderer,
-		m_projectileDiagonalPath.c_str(),
-		spawnPos,
-		diagonalUpLeft,
-		m_projectileDiagonalSpeed,
-		m_projectileDamage,
-		m_projectileDiagonalSize,
-		isFromPlayer,
-		diagonalAnimeSize,
-		diagonalAnimRow
-	);
-
-	diagonalProjUp->SetHitbox(m_DiagonalHitBoxLeft, m_DiagonalHitBoxRight, m_DiagonalHitBoxTop, m_DiagonalHitBoxBottom);
-
-	projectiles.push_back(diagonalProjUp);
-
-	Projectile* diagonalProjDown = new Projectile(
-		renderer,
-		m_projectileDiagonalPath.c_str(),
-		spawnPos,
-		diagonalDownLeft,
-		m_projectileDiagonalSpeed,
-		m_projectileDamage,
-		m_projectileDiagonalSize,
-		isFromPlayer,
-		diagonalAnimeSize,
-		diagonalAnimRow
-	);
-
-	diagonalProjDown->SetHitbox(m_DiagonalHitBoxLeft, m_DiagonalHitBoxRight, m_DiagonalHitBoxTop, m_DiagonalHitBoxBottom);
-
-	projectiles.push_back(diagonalProjDown);
+	m_attack.ChargedArc(renderer, projectiles, m_projectileDiagonalPath.c_str(), spawnPos, m_projectileDiagonalSpeed, m_projectileDiagonalDamage, m_projectileDiagonalSize, isFromPlayer, diagonalAnimeSize, diagonalAnimRow, 2);
 }

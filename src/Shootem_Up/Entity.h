@@ -4,6 +4,7 @@
 #include "Sprite.h"
 #include "Animation.h"
 #include "Movement.h"
+#include "Attack.h"
 
 class Entity
 {
@@ -21,6 +22,7 @@ protected:
 	Animation m_anim;
 
 	Movement m_movement;
+	Attack m_attack;
 
 	float m_hitboxLeft = 0.0f;
 	float m_hitboxRight = 0.0f;

@@ -105,7 +105,7 @@ Projectile* Player::TryShoot(SDL_Renderer* renderer)
 	Vector2 animeSize = { 48.0f, 48.0f };
 	int animRow = 0;
 
-	Projectile* proj = new Projectile(
+	Projectile* proj = m_attack.Shot(
 		renderer,
 		m_projectilePath.c_str(),
 		spawnPos,
