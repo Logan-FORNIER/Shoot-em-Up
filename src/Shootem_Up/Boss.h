@@ -12,6 +12,18 @@ private:
 	bool isCharging = false;
 	bool isShoot = false;
 
+	float m_ChargedShootHitBoxLeft;
+	float m_ChargedShootHitBoxRight;
+	float m_ChargedShootHitBoxTop;
+	float m_ChargedShootHitBoxBottom;
+
+	bool isShootArc = false;
+
+	float m_DiagonalHitBoxLeft;
+	float m_DiagonalHitBoxRight;
+	float m_DiagonalHitBoxTop;
+	float m_DiagonalHitBoxBottom;
+
 	Animation m_chargeAnim;
 	Sprite* m_chargeSprite = nullptr;
 
@@ -20,6 +32,11 @@ private:
 	int m_projectileDamage = 1;
 	Vector2 m_projectileSize = { 150.0f, 150.0f };
 
+	std::string m_projectileDiagonalPath;
+	float m_projectileDiagonalSpeed = 0.0f;
+	int m_projectileDiagonalDamage = 1;
+	Vector2 m_projectileDiagonalSize = { 150.0f, 150.0f };
+
 public:
 	Boss(SDL_Renderer* renderer, const Config& config, Vector2 position, float screenWidth, float screenHeight);
 	//~Boss() override;
@@ -27,6 +44,7 @@ public:
 	void Update(float deltaTime, Vector2 playerPos) override;
 	void Draw(SDL_Renderer* renderer) const override;
 	Projectile* TryShoot(SDL_Renderer* renderer) override;
+	void TryShootArc(SDL_Renderer* renderer, std::vector<Projectile*>& projectiles) override;
 
 	bool GetIsCharging() const { return isCharging; }
 	bool GetIsShoot() const { return isShoot; }

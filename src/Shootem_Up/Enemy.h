@@ -39,5 +39,6 @@ public:
 	Enemy(SDL_Renderer* renderer, const Config& config, Vector2 position, float screenWidth, float screenHeight);
 	virtual void Update(float deltaTime, Vector2 playerPos);
 	virtual Projectile* TryShoot(SDL_Renderer* renderer);
+	virtual void TryShootArc(SDL_Renderer* renderer, std::vector<Projectile*>& projectiles);
 	int GetContactDamage() const { return m_contactDamage; }
 };

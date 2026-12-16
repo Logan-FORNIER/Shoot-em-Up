@@ -19,7 +19,12 @@ Boss::Boss(SDL_Renderer* renderer, const Config& config, Vector2 position, float
 	m_projectilePath(config.GetString("BOSS_PROJECTILE_1", "../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/boss/leviathan/weapon/leviathan_weapon_side.png")),
 	m_projectileSpeed(config.GetFloat("BOSS_PROJECTILE_1_SPEED", 700.0f)),
 	m_projectileDamage(config.GetInt("BOSS_PROJECTILE_1_DAMAGE", 1)),
-	m_projectileSize({ config.GetFloat("BOSS_PROJECTILE_1_SIZE", 150.0f), config.GetFloat("BOSS_PROJECTILE_1_SIZE", 150.0f) })
+	m_projectileSize({ screenHeight * config.GetFloat("BOSS_PROJECTILE_1_SIZE", 0.14f), screenHeight * config.GetFloat("BOSS_PROJECTILE_1_SIZE", 0.14f) }),
+
+	m_projectileDiagonalPath(config.GetString("BOSS_DIAGONAL_PROJECTILE_PATH", "")),
+	m_projectileDiagonalSpeed(config.GetFloat("BOSS_DIAGONAL_PROJECTILE_SPEED", 900.f)),
+	m_projectileDiagonalDamage(config.GetInt("BOSS_DIAGONAL_PROJECTILE_DAMAGE", 1)),
+	m_projectileDiagonalSize({ screenHeight * config.GetFloat("BOSS_DIAGONAL_PROJECTILE_SIZE", 0.06f), screenHeight * config.GetFloat("BOSS_DIAGONAL_PROJECTILE_SIZE", 0.06f) })
 {
 	SetupAnimation(320.0f, 112.0f);
 	PlaySpawnAnim();
@@ -27,6 +32,16 @@ Boss::Boss(SDL_Renderer* renderer, const Config& config, Vector2 position, float
 	m_hitboxRight = config.GetFloat("BOSS_HITBOX_RIGHT", 0.0f);
 	m_hitboxTop = config.GetFloat("BOSS_HITBOX_TOP", 0.0f);
 	m_hitboxBottom = config.GetFloat("BOSS_HITBOX_BOTTOM", 0.0f);
+
+	m_ChargedShootHitBoxLeft = config.GetFloat("BOSS_PROJECTILE_1_HITBOX_LEFT", 0.0f);
+	m_ChargedShootHitBoxRight = config.GetFloat("BOSS_PROJECTILE_1_HITBOX_RIGHT", 0.0f);
+	m_ChargedShootHitBoxTop = config.GetFloat("BOSS_PROJECTILE_1_HITBOX_TOP", 0.0f);
+	m_ChargedShootHitBoxBottom = config.GetFloat("BOSS_PROJECTILE_1_HITBOX_BOTTOM", 0.0f);
+
+	m_DiagonalHitBoxLeft = config.GetFloat("BOSS_DIAGONAL_PROJECTILE_HITBOX_LEFT", 0.0f);
+	m_DiagonalHitBoxRight = config.GetFloat("BOSS_DIAGONAL_PROJECTILE_HITBOX_RIGHT", 0.0f);
+	m_DiagonalHitBoxTop = config.GetFloat("BOSS_DIAGONAL_PROJECTILE_HITBOX_TOP", 0.0f);
+	m_DiagonalHitBoxBottom = config.GetFloat("BOSS_DIAGONAL_PROJECTILE_HITBOX_BOTTOM", 0.0f);
 
 	m_chargeSprite = new Sprite(renderer, m_projectilePath.c_str(), m_projectileSize);
 	m_chargeSprite->m_srcRect = { 0.0f, 0.0f, 48.0f, 48.0f };
@@ -89,6 +104,7 @@ Projectile* Boss::TryShoot(SDL_Renderer* renderer)
 	}
 
 	isShoot = false;
+	isShootArc = true;
 
 	m_shootTimer = m_shootCooldown;
 
@@ -114,6 +130,8 @@ Projectile* Boss::TryShoot(SDL_Renderer* renderer)
 		animRow
 	);
 
+	proj->SetHitbox(m_ChargedShootHitBoxLeft, m_ChargedShootHitBoxRight, m_ChargedShootHitBoxTop, m_ChargedShootHitBoxBottom);
+
 	return proj;
 }
 
@@ -127,4 +145,63 @@ void Boss::Draw(SDL_Renderer* renderer) const
 			});
 		m_chargeSprite->Draw(renderer, SDL_FLIP_HORIZONTAL);
 	}
+}
+
+void Boss::TryShootArc(SDL_Renderer* renderer, std::vector<Projectile*>& projectiles) {
+	if (m_position.x > m_stopX) {
+		return;
+	}
+
+	if (isShootArc == false) {
+		return;
+	}
+
+	isShootArc = false;
+
+	Vector2 bulletSize = m_projectileSize * 0.5;
+
+	Vector2 spawnPos;
+	spawnPos.x = m_position.x - bulletSize.x * 0.5f;
+	spawnPos.y = m_position.y + m_size.y * 0.5f - bulletSize.y * 0.5f;
+
+	bool isFromPlayer = false;
+	Vector2 diagonalAnimeSize = { 32.0f, 32.0f };
+	int diagonalAnimRow = 0;
+
+	Vector2 diagonalUpLeft = {-1.0f, -0.5f};
+	Vector2 diagonalDownLeft = {-1.0f, 0.5f};
+
+	Projectile* diagonalProjUp = new Projectile(
+		renderer,
+		m_projectileDiagonalPath.c_str(),
+		spawnPos,
+		diagonalUpLeft,
+		m_projectileDiagonalSpeed,
+		m_projectileDamage,
+		m_projectileDiagonalSize,
+		isFromPlayer,
+		diagonalAnimeSize,
+		diagonalAnimRow
+	);
+
+	diagonalProjUp->SetHitbox(m_DiagonalHitBoxLeft, m_DiagonalHitBoxRight, m_DiagonalHitBoxTop, m_DiagonalHitBoxBottom);
+
+	projectiles.push_back(diagonalProjUp);
+
+	Projectile* diagonalProjDown = new Projectile(
+		renderer,
+		m_projectileDiagonalPath.c_str(),
+		spawnPos,
+		diagonalDownLeft,
+		m_projectileDiagonalSpeed,
+		m_projectileDamage,
+		m_projectileDiagonalSize,
+		isFromPlayer,
+		diagonalAnimeSize,
+		diagonalAnimRow
+	);
+
+	diagonalProjDown->SetHitbox(m_DiagonalHitBoxLeft, m_DiagonalHitBoxRight, m_DiagonalHitBoxTop, m_DiagonalHitBoxBottom);
+
+	projectiles.push_back(diagonalProjDown);
 }

@@ -108,3 +108,7 @@ Projectile* Enemy::TryShoot(SDL_Renderer* renderer)
 
 	return proj;
 }
+
+void Enemy::TryShootArc(SDL_Renderer* renderer, std::vector<Projectile*>& projectiles) {
+	return;
+}
