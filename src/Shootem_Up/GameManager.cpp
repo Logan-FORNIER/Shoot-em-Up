@@ -113,6 +113,13 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			rm.Clear();
 			rm.DrawBackground(deltaTime);
 			rm.DrawGameOverScreen(textTimer);
+			rm.DrawPlayerScore(m_deadEnemy);
+
+			if (textTimer >= 5) {
+				textTimer = 0.f;
+				m_state = GameState::Credit;
+			}
+
 			rm.Present();
 		}
 		else if (m_state == GameState::Victory) {
@@ -121,6 +128,21 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			rm.Clear();
 			rm.DrawBackground(deltaTime);
 			rm.DrawVictoryScreen(textTimer);
+			rm.DrawPlayerScore(m_deadEnemy);
+
+			if (textTimer >= 5) {
+				textTimer = 0.f;
+				m_state = GameState::Credit;
+			}
+
+			rm.Present();
+		}
+		else if (m_state == GameState::Credit) {
+			textTimer += deltaTime;
+
+			rm.Clear();
+			rm.DrawBackground(deltaTime);
+			rm.DrawCreditsScreen(textTimer, deltaTime);
 			rm.Present();
 		}
 
@@ -155,6 +177,7 @@ void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
 		}
 
 		if (enemy->IsDead() && !enemy->GetIsAnimationPlaying()) {
+			m_deadEnemy++;
 			delete enemy;
 			m_enemies.erase(m_enemies.begin() + i);
 		}
@@ -254,6 +277,7 @@ void GameManager::Render(RenderingManager& rm, float deltaTime)
 
 	m_player->Draw(renderer);
 	rm.DrawPlayerHealth(m_player->GetCurrentHealth());
+	rm.DrawPlayerScore(m_deadEnemy);
 	rm.Present();
 }
 

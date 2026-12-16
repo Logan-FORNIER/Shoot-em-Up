@@ -18,7 +18,8 @@ enum class GameState
 	Menu,
 	Playing,
 	GameOver,
-	Victory
+	Victory,
+	Credit
 };
 
 class GameManager
@@ -32,6 +33,8 @@ private:
 	std::vector<Enemy*> m_enemies;
 	std::vector<Obstacle*> m_obstacles;
 	Level* m_level = nullptr;
+
+	int m_deadEnemy = 0;
 
 	void UpdateEnemies(SDL_Renderer* renderer, float deltaTime);
 	void UpdateObstacles(RenderingManager& rm, float deltaTime);

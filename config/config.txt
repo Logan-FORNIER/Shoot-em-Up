@@ -9,6 +9,7 @@ PARALLAX_LAYER_4_PATH = ../../res/Shootem_Up/2D Space Parallax Backgrounds/Purpl
 # Environement
 
 MS_TARGET = 16
+PopCat = ../../res/Shootem_Up/popcatchristmas.png
 
 # Player
 
@@ -24,6 +25,7 @@ PLAYER_HITBOX_BOTTOM = 0.25f
 PLAYER_SHOOT_COOLDOWN = 0.3f
 PLAYER_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/solar_dominion/ships/sovereign/sovereign_side_blue.png
 PLAYER_LIFE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/kit/hud/life/life.png
+PLAYER_SCORE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/kit/hud/panel_score/panel_score.png
 
 # Player Projectile
 

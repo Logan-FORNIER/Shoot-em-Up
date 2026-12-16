@@ -84,7 +84,7 @@ Projectile* Enemy::TryShoot(SDL_Renderer* renderer)
 
 	Vector2 spawnPos;
 	spawnPos.x = m_position.x;
-	spawnPos.y = m_position.y - 20;
+	spawnPos.y = m_position.y + 10;
 
 	Vector2 direction = { -1.0f, 0.0f };
 	bool isFromPlayer = false;

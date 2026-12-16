@@ -53,12 +53,56 @@ bool RenderingManager::Init(const Config& config)
 
 	m_quitText = TTF_CreateText(m_textEngine, m_subtitleFont, "PRESS ESC TO QUIT", 0);
 	TTF_SetTextColor(m_quitText, 255, 255, 255, 255);
+	
+	m_scoreText = TTF_CreateText(m_textEngine, m_subtitleFont, "X", 0);
+	TTF_SetTextColor(m_scoreText, 255, 255, 255, 255);
+
+	std::vector<const char*> lines = {
+		"CREDITS",
+		"DEV : Logan FORNIER, Edouard",
+		"ASSET : Sci-Fi Starships by MEKAI GAMES, 2D Space Parallax Backgrounds by Groggy Goblin Games",
+		"MERCI D'AVOIR JOUE !"
+	};
+
+	for (int i = 0; i < lines.size(); i++) {
+		TTF_Font* font = nullptr;
+
+		if (i == 0) {
+			font = m_titleFont;
+		}
+		else {
+			font = m_subtitleFont;
+		}
+
+		TTF_Text* text = TTF_CreateText(m_textEngine, font, lines[i], 0);
+
+		if (i == 0) {
+			TTF_SetTextColor(text, 0, 0, 255, 255);
+		}
+		else {
+			TTF_SetTextColor(text, 255, 255, 255, 255);
+		}
+
+		m_creditsText.push_back(text);
+	}
 
 	float lifeH = m_height * 0.05f;
 	float lifeW = lifeH * (12.0f / 14.0f);
 
+	float scoreH = m_height * 0.03f;
+	float scoreW = scoreH * (118.0f / 15.f);
+
 	m_life = new Sprite(m_renderer, config.GetString("PLAYER_LIFE_SPRITE_PATH", "").c_str(), {lifeW, lifeH});
 	m_life->m_srcRect = { 0.0f, 0.0f, 12.0f, 14.0f };
+
+	m_score = new Sprite(m_renderer, config.GetString("PLAYER_SCORE_SPRITE_PATH", "").c_str(), { scoreW, scoreH });
+	m_score->m_srcRect = { 0.0f,0.0f, 118.0f, 15.0f };
+
+	m_popCat = new Sprite(m_renderer, config.GetString("PopCat", "").c_str(), { 144.0f, 144.0f });
+	m_popCat->m_srcRect = { 0.0f,0.0f, 144.0f, 144.0f };
+	m_popCatAnim.frameWidth = 144.0f;
+	m_popCatAnim.frameHeight = 148.0f;
+	m_popCatAnim.PlayAnimation(0, 2, 0.15f);
 
 	return true;
 }
@@ -78,8 +122,18 @@ void RenderingManager::Shutdown()
 	if (m_titleFont) { TTF_CloseFont(m_titleFont); m_titleFont = nullptr; }
 	if (m_subtitleFont) { TTF_CloseFont(m_subtitleFont); m_subtitleFont = nullptr; }
 	if (m_victoryText) { TTF_DestroyText(m_victoryText); m_victoryText = nullptr; }
+	if (m_scoreText) { TTF_DestroyText(m_scoreText); m_scoreText = nullptr; }
 
 	if (m_life) { delete m_life; m_life = nullptr; }
+	if (m_score) { delete m_score; m_score = nullptr; }
+
+	if (m_popCat) { delete m_popCat; m_popCat = nullptr; }
+
+	for (TTF_Text* lines : m_creditsText) {
+		TTF_DestroyText(lines);
+	}
+
+	m_creditsText.clear();
 
 	if (m_textEngine) {
 		TTF_DestroyRendererTextEngine(m_textEngine);
@@ -150,4 +204,37 @@ void RenderingManager::DrawPlayerHealth(int hp)
 		m_life->SetPosition({ posX, 20.0f });
 		m_life->Draw(m_renderer);
 	}
+}
+
+void RenderingManager::DrawCreditsScreen(float timeSeconds, float deltaTime) {
+	for (int i = 0; i < m_creditsText.size(); i++) {
+		float y = m_height + (i * 70.0f) - (timeSeconds * 80.0f);
+
+		DrawCenteredText(m_creditsText[i], y);
+	}
+	m_popCatAnim.UpdateAnimation(deltaTime, m_popCat->m_srcRect);
+
+	float catX = (m_width - m_popCat->m_dstRect.w) * 0.5f;
+	float catY = m_height + (m_creditsText.size() * 70.0f) - (timeSeconds * 80.0f);
+	m_popCat->SetPosition({ catX, catY });
+	m_popCat->Draw(m_renderer);
+}
+
+void RenderingManager::DrawPlayerScore(int ennemyDead) {
+	float posX = m_width - (m_score->m_dstRect.w + 20.0f);
+	m_score->SetPosition({ posX, 20.0f });
+	m_score->Draw(m_renderer);
+
+	std::string scoreTextString = std::to_string(ennemyDead);
+	TTF_SetTextString(m_scoreText, scoreTextString.c_str(), 0);
+
+	int textW = 0;
+	int textH = 0;
+
+	TTF_GetTextSize(m_scoreText, &textW, &textH);
+
+	int textX = posX + (m_score->m_dstRect.w - textW) * 0.5f;
+	int textY = 20.0f + (m_score->m_dstRect.h - textH) * 0.5f;
+
+	TTF_DrawRendererText(m_scoreText, textX, textY);
 }

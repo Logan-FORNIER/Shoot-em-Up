@@ -2,6 +2,7 @@
 #include "Parallax.h"
 #include "Config.h"
 #include "Sprite.h"
+#include "Animation.h"
 #include <SDL3_ttf/SDL_ttf.h>
 
 class RenderingManager {
@@ -10,6 +11,10 @@ private:
 	SDL_Renderer* m_renderer = nullptr;
 
 	Sprite* m_life = nullptr;
+	Sprite* m_score = nullptr;
+
+	Sprite* m_popCat = nullptr;
+	Animation m_popCatAnim;
 
 	float m_width = 0.0f;
 	float m_height = 0.0f;
@@ -24,6 +29,9 @@ private:
 	TTF_Text* m_gameOverText = nullptr;
 	TTF_Text* m_quitText = nullptr;
 	TTF_Text* m_victoryText = nullptr;
+	TTF_Text* m_scoreText = nullptr;
+
+	std::vector<TTF_Text*> m_creditsText;
 
 	void DrawCenteredText(TTF_Text* text, float posY);
 
@@ -38,6 +46,8 @@ public:
 	void DrawGameOverScreen(float timeSeconds);
 	void DrawVictoryScreen(float timeSecond);
 	void DrawPlayerHealth(int hp);
+	void DrawCreditsScreen(float timeSeconds, float deltaTime);
+	void DrawPlayerScore(int ennemyDead);
 	void Present() { SDL_RenderPresent(m_renderer); }
 	void Shutdown();
 
