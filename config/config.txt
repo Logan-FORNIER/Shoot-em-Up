@@ -126,6 +126,17 @@ BOSS_DIAGONAL_PROJECTILE_HITBOX_BOTTOM = 0.22f
 
 ENEMY_PROJECTILE_1 = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/ships/scrapjaw/weapon/scrapjaw_weapon_side.png
 
+# SawDrone
+
+SAWDRONE_SPRITE_PATH = 
+SAWDRONE_HEIGHT_RATIO = 0.06f
+SAWDRONE_SPEED = 0.0f
+SAWDRONE_HEALTH = 2.f
+SAWDRONE_HITBOX_LEFT = 0.0f
+SAWDRONE_HITBOX_RIGHT = 30.0f
+SAWDRONE_HITBOX_TOP = 5.0f
+SAWDRONE_HITBOX_BOTTOM = 5.0f
+
 # Obstacles
 
 OBSTACLE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/frames/kit/obstacles/ast_rock_m/idle/00.png

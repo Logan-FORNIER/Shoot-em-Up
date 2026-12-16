@@ -12,6 +12,7 @@
 #include "Boss.h"
 #include "Level.h"
 #include "HomingProjectile.h"
+#include "SawEnemy.h"
 
 enum class GameState
 {
@@ -33,6 +34,8 @@ private:
 	std::vector<Enemy*> m_enemies;
 	std::vector<Obstacle*> m_obstacles;
 	Level* m_level = nullptr;
+
+	void BossSpawn();
 
 	int m_deadEnemy = 0;
 

@@ -46,6 +46,8 @@ public:
 	Projectile* TryShoot(SDL_Renderer* renderer) override;
 	void TryShootArc(SDL_Renderer* renderer, std::vector<Projectile*>& projectiles) override;
 
+	void SpawnSawDrone();
+
 	bool GetIsCharging() const { return isCharging; }
 	bool GetIsShoot() const { return isShoot; }
 };

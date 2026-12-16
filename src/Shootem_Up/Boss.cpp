@@ -168,8 +168,8 @@ void Boss::TryShootArc(SDL_Renderer* renderer, std::vector<Projectile*>& project
 	Vector2 diagonalAnimeSize = { 32.0f, 32.0f };
 	int diagonalAnimRow = 0;
 
-	Vector2 diagonalUpLeft = {-1.0f, -0.5f};
-	Vector2 diagonalDownLeft = {-1.0f, 0.5f};
+	Vector2 diagonalUpLeft = { -1.0f, -0.5f };
+	Vector2 diagonalDownLeft = { -1.0f, 0.5f };
 
 	Projectile* diagonalProjUp = new Projectile(
 		renderer,
