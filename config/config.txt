@@ -23,7 +23,7 @@ PLAYER_HITBOX_RIGHT = 0.04f
 PLAYER_HITBOX_TOP = 0.25f
 PLAYER_HITBOX_BOTTOM = 0.25f
 PLAYER_SHOOT_COOLDOWN = 0.3f
-PLAYER_SHOOT2_COOLDOWN = 3.0f
+PLAYER_HOMINGSHOT_COOLDOWN = 3.0f
 PLAYER_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/solar_dominion/ships/sovereign/sovereign_side_blue.png
 PLAYER_LIFE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/kit/hud/life/life.png
 PLAYER_SCORE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/kit/hud/panel_score/panel_score.png
@@ -107,12 +107,13 @@ BOSS_PROJECTILE_1_SIZE = 150.f
 BOSS_PROJECTILE_1 = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/boss/leviathan/weapon/leviathan_weapon_side.png
 
 
-# Obstacles
 
 ENEMY_PROJECTILE_1 = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/ships/scrapjaw/weapon/scrapjaw_weapon_side.png
 
+# Obstacles
+
 OBSTACLE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/frames/kit/obstacles/ast_rock_m/idle/00.png
-OBSTACLE_SIZE = 256.0f
+OBSTACLE_SIZE = 200.0f
 OBSTACLE_HEALTH = 1
 OBSTACLE_DAMAGE = 1
 OBSTACLE_SPEED = 200
