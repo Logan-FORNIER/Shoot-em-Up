@@ -53,12 +53,18 @@ bool RenderingManager::Init(const Config& config)
 
 	m_victoryText = TTF_CreateText(m_textEngine, m_titleFont, "VICTORY", 0);
 	TTF_SetTextColor(m_victoryText, 0, 255, 0, 255);
-
-	m_quitText = TTF_CreateText(m_textEngine, m_subtitleFont, "PRESS ESC TO QUIT", 0);
-	TTF_SetTextColor(m_quitText, 255, 255, 255, 255);
 	
 	m_scoreText = TTF_CreateText(m_textEngine, m_subtitleFont, "X", 0);
 	TTF_SetTextColor(m_scoreText, 255, 255, 255, 255);
+
+	m_restartText = TTF_CreateText(m_textEngine, m_subtitleFont, "PRESS R TO RESTART", 0);
+	TTF_SetTextColor(m_restartText, 255, 0, 0, 255);
+
+	m_quitText = TTF_CreateText(m_textEngine, m_subtitleFont, "PRESS ESC TO EXIT", 0);
+	TTF_SetTextColor(m_quitText, 255, 0, 0, 255);
+
+	m_orText = TTF_CreateText(m_textEngine, m_subtitleFont, "OR", 0);
+	TTF_SetTextColor(m_orText, 255, 0, 0, 255);
 
 	std::vector<const char*> lines = {
 		"CREDITS",
@@ -127,11 +133,13 @@ void RenderingManager::Shutdown() // On arrete tout et detruit tout
 	if (m_titleText) { TTF_DestroyText(m_titleText); m_titleText = nullptr; }
 	if (m_startText) { TTF_DestroyText(m_startText); m_startText = nullptr; }
 	if (m_gameOverText) { TTF_DestroyText(m_gameOverText); m_gameOverText = nullptr; }
-	if (m_quitText) { TTF_DestroyText(m_quitText); m_quitText = nullptr; }
 	if (m_titleFont) { TTF_CloseFont(m_titleFont); m_titleFont = nullptr; }
 	if (m_subtitleFont) { TTF_CloseFont(m_subtitleFont); m_subtitleFont = nullptr; }
 	if (m_victoryText) { TTF_DestroyText(m_victoryText); m_victoryText = nullptr; }
 	if (m_scoreText) { TTF_DestroyText(m_scoreText); m_scoreText = nullptr; }
+	if (m_restartText) { TTF_DestroyText(m_restartText); m_restartText = nullptr; }
+	if (m_quitText) { TTF_DestroyText(m_quitText); m_quitText = nullptr; }
+	if (m_orText) { TTF_DestroyText(m_orText); m_orText = nullptr; }
 
 	if (m_life) { delete m_life; m_life = nullptr; }
 	if (m_score) { delete m_score; m_score = nullptr; }
@@ -189,21 +197,11 @@ void RenderingManager::DrawStartScreen(float timeSeconds)
 void RenderingManager::DrawGameOverScreen(float timeSeconds)
 {
 	DrawCenteredText(m_gameOverText, m_height * 0.40f);
-
-	bool showQuitText = static_cast<int>(timeSeconds * 2.0f) % 2 == 0;
-	if (showQuitText) {
-		DrawCenteredText(m_quitText, m_height * 0.58f);
-	}
 }
 
 void RenderingManager::DrawVictoryScreen(float timeSecond) 
 {
 	DrawCenteredText(m_victoryText, m_height * 0.40f);
-
-	bool showQuitText = static_cast<int>(timeSecond * 2.0f) % 2 == 0;
-	if (showQuitText) {
-		DrawCenteredText(m_quitText, m_height * 0.58f);
-	}
 }
 
 void RenderingManager::DrawPlayerHealth(int hp) 
@@ -227,6 +225,15 @@ void RenderingManager::DrawCreditsScreen(float timeSeconds, float deltaTime) {
 	float catY = m_height + (m_creditsText.size() * 70.0f) - (timeSeconds * 80.0f);
 	m_popCat->SetPosition({ catX, catY });
 	m_popCat->Draw(m_renderer);
+
+	if (catY + m_popCat->m_dstRect.h < 0.0f) {
+		bool showRestartText = static_cast<int>(timeSeconds * 2.0f) % 2 == 0;
+		if (showRestartText == true) {
+			DrawCenteredText(m_restartText, m_height * 0.42f);
+			DrawCenteredText(m_quitText, m_height * 0.58f);
+		}
+		DrawCenteredText(m_orText, m_height * 0.50f);
+	}
 }
 
 void RenderingManager::DrawPlayerScore(int ennemyDead) {

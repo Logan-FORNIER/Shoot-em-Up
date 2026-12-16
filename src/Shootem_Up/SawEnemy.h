@@ -1,5 +1,6 @@
 #pragma once
 #include "Enemy.h"
+#include "Config.h"
 
 class SawEnemy : public Enemy
 {

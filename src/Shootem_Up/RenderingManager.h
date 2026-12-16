@@ -27,7 +27,9 @@ private:
 	TTF_Text* m_titleText = nullptr;
 	TTF_Text* m_startText = nullptr;
 	TTF_Text* m_gameOverText = nullptr;
+	TTF_Text* m_restartText = nullptr;
 	TTF_Text* m_quitText = nullptr;
+	TTF_Text* m_orText = nullptr;
 	TTF_Text* m_victoryText = nullptr;
 	TTF_Text* m_scoreText = nullptr;
 

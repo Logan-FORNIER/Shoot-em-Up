@@ -34,8 +34,3 @@ void KamikazeEnemy::Update(float deltaTime, Vector2 playerPos)
 	}
 	Entity::Update(deltaTime);
 }
-
-Projectile* KamikazeEnemy::TryShoot(SDL_Renderer* renderer)
-{
-	return nullptr;
-}

@@ -24,6 +24,34 @@ GameManager::~GameManager()
 
 void GameManager::Initialize(RenderingManager& rm, const Config& config)
 {
+	delete m_player;
+	m_player = nullptr;
+	delete m_level;
+	m_level = nullptr;
+
+	for (Enemy* enemy : m_enemies) {
+		delete enemy;
+	}
+	for (Obstacle* obstacle : m_obstacles) {
+		delete obstacle;
+	}
+	for (Projectile* proj : m_projectiles) {
+		delete proj;
+	}
+	for (HomingProjectile* hProj : m_homingProjectiles)
+	{
+		delete hProj;
+	}
+
+	m_enemies.clear();
+	m_obstacles.clear();
+	m_projectiles.clear();
+	m_homingProjectiles.clear();
+
+	m_deadEnemy = 0;
+	m_nextColumn = 0;
+	m_timeUntilNextColumn = 0.0f;
+
 	Vector2 center = { rm.GetWidth() * 0.5f, rm.GetHeight() * 0.5f };
 	m_player = new Player(rm.GetRenderer(), config, center, rm.GetHeight());
 
@@ -42,8 +70,8 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 	float textTimer = 0.0f;
 	InputManager& input = InputManager::Instance();
 	SDL_Renderer* renderer = rm.GetRenderer();
-	std::size_t nextColumn = 0;
-	float timeUntilNextColumn = 0.0f;
+	m_nextColumn = 0;
+	m_timeUntilNextColumn = 0.0f;
 
 	while (m_isRunning) {
 		float start = SDL_GetTicks();
@@ -66,12 +94,12 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 		}
 		else if (m_state == GameState::Playing) {
 			// Chaque colonne du fichier correspond à une vague, même si elle est vide.
-			if (!m_player->IsDead() && m_level && nextColumn < m_level->GetWidth()) {
-				timeUntilNextColumn -= deltaTime;
-				if (timeUntilNextColumn <= 0.0f) {
-					SpawnEntitiesFromLevel(renderer, config, rm.GetWidth(), rm.GetHeight(), nextColumn);
-					++nextColumn;
-					timeUntilNextColumn = 1.0f;
+			if (!m_player->IsDead() && m_level && m_nextColumn < m_level->GetWidth()) {
+				m_timeUntilNextColumn -= deltaTime;
+				if (m_timeUntilNextColumn <= 0.0f) {
+					SpawnEntitiesFromLevel(renderer, config, rm.GetWidth(), rm.GetHeight(), m_nextColumn);
+					++m_nextColumn;
+					m_timeUntilNextColumn = 1.0f;
 				}
 			}
 
@@ -101,7 +129,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			}
 
 			// Attend la dernière vague et la disparition de tous les ennemis avant la victoire.
-			if (m_level && m_level->GetWidth() > 0 && nextColumn == m_level->GetWidth() &&
+			if (m_level && m_level->GetWidth() > 0 && m_nextColumn == m_level->GetWidth() &&
 				m_enemies.empty() && !m_player->IsDead()) {
 				m_state = GameState::Victory;
 			}
@@ -138,6 +166,12 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 		}
 		else if (m_state == GameState::Credit) {
 			textTimer += deltaTime;
+
+			if (input.IsKeyDown(SDL_SCANCODE_R)) {
+				Initialize(rm, config);
+				textTimer = 0.0f;
+				m_state = GameState::Playing;
+			}
 
 			rm.Clear();
 			rm.DrawBackground(deltaTime);
@@ -316,7 +350,7 @@ void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& c
 		};
 
 		if (tile == Tile::EnemyHover) {
-			m_enemies.push_back(new Enemy(renderer, config, position, screenWidth, screenHeight));
+			m_enemies.push_back(new HoverEnemy(renderer, config, position, screenWidth, screenHeight));
 		}
 		else if (tile == Tile::EnemyKamikaze) {
 			m_enemies.push_back(new KamikazeEnemy(renderer, config, position, screenHeight));
