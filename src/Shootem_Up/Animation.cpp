@@ -1,6 +1,6 @@
 #include "Animation.h"
 
-// Fait avancer l'animation et sélectionne l'image à afficher dans la planche de sprites.
+// avance animation et séléctionne l'image à afficher
 void Animation::UpdateAnimation(float deltatime, SDL_FRect& srcRect)
 {
 	if (!isAnimationPlaying || frameCount <= 0) {
@@ -26,7 +26,7 @@ void Animation::UpdateAnimation(float deltatime, SDL_FRect& srcRect)
 	srcRect.h = frameHeight;
 }
 
-// Sélectionne une animation et la lance en boucle ou une seule fois.
+// Sélectionne une animation et la lance
 void Animation::PlayAnimation(int newRow, int newFrameCount, float newDuration, bool newLoop)
 {
 	if (isAnimationPlaying && row == newRow &&

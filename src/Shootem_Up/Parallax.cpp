@@ -25,7 +25,7 @@ void Parallax::RenderParallax(SDL_Renderer* renderer, float deltaTime, Vector2 s
 		return;
 	}
 
-	constexpr float scrollSpeed = 100.0f;
+	const float scrollSpeed = 100.0f;
 	for (ParallaxLayer& layer : layers) {
 		const float scaleH = screenSize.y / layer.ParallaxHeight;
 		const float scaleW = layer.parallaxWidth * scaleH;

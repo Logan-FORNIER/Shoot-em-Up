@@ -22,7 +22,7 @@ void HomingProjectile::findTarget(const std::vector<Enemy*>& enemies)
 {
 	const Vector2 position = GetPosition();
 
-	// Cherche la position la plus proche seulement si le missile n'a pas de cible.
+	// Cherche la position la plus proche seulement si le missile n'a pas de cible
 	if (m_targetIndex == -1) {
 		float closestDistance = 0.0f;
 		for (int i = 0; i < enemies.size(); ++i) {
@@ -35,7 +35,7 @@ void HomingProjectile::findTarget(const std::vector<Enemy*>& enemies)
 		}
 	}
 
-	// Sans cible, garde la direction actuelle.
+	// garde la direction actuelle
 	if (m_targetIndex == -1) {
 		return;
 	}
@@ -51,6 +51,6 @@ void HomingProjectile::OnEnemyRemoved(int index)
 	if (m_targetIndex == index) {
 		m_targetIndex = -1;
 	} else if (m_targetIndex > index) {
-		--m_targetIndex; // La même cible a reculé d'une case dans le vecteur.
+		--m_targetIndex; // La même cible a reculé d'une case dans le vecteur
 	}
 }

@@ -36,10 +36,6 @@ void Entity::Update(float deltaTime)
 void Entity::Draw(SDL_Renderer* renderer) const
 {
 	m_sprite.Draw(renderer, m_flip);
-
-	SDL_FRect hitbox = GetHitbox();
-	SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
-	SDL_RenderRect(renderer, &hitbox);
 }
 
 void Entity::Move(Vector2 direction, float deltaTime)
@@ -49,7 +45,7 @@ void Entity::Move(Vector2 direction, float deltaTime)
 
 bool Entity::IsOutOfScreen(float width, float height) const
 {
-	constexpr float margin = 50.0f;
+	const float margin = 50.0f;
 	return m_position.x < -margin || m_position.x > width + margin ||
 		m_position.y < -margin || m_position.y > height + margin;
 }

@@ -19,12 +19,12 @@ Obstacle::Obstacle(SDL_Renderer* renderer, const Config& config, Vector2 positio
 
 void Obstacle::Update(float deltaTime)
 {
-	// Déplace l'obstacle vers la gauche et place son image à la nouvelle position.
+	// Déplace l'obstacle vers la gauche
 	if (!IsDead()) {
 		Move({ -1.0f, 0.0f }, deltaTime);
 		m_sprite.SetPosition(GetPosition());
 
-		// Calcule la rotation de cette image à partir du temps écoulé.
+		// Calcule la rotation de cette image à partir du temps écoulé
 		m_angle += m_spinSpeed * deltaTime;
 	}
 	Entity::Update(deltaTime);
@@ -32,7 +32,7 @@ void Obstacle::Update(float deltaTime)
 
 void Obstacle::Draw(SDL_Renderer* renderer) const
 {
-	// Affiche l'image entière et la fait tourner autour de son centre.
+	// Affiche le sprite et la fait tourner autour de son centre
 	SDL_RenderTextureRotated(renderer, m_sprite.m_sprite, &m_sprite.m_srcRect, &m_sprite.m_dstRect, m_angle, nullptr, SDL_FLIP_NONE);
 }
 

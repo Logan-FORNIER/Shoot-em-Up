@@ -21,7 +21,7 @@ private:
     static Tile CharToTile(char c);
 
 public:
-    explicit Level(std::istream& input);
+    Level(std::istream& input);
 
     std::size_t GetWidth() const { return m_columns.size(); }
     std::size_t GetHeight() const { return m_columns.front().size(); }

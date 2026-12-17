@@ -22,7 +22,7 @@ private:
 
 	float m_stopX = 0.0f;
 	float m_phase2DirectionY = 1.0f;
-	static constexpr float SawSpawnGap = 8.0f;
+	float SawSpawnGap = 8.0f;
 	float m_sawHeight = 0.0f;
 	float m_phase2TopY = 100.0f;
 	float m_phase2BottomY = 600.0f;
@@ -68,7 +68,8 @@ private:
 public:
 	Boss(SDL_Renderer* renderer, const Config& config, Vector2 position,
 		float screenWidth, float screenHeight, std::vector<Enemy*>& enemies);
-	//~Boss() override;
+
+	~Boss();
 
 	void Update(float deltaTime, Vector2 playerPos) override;
 	void Draw(SDL_Renderer* renderer) const override;

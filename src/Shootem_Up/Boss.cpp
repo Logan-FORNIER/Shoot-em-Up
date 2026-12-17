@@ -66,6 +66,11 @@ Boss::Boss(SDL_Renderer* renderer, const Config& config, Vector2 position,
 	m_chargeAnim.frameHeight = 48.0f;
 }
 
+Boss::~Boss() {
+	delete m_chargeSprite;
+	m_chargeSprite = nullptr;
+}
+
 void Boss::Update(float deltaTime, Vector2 playerPos)
 {
 	if (!IsDead()) {

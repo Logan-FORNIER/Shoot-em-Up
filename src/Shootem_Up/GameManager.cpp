@@ -101,7 +101,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			rm.Present();
 		}
 		else if (m_state == GameState::Playing) {
-			// Chaque colonne du fichier correspond à une vague, même si elle est vide.
+			// Chaque colonne du fichier correspond à une vague
 			if (!m_player->IsDead() && m_level && m_nextColumn < m_level->GetWidth()) {
 				m_timeUntilNextColumn -= deltaTime;
 				if (m_timeUntilNextColumn <= 0.0f) {
@@ -133,7 +133,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 					}
 				}
 				if (input.IsMouseButtonDown(SDL_BUTTON_RIGHT)) {
-					if (HomingProjectile* missile = m_player->TryShootHoming(renderer)) {
+					if (HomingProjectile* missile = m_player->TryShootHoming(renderer)) { //tir guidée
 						m_homingProjectiles.push_back(missile);
 					}
 				}
@@ -146,12 +146,14 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			Render(rm, deltaTime);
 
 			if (m_player->IsDead() && !m_player->GetIsAnimationPlaying()) {
+				textTimer = 0.0f;
 				m_state = GameState::GameOver;
 			}
 
-			// Attend la dernière vague et la disparition de tous les ennemis avant la victoire.
+			// Attend la dernière vague et la disparition de tous les ennemis avant la victoire
 			if (m_level && m_level->GetWidth() > 0 && m_nextColumn == m_level->GetWidth() &&
 				m_enemies.empty() && !m_player->IsDead()) {
+				textTimer = 0.0f;
 				m_state = GameState::Victory;
 			}
 		}
@@ -235,7 +237,7 @@ void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
 
 		if (enemy->IsDead() && !enemy->GetIsAnimationPlaying()) {
 			m_deadEnemy++;
-			// Met à jour les indices des cibles avant de retirer l'ennemi.
+			// Met à jour les indices des cibles avant de retirer l'ennemi
 			for (HomingProjectile* missile : m_homingProjectiles) {
 				missile->OnEnemyRemoved(i);
 			}
@@ -254,27 +256,27 @@ void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
 
 void GameManager::UpdateObstacles(RenderingManager& rm, float deltaTime)
 {
-	for (auto it = m_obstacles.begin(); it != m_obstacles.end();) { //TODO: no	auto
-		Obstacle* obstacle = *it;
+	for (int i = 0; i < m_obstacles.size(); ) {
+		Obstacle* obstacle = m_obstacles[i];
 		obstacle->Update(deltaTime);
 
-		// Applique les dégâts de contact si le joueur et l'obstacle sont encore actifs.
+		// Applique les dégâts de contact si le joueur et l'obstacle sont encore actifs
 		const bool hitPlayer = !obstacle->IsDead() &&
 			!m_player->IsDead() && obstacle->Intersects(*m_player);
 		if (hitPlayer) {
 			m_player->TakeDamage(obstacle->GetContactDamage());
 		}
 
-		// Laisse entrer les obstacles qui arrivent par la droite.
+		// Laisse entrer les obstacles qui arrivent par la droite
 		const bool hasExited = obstacle->GetPosition().x <= rm.GetWidth() &&
 			obstacle->IsOutOfScreen(rm.GetWidth(), rm.GetHeight());
 
-		// Retire l'obstacle après un contact, une destruction ou une sortie.
+		// Retire l'obstacle après un contact, une destruction ou une sortie
 		if ((obstacle->IsDead() && !obstacle->GetIsAnimationPlaying()) || hitPlayer || hasExited) {
 			delete obstacle;
-			it = m_obstacles.erase(it);
+			m_obstacles.erase(m_obstacles.begin() + i);
 		} else {
-			++it;
+			i++;
 		}
 	}
 }
@@ -366,10 +368,10 @@ void GameManager::Render(RenderingManager& rm, float deltaTime)
 void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config,
 	float screenWidth, float screenHeight, std::size_t column)
 {
-	// Répartit les lignes du fichier sur toute la hauteur de l'écran.
+	// Répartit les lignes du fichier sur toute la hauteur de l'écran
 	const float rowHeight = screenHeight / static_cast<float>(m_level->GetHeight() +1);
 
-	// Fait apparaître les entités 100 pixels au-delà du bord droit.
+	// Fait apparaître les entités 100 pixels au-delà du bord droit
 	const float spawnX = screenWidth + 100.0f;
 
 	for (std::size_t row = 0; row < m_level->GetHeight(); ++row) {
