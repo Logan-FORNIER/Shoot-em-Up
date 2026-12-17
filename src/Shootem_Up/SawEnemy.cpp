@@ -6,7 +6,7 @@ SawEnemy::SawEnemy(SDL_Renderer* renderer, const Config& config, Vector2 pos, fl
 	config.GetString("SAWDRONE_SPRITE_PATH", "").c_str(),
 	pos,
 	{
-		screenHeight * config.GetFloat("SAWDRONE_HEIGHT_RATIO", 0.06f) * (96.0f / 48.0f),
+		screenHeight * config.GetFloat("SAWDRONE_HEIGHT_RATIO", 0.06f) * (64.0f / 48.0f),
 		screenHeight * config.GetFloat("SAWDRONE_HEIGHT_RATIO", 0.06f)
 	},
 	config.GetFloat("KAMIKAZE_SPEED", 350.f),
@@ -15,8 +15,8 @@ SawEnemy::SawEnemy(SDL_Renderer* renderer, const Config& config, Vector2 pos, fl
 	config.GetInt("KAMIKAZE_DAMAGE", 1)
 )
 {
-	SetupAnimation(96.0f, 48.0f);
-	PlaySpawnAnim();
+	SetupAnimation(64.0f, 48.0f);
+    PlayIdleAnim();
 	m_hitboxLeft = config.GetFloat("SAWDRONE_HITBOX_LEFT", 0.0f);
 	m_hitboxRight = config.GetFloat("SAWDRONE_HITBOX_RIGHT", 30.0f);
 	m_hitboxTop = config.GetFloat("SAWDRONE_HITBOX_TOP", 5.0f);
@@ -34,12 +34,19 @@ SawEnemy::SawEnemy(SDL_Renderer* renderer, const Config& config, Vector2 pos, fl
 
 void SawEnemy::Update(float deltaTime, Vector2 playerPos)
 {
-    if (m_shootTimer > 0.0f) {
-        m_shootTimer -= deltaTime;
-    }
 
-    if (m_shootTimer <= 0.0f) {
-        m_target = playerPos;
+    if (!IsDead()) {
+        if (!GetIsAnimationPlaying()) {
+            PlayIdleAnim();
+        }
+
+        if (m_shootTimer > 0.0f) {
+            m_shootTimer -= deltaTime;
+        }
+
+        if (m_shootTimer <= 0.0f) {
+            m_target = playerPos;
+        }
     }
 
     Entity::Update(deltaTime);
@@ -74,4 +81,14 @@ Projectile* SawEnemy::TryShoot(SDL_Renderer* renderer)
     );
 }
 
-
+void SawEnemy::TakeDamage(int damage)
+{
+    m_currentHealth -= damage;
+    if (m_currentHealth <= 0) {
+        m_currentHealth = 0;
+        m_anim.PlayAnimation(2, 10, 0.07f, false);
+    }
+    else {
+        m_anim.PlayAnimation(1, 4, 0.06f, false);
+    }
+}

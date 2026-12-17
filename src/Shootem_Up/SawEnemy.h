@@ -19,6 +19,7 @@ public:
 
 	void Update(float deltaTime, Vector2 playerPos) override;
 	Projectile* TryShoot(SDL_Renderer* renderer) override;
+	void TakeDamage(int damage) override;
 
 };
 

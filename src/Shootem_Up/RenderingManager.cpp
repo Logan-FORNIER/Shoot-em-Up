@@ -74,6 +74,12 @@ bool RenderingManager::Init(const Config& config)
 		"ASSET :",
 		"Sci-Fi Starships by MEKAI GAMES",
 		"2D Space Parallax Backgrounds by Groggy Goblin Games",
+		"Bruno Ace SC by Astigmatic",
+		"Press Start 2P by CodeMan38",
+		"PopCat Christmas by XavierBFB",
+		"SOURCE :",
+		"itch.co",
+		"Google Font",
 		"MERCI D'AVOIR JOUE !"
 	};
 
