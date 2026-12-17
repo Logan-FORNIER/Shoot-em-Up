@@ -108,7 +108,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 					bool waitForEnemies = false;
 
 					if (!m_enemies.empty()) {
-						for (int row = 0; row < m_level->GetHeight(); ++row) {
+						for (std::size_t row = 0; row < m_level->GetHeight(); ++row) {
 							if (m_level->GetCell(m_nextColumn, row) == Tile::Boss) {
 								waitForEnemies = true;
 								break;
@@ -296,7 +296,7 @@ void GameManager::UpdateProjectiles(RenderingManager& rm, float deltaTime)
 		}
 	}
 
-	for (int i = 0; i < m_homingProjectiles.size();) {
+	for (std::size_t i = 0; i < m_homingProjectiles.size();) {
 		HomingProjectile* missile = m_homingProjectiles[i];
 		missile->findTarget(m_enemies);
 		missile->Update(deltaTime);
@@ -366,7 +366,7 @@ void GameManager::Render(RenderingManager& rm, float deltaTime)
 }
 
 void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config,
-	float screenWidth, float screenHeight, int column)
+	float screenWidth, float screenHeight, std::size_t column)
 {
 	// Répartit les lignes du fichier sur toute la hauteur de l'écran
 	const float rowHeight = screenHeight / static_cast<float>(m_level->GetHeight() +1);
@@ -374,7 +374,7 @@ void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& c
 	// Fait apparaître les entités 100 pixels au-delà du bord droit
 	const float spawnX = screenWidth + 100.0f;
 
-	for (int row = 0; row < m_level->GetHeight(); ++row) {
+	for (std::size_t row = 0; row < m_level->GetHeight(); ++row) {
 		const Tile tile = m_level->GetCell(column, row);
 		const Vector2 position = {
 			spawnX,
