@@ -34,12 +34,44 @@ SawEnemy::SawEnemy(SDL_Renderer* renderer, const Config& config, Vector2 pos, fl
 
 void SawEnemy::Update(float deltaTime, Vector2 playerPos)
 {
-	Entity::Update(deltaTime);
+    if (m_shootTimer > 0.0f) {
+        m_shootTimer -= deltaTime;
+    }
+
+    if (m_shootTimer <= 0.0f) {
+        m_target = playerPos;
+    }
+
+    Entity::Update(deltaTime);
 }
 
 Projectile* SawEnemy::TryShoot(SDL_Renderer* renderer)
 {
-	return nullptr;
+    if (IsDead() || m_shootTimer > 0.0f) {
+        return nullptr;
+    }
+
+    Vector2 spawnPos = { m_position.x, m_position.y + 10.0f };
+    Vector2 direction = m_target - spawnPos;
+
+    if (direction == Vector2{}) {
+        direction = { -1.0f, 0.0f };
+    }
+
+    m_shootTimer = m_shootCooldown;
+
+    return new Projectile(
+        renderer,
+        m_projectilePath.c_str(),
+        spawnPos,
+        direction,
+        m_projectileSpeed,
+        m_projectileDamage,
+        m_projectileSize,
+        false,
+        { 32.0f, 32.0f },
+        0
+    );
 }
 
 

@@ -2,6 +2,8 @@
 #include "Config.h"
 #include "Enemy.h"
 #include "Entity.h"
+#include "KamikazeEnemy.h"
+#include "SawEnemy.h"
 
 enum class BossPhase
 {
@@ -12,14 +14,25 @@ enum class BossPhase
 class Boss : public Enemy
 {
 private:
+	// Enemy Spawning
+	SDL_Renderer* m_renderer;
+	const Config& m_config;
+	float m_screenHeight;
+	std::vector<Enemy*>& m_enemies;
+
 	float m_stopX = 0.0f;
 	float m_phase2DirectionY = 1.0f;
+	static constexpr float SawSpawnGap = 8.0f;
+	float m_sawHeight = 0.0f;
+	float m_phase2TopY = 100.0f;
+	float m_phase2BottomY = 600.0f;
 	float m_shootTimer = 0.0f;
 	float m_shootCooldown = 0.0f;
 
 	bool isCharging = false;
 	bool isShoot = false;
 
+	// Phase 2
 	BossPhase m_currentPhase = BossPhase::Phase1;
 	Vector2 m_phase2TargetPosition;
 	float m_phase2ShotDelay = 0.0f;
@@ -53,7 +66,8 @@ private:
 	Vector2 m_projectileDiagonalSize = { 150.0f, 150.0f };
 
 public:
-	Boss(SDL_Renderer* renderer, const Config& config, Vector2 position, float screenWidth, float screenHeight);
+	Boss(SDL_Renderer* renderer, const Config& config, Vector2 position,
+		float screenWidth, float screenHeight, std::vector<Enemy*>& enemies);
 	//~Boss() override;
 
 	void Update(float deltaTime, Vector2 playerPos) override;
@@ -66,7 +80,7 @@ public:
 	void TryShootPhase2(SDL_Renderer* renderer, std::vector<Projectile*>& projectiles) override;
 	void MovePhase2(float deltaTime);
 
-	void SpawnSawDrone();
+	void SpawnEnemies();
 
 	bool GetIsCharging() const { return isCharging; }
 	bool GetIsShoot() const { return isShoot; }

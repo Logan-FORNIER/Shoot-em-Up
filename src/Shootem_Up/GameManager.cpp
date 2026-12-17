@@ -370,7 +370,7 @@ void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& c
 			m_enemies.push_back(new KamikazeEnemy(renderer, config, position, screenHeight));
 		}
 		else if (tile == Tile::Boss) {
-			m_enemies.push_back(new Boss(renderer, config, position, screenWidth, screenHeight));
+			m_enemies.push_back(new Boss(renderer, config, position, screenWidth, screenHeight, m_enemies));
 		}
 		else if (tile == Tile::Obstacle) {
 			const float size = config.GetFloat("OBSTACLE_SIZE", 64.0f);

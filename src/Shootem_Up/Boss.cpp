@@ -1,6 +1,7 @@
 #include "Boss.h"
 
-Boss::Boss(SDL_Renderer* renderer, const Config& config, Vector2 position, float screenWidth, float screenHeight)
+Boss::Boss(SDL_Renderer* renderer, const Config& config, Vector2 position,
+	float screenWidth, float screenHeight, std::vector<Enemy*>& enemies)
 	: Enemy(
 		renderer,
 		config.GetString("BOSS_SPRITE_PATH", "").c_str(),
@@ -15,6 +16,10 @@ Boss::Boss(SDL_Renderer* renderer, const Config& config, Vector2 position, float
 		config.GetInt("BOSS_DAMAGE", 1)
 
 	),
+	m_renderer(renderer),
+	m_config(config),
+	m_screenHeight(screenHeight),
+	m_enemies(enemies),
 	m_stopX(screenWidth * 0.60f),
 	m_shootCooldown(config.GetFloat("BOSS_SHOOT_COOLDOWN", 2.0f)),
 	m_projectilePath(config.GetString("BOSS_PROJECTILE_1", "../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/boss/leviathan/weapon/leviathan_weapon_side.png")),
@@ -27,6 +32,15 @@ Boss::Boss(SDL_Renderer* renderer, const Config& config, Vector2 position, float
 	m_projectileDiagonalDamage(config.GetInt("BOSS_DIAGONAL_PROJECTILE_DAMAGE", 1)),
 	m_projectileDiagonalSize({ screenHeight * config.GetFloat("BOSS_DIAGONAL_PROJECTILE_SIZE", 0.06f), screenHeight * config.GetFloat("BOSS_DIAGONAL_PROJECTILE_SIZE", 0.06f) })
 {
+	m_sawHeight = screenHeight * config.GetFloat("SAWDRONE_HEIGHT_RATIO", 0.06f);
+	const float minBossY = m_sawHeight + SawSpawnGap;
+	if (m_phase2TopY < minBossY) {
+		m_phase2TopY = minBossY;
+	}
+	const float maxBossY = screenHeight - m_size.y - m_sawHeight - SawSpawnGap;
+	if (m_phase2BottomY > maxBossY) {
+		m_phase2BottomY = maxBossY;
+	}
 	m_phase2ShotDelay = config.GetFloat("BOSS_PHASE2_SHOT_DELAY", 0.15f);
 	m_phase2Cooldown = config.GetFloat("BOSS_PHASE2_COOLDOWN", 4.0f);
 	SetupAnimation(320.0f, 112.0f);
@@ -102,6 +116,7 @@ void Boss::Update(float deltaTime, Vector2 playerPos)
 	}
 	Entity::Update(deltaTime);
 }
+
 
 Projectile* Boss::TryShoot(SDL_Renderer* renderer)
 {
@@ -208,8 +223,9 @@ void Boss::TryShootArc(SDL_Renderer* renderer, std::vector<Projectile*>& project
 
 void Boss::CheckPhaseAndChange()
 {
-	if (GetCurrentHealth() <= m_maxHealth / 2) {
+	if (m_currentPhase == BossPhase::Phase1 && GetCurrentHealth() <= m_maxHealth / 2) {
 		m_currentPhase = BossPhase::Phase2;
+		SpawnEnemies();
 	}
 }
 
@@ -278,14 +294,29 @@ void Boss::TryShootPhase2(SDL_Renderer* renderer, std::vector<Projectile*>& proj
 
 void Boss::MovePhase2(float deltaTime)
 {
+	// UpDown movement
 	Move({ 0.0f, m_phase2DirectionY }, deltaTime);
 
-	if (m_position.y >= 600.0f) {
-		m_position.y = 600.0f;
+	if (m_position.y >= m_phase2BottomY) {
+		m_position.y = m_phase2BottomY;
 		m_phase2DirectionY = -1.0f;
 	}
-	else if (m_position.y <= 100.0f) {
-		m_position.y = 100.0f;
+	else if (m_position.y <= m_phase2TopY) {
+		m_position.y = m_phase2TopY;
 		m_phase2DirectionY = 1.0f;
 	}
+}
+
+void Boss::SpawnEnemies()
+{
+	const float kamikazeHeight = m_screenHeight * m_config.GetFloat("KAMIKAZE_HEIGHT_RATIO", 0.06f);
+	const Vector2 topKamikazePosition = { m_position.x, m_position.y - kamikazeHeight };
+	const Vector2 bottomKamikazePosition = { m_position.x, m_position.y + m_size.y };
+	m_enemies.push_back(new KamikazeEnemy(m_renderer, m_config, topKamikazePosition, m_screenHeight));
+	m_enemies.push_back(new KamikazeEnemy(m_renderer, m_config, bottomKamikazePosition, m_screenHeight));
+
+	const Vector2 topSawPosition = { m_stopX, m_phase2TopY - m_sawHeight - SawSpawnGap };
+	const Vector2 bottomSawPosition = { m_stopX, m_phase2BottomY + m_size.y + SawSpawnGap };
+	m_enemies.push_back(new SawEnemy(m_renderer, m_config, topSawPosition, m_screenHeight));
+	m_enemies.push_back(new SawEnemy(m_renderer, m_config, bottomSawPosition, m_screenHeight));
 }
