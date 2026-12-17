@@ -91,28 +91,27 @@ void Boss::Update(float deltaTime, Vector2 playerPos)
 			else if (!GetIsAnimationDamagePlaying() && !GetIsAnimationSpawnPlaying()) {
 				PlayIdleAnim();
 			}
-		}
 
-		if (m_shootTimer > 0.0f) {
-			m_shootTimer -= deltaTime;
-			if (m_shootTimer < 0.0f) { m_shootTimer = 0.0f; }
-		}
+			if (m_shootTimer > 0.0f) {
+				m_shootTimer -= deltaTime;
+				if (m_shootTimer < 0.0f) { m_shootTimer = 0.0f; }
+			}
 
-		if (m_shootTimer <= 0.0f && !isCharging && !isShoot) {
-			isCharging = true;
-			m_chargeAnim.PlayAnimation(2, 8, 0.07f, false);
-		}
-		else if (isCharging) {
-			m_chargeAnim.UpdateAnimation(deltaTime, m_chargeSprite->m_srcRect);
-			if (!m_chargeAnim.isAnimationPlaying) {
-				isCharging = false;
-				isShoot = true;
-				if (m_currentPhase == BossPhase::Phase2) {
-					m_phase2TargetPosition = playerPos;
+			if (m_shootTimer <= 0.0f && !isCharging && !isShoot) {
+				isCharging = true;
+				m_chargeAnim.PlayAnimation(2, 8, 0.07f, false);
+			}
+			else if (isCharging) {
+				m_chargeAnim.UpdateAnimation(deltaTime, m_chargeSprite->m_srcRect);
+				if (!m_chargeAnim.isAnimationPlaying) {
+					isCharging = false;
+					isShoot = true;
+					if (m_currentPhase == BossPhase::Phase2) {
+						m_phase2TargetPosition = playerPos;
+					}
 				}
 			}
 		}
-
 	}
 	Entity::Update(deltaTime);
 }
@@ -225,6 +224,11 @@ void Boss::CheckPhaseAndChange()
 {
 	if (m_currentPhase == BossPhase::Phase1 && GetCurrentHealth() <= m_maxHealth / 2) {
 		m_currentPhase = BossPhase::Phase2;
+		isCharging = false;
+		isShoot = false;
+		isShootArc = false;
+		m_phase2ShotsRemaining = 0;
+		m_shootTimer = m_phase2Cooldown;
 		SpawnEnemies();
 	}
 }
@@ -288,7 +292,7 @@ void Boss::TryShootPhase2(SDL_Renderer* renderer, std::vector<Projectile*>& proj
 	}
 	else {
 		isShoot = false;
-		m_shootTimer = m_shootCooldown;
+		m_shootTimer = m_phase2Cooldown;
 	}
 }
 
