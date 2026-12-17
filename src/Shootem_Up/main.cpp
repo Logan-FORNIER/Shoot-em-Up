@@ -3,6 +3,7 @@
 #include "Config.h"
 
 #include <SDL3/SDL.h>
+#include <iostream>
 #include <SDL3/SDL_main.h>
 
 int main(int argc, char* argv[])
@@ -10,7 +11,7 @@ int main(int argc, char* argv[])
 	// Charge la Config
 	Config config;
 	if (!config.Load("../../config/config.txt")) {
-		SDL_Log("Config non chargee, utilisation des valeurs par defaut.");
+		std::cout << "Config non chargee, utilisation des valeurs par defaut." << std::endl;
 	}
 
 	// Création de la SDL

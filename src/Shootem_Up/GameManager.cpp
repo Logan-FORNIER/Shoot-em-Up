@@ -1,3 +1,4 @@
+#include <iostream>
 #include "GameManager.h"
 #include "InputManager.h"
 #include <SDL3/SDL.h>
@@ -58,6 +59,11 @@ void GameManager::Initialize(RenderingManager& rm, const Config& config)
 	std::ifstream levelFile(config.GetString("LEVEL_PATH", "../../config/level.txt"));
 	if (levelFile.is_open()) {
 		m_level = new Level(levelFile);
+	}
+	else {
+		std::cout << "Le fichier Level n'a pas pu s'ouvrir veuillez mettre a jour le LEVEL_PATH" << std::endl;
+		m_isRunning = false;
+		return;
 	}
 
 	m_isRunning = true;

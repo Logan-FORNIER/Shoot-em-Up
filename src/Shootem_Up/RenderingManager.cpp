@@ -1,4 +1,5 @@
 #include "RenderingManager.h"
+#include <iostream>
 
 RenderingManager::~RenderingManager()
 {
@@ -8,13 +9,13 @@ RenderingManager::~RenderingManager()
 bool RenderingManager::Init(const Config& config)
 {
 	if (!SDL_Init(SDL_INIT_VIDEO)) {
-		SDL_Log("Initialisation SDL impossible : %s", SDL_GetError());
+		std::cout << "Initilisation SDL impossible : " << SDL_GetError();
 		return false;
 	}
 
 	const SDL_DisplayMode* mode = SDL_GetDesktopDisplayMode(SDL_GetPrimaryDisplay());
 	if (!mode) {
-		SDL_Log("Mode d'affichage introuvable : %s", SDL_GetError());
+		std::cout << "Mode d'affiche introuvable : " << SDL_GetError();
 		SDL_Quit();
 		return false;
 	}
@@ -24,7 +25,7 @@ bool RenderingManager::Init(const Config& config)
 
 	// Creation d'une fenêtre de la taille de l'ecran
 	if (!SDL_CreateWindowAndRenderer("ShootEm Up", mode->w, mode->h, 0, &m_window, &m_renderer)) {
-		SDL_Log("Creation fenetre/renderer impossible : %s", SDL_GetError());
+		std::cout << "Creation fenetre/renderer impossible : " << SDL_GetError();
 		SDL_Quit();
 		return false;
 	}
@@ -53,7 +54,7 @@ bool RenderingManager::Init(const Config& config)
 
 	m_victoryText = TTF_CreateText(m_textEngine, m_titleFont, "VICTORY", 0);
 	TTF_SetTextColor(m_victoryText, 0, 255, 0, 255);
-	
+
 	m_scoreText = TTF_CreateText(m_textEngine, m_subtitleFont, "X", 0);
 	TTF_SetTextColor(m_scoreText, 255, 255, 255, 255);
 
@@ -113,7 +114,7 @@ bool RenderingManager::Init(const Config& config)
 	float scoreW = scoreH * (118.0f / 15.f);
 
 	// Rendering des sprites
-	m_life = new Sprite(m_renderer, config.GetString("PLAYER_LIFE_SPRITE_PATH", "").c_str(), {lifeW, lifeH});
+	m_life = new Sprite(m_renderer, config.GetString("PLAYER_LIFE_SPRITE_PATH", "").c_str(), { lifeW, lifeH });
 	m_life->m_srcRect = { 0.0f, 0.0f, 12.0f, 14.0f };
 
 	m_score = new Sprite(m_renderer, config.GetString("PLAYER_SCORE_SPRITE_PATH", "").c_str(), { scoreW, scoreH });
@@ -205,12 +206,12 @@ void RenderingManager::DrawGameOverScreen(float timeSeconds)
 	DrawCenteredText(m_gameOverText, m_height * 0.40f);
 }
 
-void RenderingManager::DrawVictoryScreen(float timeSecond) 
+void RenderingManager::DrawVictoryScreen(float timeSecond)
 {
 	DrawCenteredText(m_victoryText, m_height * 0.40f);
 }
 
-void RenderingManager::DrawPlayerHealth(int hp) 
+void RenderingManager::DrawPlayerHealth(int hp)
 {
 	for (int i = 0; i < hp; i++) {
 		float posX = 20.0f + i * (m_life->m_dstRect.w + 10.0f);
