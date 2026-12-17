@@ -47,7 +47,7 @@ void Parallax::RenderParallax(SDL_Renderer* renderer, float deltaTime, Vector2 s
 }
 
 void Parallax::DestroyParallax() {
-	for (size_t i = 0; i < layers.size(); i++) {
+	for (int i = 0; i < layers.size(); i++) {
 		if (layers[i].parallaxTexture) {
 			SDL_DestroyTexture(layers[i].parallaxTexture);
 			layers[i].parallaxTexture = nullptr;

@@ -37,7 +37,7 @@ private:
 	std::vector<Obstacle*> m_obstacles;
 	Level* m_level = nullptr;
 
-	std::size_t m_nextColumn = 0;
+	int m_nextColumn = 0;
 	float m_timeUntilNextColumn = 0.0f;
 
 	int m_deadEnemy = 0;
@@ -48,7 +48,7 @@ private:
 	bool CheckProjectileHit(Projectile& shot);
 	void Render(RenderingManager& rm, float deltaTime);
 	void SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config,
-	float screenWidth, float screenHeight, std::size_t column);
+	float screenWidth, float screenHeight, int column);
 
 public:
 	GameManager() = default;

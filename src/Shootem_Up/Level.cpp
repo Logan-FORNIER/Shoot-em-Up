@@ -23,10 +23,10 @@ Level::Level(std::istream& input)
 
 		if (m_columns.empty()) { m_columns.resize(line.size()); }
 
-		for (std::size_t i = 0; i < line.size(); i++)
+		for (int i = 0; i < static_cast<int>(line.size()); i++)
 		{
 			m_columns[i].push_back(CharToTile(line[i]));
 		}
 	}
 
-} 
+}
