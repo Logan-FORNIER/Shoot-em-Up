@@ -256,8 +256,8 @@ void RenderingManager::DrawPlayerScore(int ennemyDead) {
 
 	TTF_GetTextSize(m_scoreText, &textW, &textH);
 
-	int textX = posX + (m_score->m_dstRect.w - textW) * 0.5f;
-	int textY = 20.0f + (m_score->m_dstRect.h - textH) * 0.5f;
+	float textX = posX + (m_score->m_dstRect.w - textW) * 0.5f;
+	float textY = 20.0f + (m_score->m_dstRect.h - textH) * 0.5f;
 
 	TTF_DrawRendererText(m_scoreText, textX, textY);
 }

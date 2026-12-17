@@ -80,7 +80,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 	m_timeUntilNextColumn = 0.0f;
 
 	while (m_isRunning) {
-		float start = SDL_GetTicks();
+		Uint64 start = SDL_GetTicks();
 
 		input.Update();
 		if (input.IsQuitRequested() || input.IsKeyDown(SDL_SCANCODE_ESCAPE)) {
@@ -198,9 +198,9 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			rm.Present();
 		}
 
-		float elapsed = SDL_GetTicks() - start;
+		Uint64 elapsed = SDL_GetTicks() - start;
 		if (elapsed < msTarget) {
-			SDL_Delay(msTarget - elapsed);
+			SDL_Delay(static_cast<Uint32>(msTarget - elapsed));
 			deltaTime = msTarget / 1000.0f;
 		}
 		else {

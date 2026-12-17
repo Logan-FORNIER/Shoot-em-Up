@@ -8,12 +8,12 @@ std::string Config::Delete_Space(const std::string& str)
 		start++;
 	}
 
-	int end = str.size();
+	size_t end = str.size();
 	while (end > start && (str[end - 1] == ' ' || str[end - 1] == '\t')) {
 		end--;
 	}
 
-	int length = end - start;
+	size_t length = end - start;
 	std::string result = str.substr(start, length);
 	return result;
 }
@@ -38,7 +38,7 @@ bool Config::Load(const std::string& filepath)
 			continue;
 		}
 
-		int equal = lineClean.find('=');
+		size_t equal = lineClean.find('=');
 		if (equal == -1) {
 			continue;
 		}

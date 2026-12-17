@@ -97,7 +97,7 @@ Projectile* Player::TryShoot(SDL_Renderer* renderer)
 	m_shootTimer = m_shootCooldown;
 
 	Vector2 spawnPos;
-	spawnPos.x = m_position.x + (m_size.x * 0.50);
+	spawnPos.x = m_position.x + (m_size.x * 0.50f);
 	spawnPos.y = m_position.y - 30;
 
 	Vector2 direction = { 1.0f, 0.0f };
