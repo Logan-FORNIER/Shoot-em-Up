@@ -15,4 +15,5 @@ public:
 	void Update(float deltaTime) override;
 	void Draw(SDL_Renderer* renderer) const override;
 	int GetContactDamage() const { return m_contactDamage; }
+	void TakeDamage(int damage) override;
 };

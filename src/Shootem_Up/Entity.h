@@ -59,6 +59,7 @@ public:
 	Vector2 GetSize() const { return m_size; }
 	float GetRadius() const { return m_radius; }
 	int GetCurrentHealth() const { return m_currentHealth; }
+	int GetMaxHp() const { return m_maxHealth; }
 	bool GetIsAnimationPlaying();
 	bool GetIsAnimationDamagePlaying();
 	bool GetIsAnimationSpawnPlaying();

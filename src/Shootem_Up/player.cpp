@@ -98,7 +98,7 @@ Projectile* Player::TryShoot(SDL_Renderer* renderer)
 
 	Vector2 spawnPos;
 	spawnPos.x = m_position.x + (m_size.x * 0.50f);
-	spawnPos.y = m_position.y - 30;
+	spawnPos.y = m_position.y + (m_size.y * 0.50f) - (m_projectileSize.y * 0.5f);
 
 	Vector2 direction = { 1.0f, 0.0f };
 	bool isFromPlayer = true;
@@ -132,8 +132,8 @@ HomingProjectile* Player::TryShootHoming(SDL_Renderer* renderer) //meme chose ma
 	m_homingShotTimer = m_homingShotCooldown;
 
 	Vector2 spawnPos;
-	spawnPos.x = m_position.x + m_size.x;
-	spawnPos.y = m_position.y - 30;
+	spawnPos.x = m_position.x + (m_size.x * 0.50f);
+	spawnPos.y = m_position.y + (m_size.y * 0.50f) - (m_projectileSize.y * 0.5f);
 
 	Vector2 direction = { 1.0f, 0.0f };
 	bool isFromPlayer = true;

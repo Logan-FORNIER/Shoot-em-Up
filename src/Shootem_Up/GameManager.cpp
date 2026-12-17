@@ -30,6 +30,8 @@ void GameManager::Initialize(RenderingManager& rm, const Config& config)
 	delete m_level;
 	m_level = nullptr;
 
+	m_boss = nullptr;
+
 	for (Enemy* enemy : m_enemies) {
 		delete enemy;
 	}
@@ -237,6 +239,10 @@ void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
 			for (HomingProjectile* missile : m_homingProjectiles) {
 				missile->OnEnemyRemoved(i);
 			}
+			if (enemy == m_boss) {
+				m_boss = nullptr;
+			}
+
 			delete enemy;
 			m_enemies.erase(m_enemies.begin() + i);
 		}
@@ -264,7 +270,7 @@ void GameManager::UpdateObstacles(RenderingManager& rm, float deltaTime)
 			obstacle->IsOutOfScreen(rm.GetWidth(), rm.GetHeight());
 
 		// Retire l'obstacle après un contact, une destruction ou une sortie.
-		if (obstacle->IsDead() || hitPlayer || hasExited) {
+		if ((obstacle->IsDead() && !obstacle->GetIsAnimationPlaying()) || hitPlayer || hasExited) {
 			delete obstacle;
 			it = m_obstacles.erase(it);
 		} else {
@@ -347,6 +353,10 @@ void GameManager::Render(RenderingManager& rm, float deltaTime)
 		hProj->Draw(renderer);
 	}
 
+	if (m_boss != nullptr && !m_boss->IsDead()) {
+		rm.DrawBossHealth(m_boss->GetCurrentHealth(), m_boss->GetMaxHp());
+	}
+
 	m_player->Draw(renderer);
 	rm.DrawPlayerHealth(m_player->GetCurrentHealth());
 	rm.DrawPlayerScore(m_deadEnemy);
@@ -376,7 +386,8 @@ void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& c
 			m_enemies.push_back(new KamikazeEnemy(renderer, config, position, screenHeight));
 		}
 		else if (tile == Tile::Boss) {
-			m_enemies.push_back(new Boss(renderer, config, position, screenWidth, screenHeight, m_enemies));
+			m_boss = new Boss(renderer, config, position, screenWidth, screenHeight, m_enemies);
+			m_enemies.push_back(m_boss);
 		}
 		else if (tile == Tile::Obstacle) {
 			const float size = config.GetFloat("OBSTACLE_SIZE", 64.0f);

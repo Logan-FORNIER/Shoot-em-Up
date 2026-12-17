@@ -77,8 +77,8 @@ Projectile* HoverEnemy::TryShoot(SDL_Renderer* renderer)
 	m_shootTimer = m_shootCooldown;
 
 	Vector2 spawnPos;
-	spawnPos.x = m_position.x;
-	spawnPos.y = m_position.y + 10;
+	spawnPos.x = m_position.x - m_projectileSize.x * 0.5f;
+	spawnPos.y = m_position.y + (m_size.y * 0.60f) - (m_projectileSize.y * 0.5f);
 
 	Vector2 direction = { -1.0f, 0.0f };
 	bool isFromPlayer = false;

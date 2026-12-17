@@ -98,6 +98,9 @@ BOSS_HITBOX_BOTTOM = 0.07f
 BOSS_DAMAGE = 2
 BOSS_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/iron_marauders/boss/leviathan/leviathan_side.png
 
+BOSS_BAR_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/kit/hud/bar_boss/bar_boss.png
+BOSS_BAR_FILL_PATH = ../../res/Shootem_Up/SciFiStarships/starships/kit/hud/bar_boss/fill_red.png
+
 # Boss Projectile
 
 BOSS_SHOOT_COOLDOWN = 2.f
@@ -146,7 +149,7 @@ SAWDRONE_HITBOX_BOTTOM = 0.005f
 
 # Obstacles
 
-OBSTACLE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/frames/kit/obstacles/ast_rock_m/idle/00.png
+OBSTACLE_SPRITE_PATH = ../../res/Shootem_Up/SciFiStarships/starships/kit/obstacles/ast_rock_m/ast_rock_m.png
 OBSTACLE_SIZE = 200.0f
 OBSTACLE_HEALTH = 8
 OBSTACLE_DAMAGE = 2

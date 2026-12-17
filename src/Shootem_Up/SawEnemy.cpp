@@ -58,7 +58,10 @@ Projectile* SawEnemy::TryShoot(SDL_Renderer* renderer)
         return nullptr;
     }
 
-    Vector2 spawnPos = { m_position.x, m_position.y + 10.0f };
+    Vector2 spawnPos;
+    spawnPos.x = m_position.x + (m_size.x * 0.50f);
+    spawnPos.y = m_position.y + (m_size.y * 0.50f) - (m_projectileSize.y * 0.5f);
+
     Vector2 direction = m_target - spawnPos;
 
     if (direction == Vector2{}) {

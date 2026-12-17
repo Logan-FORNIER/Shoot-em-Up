@@ -13,6 +13,10 @@ private:
 	Sprite* m_life = nullptr;
 	Sprite* m_score = nullptr;
 
+	Sprite* m_healthBarBoss = nullptr;
+	Sprite* m_healthFillBoss = nullptr;
+	float m_bossBarWidth = 0.0f;
+
 	Sprite* m_popCat = nullptr;
 	Animation m_popCatAnim;
 
@@ -48,6 +52,7 @@ public:
 	void DrawGameOverScreen(float timeSeconds);
 	void DrawVictoryScreen(float timeSecond);
 	void DrawPlayerHealth(int hp);
+	void DrawBossHealth(int hp, int maxHp);
 	void DrawCreditsScreen(float timeSeconds, float deltaTime);
 	void DrawPlayerScore(int ennemyDead);
 	void Present() { SDL_RenderPresent(m_renderer); }

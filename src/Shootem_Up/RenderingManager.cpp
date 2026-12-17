@@ -110,12 +110,21 @@ bool RenderingManager::Init(const Config& config)
 	float lifeH = m_height * 0.05f;
 	float lifeW = lifeH * (12.0f / 14.0f);
 
+	float bossLifeH = m_height * 0.05f;
+	m_bossBarWidth = bossLifeH * (101.0f / 15.0f);
+
 	float scoreH = m_height * 0.03f;
 	float scoreW = scoreH * (118.0f / 15.f);
 
 	// Rendering des sprites
 	m_life = new Sprite(m_renderer, config.GetString("PLAYER_LIFE_SPRITE_PATH", "").c_str(), { lifeW, lifeH });
 	m_life->m_srcRect = { 0.0f, 0.0f, 12.0f, 14.0f };
+
+	m_healthBarBoss = new Sprite(m_renderer, config.GetString("BOSS_BAR_SPRITE_PATH", "").c_str(), { m_bossBarWidth, bossLifeH });
+	m_healthBarBoss->m_srcRect = { 0.0f, 0.0f, 101.0f, 15.0f };
+
+	m_healthFillBoss = new Sprite(m_renderer, config.GetString("BOSS_BAR_FILL_PATH", "").c_str(), { m_bossBarWidth, bossLifeH });
+	m_healthFillBoss->m_srcRect = { 0.0f, 0.0f, 101.0f, 15.0f };
 
 	m_score = new Sprite(m_renderer, config.GetString("PLAYER_SCORE_SPRITE_PATH", "").c_str(), { scoreW, scoreH });
 	m_score->m_srcRect = { 0.0f,0.0f, 118.0f, 15.0f };
@@ -149,6 +158,8 @@ void RenderingManager::Shutdown() // On arrete tout et detruit tout
 	if (m_orText) { TTF_DestroyText(m_orText); m_orText = nullptr; }
 
 	if (m_life) { delete m_life; m_life = nullptr; }
+	if (m_healthBarBoss) { delete m_healthBarBoss; m_healthBarBoss = nullptr; }
+	if (m_healthFillBoss) { delete m_healthFillBoss; m_healthFillBoss = nullptr; }
 	if (m_score) { delete m_score; m_score = nullptr; }
 
 	if (m_popCat) { delete m_popCat; m_popCat = nullptr; }
@@ -218,6 +229,29 @@ void RenderingManager::DrawPlayerHealth(int hp)
 		m_life->SetPosition({ posX, 20.0f });
 		m_life->Draw(m_renderer);
 	}
+}
+
+void RenderingManager::DrawBossHealth(int hp, int hpMax) {
+	float posX = (m_width - m_bossBarWidth) * 0.5f;
+	float posY = 20.f;
+
+	float healthRatio = static_cast<float>(hp) / static_cast<float>(hpMax);
+
+	float visibleFill = 22.0f + 74.0f * healthRatio;
+
+	if (healthRatio < 0.0f) {
+		healthRatio = 0.0f;
+		visibleFill = 0;
+	}
+
+	m_healthFillBoss->m_srcRect.w = visibleFill;
+	m_healthFillBoss->m_dstRect.w = m_bossBarWidth * (visibleFill / 101.0f);
+
+	m_healthFillBoss->SetPosition({ posX, posY });
+	m_healthBarBoss->SetPosition({ posX, posY });
+
+	m_healthFillBoss->Draw(m_renderer);
+	m_healthBarBoss->Draw(m_renderer);
 }
 
 void RenderingManager::DrawCreditsScreen(float timeSeconds, float deltaTime) {

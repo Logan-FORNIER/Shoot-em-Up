@@ -30,6 +30,7 @@ private:
 	bool m_isRunning = false;
 	GameState m_state = GameState::Menu;
 	Player* m_player = nullptr;
+	Boss* m_boss = nullptr;
 	std::vector<Projectile*> m_projectiles;
 	std::vector<HomingProjectile*> m_homingProjectiles;
 	std::vector<Enemy*> m_enemies;
@@ -38,8 +39,6 @@ private:
 
 	std::size_t m_nextColumn = 0;
 	float m_timeUntilNextColumn = 0.0f;
-
-	void BossSpawn();
 
 	int m_deadEnemy = 0;
 
