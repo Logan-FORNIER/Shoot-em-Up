@@ -1,4 +1,5 @@
 #include "Level.h"
+#include <string>
 
 Tile Level::CharToTile(char c)
 {

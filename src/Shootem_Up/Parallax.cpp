@@ -1,4 +1,5 @@
 #include "Parallax.h"
+#include <cmath>
 #include <iostream>
 
 void Parallax::AddLayers(SDL_Renderer* renderer, const char* pngpath, float speedFactor) {

@@ -1,9 +1,10 @@
 #pragma once
 #include "Config.h"
 #include "Enemy.h"
-#include "Entity.h"
 #include "KamikazeEnemy.h"
 #include "SawEnemy.h"
+#include "Sprite.h"
+#include "Animation.h"
 
 enum class BossPhase
 {

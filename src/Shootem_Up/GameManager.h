@@ -1,7 +1,5 @@
 #pragma once
 #include <vector>
-#include <fstream>
-
 #include "Config.h"
 #include "RenderingManager.h"
 #include "player.h"

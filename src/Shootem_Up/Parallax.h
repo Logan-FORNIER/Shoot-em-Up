@@ -1,9 +1,6 @@
 #pragma once
 #include <SDL3/SDL.h>
 #include <vector>
-#include <cmath>
-#include "Config.h"
-
 #include "Vector2.h"
 
 struct ParallaxLayer {

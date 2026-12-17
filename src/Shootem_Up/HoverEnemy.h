@@ -2,6 +2,8 @@
 #include "Enemy.h"
 #include <string>
 #include "Config.h"
+#include "Vector2.h"
+#include "Projectile.h"
 
 class HoverEnemy : public Enemy
 {

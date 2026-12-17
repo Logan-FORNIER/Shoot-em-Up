@@ -1,5 +1,6 @@
 #pragma once
 #include "Entity.h"
+#include "Vector2.h"
 
 class Projectile : public Entity {
 protected:

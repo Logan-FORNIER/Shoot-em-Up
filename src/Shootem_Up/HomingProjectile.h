@@ -1,6 +1,7 @@
 #pragma once
 #include "Projectile.h"
 #include <vector>
+#include "Vector2.h"
 
 class Enemy;
 

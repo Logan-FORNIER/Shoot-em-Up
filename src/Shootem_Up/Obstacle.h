@@ -1,6 +1,8 @@
 #pragma once
+#include <SDL3/SDL.h>
 #include "Config.h"
 #include "Entity.h"
+#include "Vector2.h"
 
 class Obstacle : public Entity
 {

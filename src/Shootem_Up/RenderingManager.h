@@ -3,7 +3,9 @@
 #include "Config.h"
 #include "Sprite.h"
 #include "Animation.h"
+#include <SDL3/SDL.h>
 #include <SDL3_ttf/SDL_ttf.h>
+#include <vector>
 
 class RenderingManager {
 private:

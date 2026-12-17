@@ -1,5 +1,7 @@
 #pragma once
 #include <string>
+#include "Projectile.h"
+#include "Vector2.h"
 #include "Enemy.h"
 #include "Config.h"
 

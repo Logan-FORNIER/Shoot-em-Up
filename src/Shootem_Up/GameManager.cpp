@@ -1,7 +1,8 @@
+#include <SDL3/SDL.h>
 #include <iostream>
+#include <fstream>
 #include "GameManager.h"
 #include "InputManager.h"
-#include <SDL3/SDL.h>
 
 GameManager::~GameManager()
 {
