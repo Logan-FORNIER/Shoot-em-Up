@@ -36,7 +36,7 @@ public:
 		int health,
 		float radius
 	);
-	virtual ~Entity() = default;
+	virtual ~Entity() {}
 
 	virtual void Update(float deltaTime);
 	virtual void Draw(SDL_Renderer* renderer) const;
