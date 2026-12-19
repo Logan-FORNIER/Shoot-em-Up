@@ -175,8 +175,6 @@ Permet d'ajuster sans recompiler :
 Avec plus de temps de développement, voici les évolutions que nous aurions aimé intégrer :
 
 - **Audio (musique & effets sonores)** : intégration de `SDL3_mixer` (ou `SDL_AudioStream`) pour la musique de fond, les bruits de tirs, d'impacts, d'explosions et de changement de phase du Boss.
-- **Barre de vie du Boss à l'écran** : finaliser l'affichage HUD de la barre de vie du Boss (les sprites `bar_boss.png` et `fill_red.png` sont déjà prêts dans `res/`).
-- **Validation stricte des fichiers de niveau** : vérification complète dans `Level` (fichier absent, fichier vide, lignes de longueurs inégales, caractères inconnus) avec affichage d'un message d'erreur explicite et arrêt propre.
 - **Menu Pause & Options** : touche `P` pour mettre la partie en pause, réglage du volume et choix de difficulté.
 - **Rotation visuelle des projectiles** : étendre la rotation à `Sprite::Draw` (déjà utilisée dans `Obstacle::Draw` via `SDL_RenderTextureRotated`) pour orienter les missiles à tête chercheuse et les tirs diagonaux selon leur vecteur direction.
 - **Power-ups & système de combo** : bonus lâchés par les ennemis (soin, bouclier temporaire, cadence de tir augmentée, tir multiple) et multiplicateur de score + sauvegarde du meilleur score (*High Score*).
@@ -198,4 +196,4 @@ Avec plus de temps de développement, voici les évolutions que nous aurions aim
 
 ## Licence
 
-Ce projet est distribué sous licence **Apache 2.0** — voir le fichier [LICENSE](LICENSE) pour plus de détails.
+Ce projet est distribué sous licence **Apache 2.0** - voir le fichier [LICENSE](LICENSE) pour plus de détails.
