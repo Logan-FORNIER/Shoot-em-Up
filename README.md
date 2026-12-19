@@ -1,4 +1,4 @@
-# Shoot'em Up 2D — C++ & SDL3
+# Shoot'em Up 2D - C++ & SDL3
 
 Jeu **Shoot'em Up 2D** à défilement horizontal développé en **C++** avec **SDL3** (`SDL3`, `SDL3_image`, `SDL3_ttf`), sans moteur de jeu.  
 Projet réalisé en binôme par **Logan Fornier** et **Edouard Raphaël Laffont**.
