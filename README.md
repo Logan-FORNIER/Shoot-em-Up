@@ -1,6 +1,6 @@
 # Shoot'em Up 2D - C++ & SDL3
 
-Jeu **Shoot'em Up 2D** à défilement horizontal développé en **C++** avec **SDL3** (`SDL3`, `SDL3_image`, `SDL3_ttf`), sans moteur de jeu.  
+Jeu **Shoot'em Up 2D** à défilement horizontal développé en **C++20** avec **SDL3** (`SDL3`, `SDL3_ttf` — chargement PNG natif via `SDL_LoadPNG`), sans moteur de jeu.  
 Projet réalisé en binôme par **Logan Fornier** et **Edouard Raphaël Laffont**.
 
 ---
@@ -35,7 +35,7 @@ Projet réalisé en binôme par **Logan Fornier** et **Edouard Raphaël Laffont*
   - **Phase 1** : charge son arme principale puis libère une grosse boule d'énergie accompagnée d'une salve de 8 scies en éventail (`TryShoot` + `TryShootArc`).
   - **Phase 2** (à ≤ 50 % PV) : déplacement vertical de haut en bas, rafales de 5 tirs ciblés sur le joueur (`TryShootPhase2`) et invocation de renforts (`2 KamikazeEnemy` + `2 SawEnemy`).
 - **Rendu & Interface** :
-  - Fond spatial en **parallaxe multicouche** (4 plans à vitesses différentes).
+  - Fond spatial en **parallaxe multicouche** (4 plans à vitesses différentes) et rendu pixel-art net (`SDL_SCALEMODE_NEAREST`).
   - Animations par **spritesheets** (`idle`, `move`, `damaged`, `death`, `spawn`, `charge`).
   - Détection de collisions **AABB** (*Axis-Aligned Bounding Box*) avec hitboxes ajustables par ratio.
   - **HUD adaptatif** à la résolution de l'écran (points de vie, score, textes centrés et crédits défilants).
@@ -67,15 +67,15 @@ Projet réalisé en binôme par **Logan Fornier** et **Edouard Raphaël Laffont*
 
 ```text
 .
-├── bin/                        # Exécutables et DLLs SDL3 générés
+├── bin/                        # Outils et scripts de génération de solution (SolutionGenerator.exe, make.bat...)
 ├── config/
 │   ├── config.txt              # Paramètres de gameplay, chemins des sprites, hitboxes, ratios
 │   ├── level.txt               # Grille texte décrivant les vagues du niveau
-│   └── settings.json           # Paramètres additionnels
+│   └── settings.json           # Paramètres du générateur de solution
 ├── ide/
 │   ├── Shootem_Up.sln          # Solution Visual Studio (x64)
-│   └── Shootem_Up/             # Projet .vcxproj et filtres
-├── lib/                        # Headers et bibliothèques SDL3 / SDL3_image / SDL3_ttf
+│   └── Shootem_Up/             # Projet .vcxproj, filtres et binaires compilés (x64/Debug ou Release)
+├── lib/                        # Headers et bibliothèques SDL3 et SDL3_ttf
 ├── res/
 │   └── Shootem_Up/             # Spritesheets, parallaxe, polices TTF, HUD
 ├── src/
@@ -156,8 +156,8 @@ Permet d'ajuster sans recompiler :
 
 ### Prérequis
 - **Windows** (x64)
-- **Visual Studio 2022** avec la charge de travail *Développement Desktop en C++*
-- Les bibliothèques **SDL3**, **SDL3_image** et **SDL3_ttf** sont déjà incluses dans le dépôt (`lib/` et `bin/`).
+- **Visual Studio** avec la charge de travail *Développement Desktop en C++* (standard **C++20**, toolset `v145`, solution régénérable via `bin/make.bat`)
+- Les bibliothèques **SDL3** et **SDL3_ttf** sont déjà incluses dans le dépôt (`lib/`).
 
 ### Lancer le projet
 1. Cloner le dépôt :
@@ -178,10 +178,10 @@ Avec plus de temps de développement, voici les évolutions que nous aurions aim
 - **Barre de vie du Boss à l'écran** : finaliser l'affichage HUD de la barre de vie du Boss (les sprites `bar_boss.png` et `fill_red.png` sont déjà prêts dans `res/`).
 - **Validation stricte des fichiers de niveau** : vérification complète dans `Level` (fichier absent, fichier vide, lignes de longueurs inégales, caractères inconnus) avec affichage d'un message d'erreur explicite et arrêt propre.
 - **Menu Pause & Options** : touche `P` pour mettre la partie en pause, réglage du volume et choix de difficulté.
-- **Rotation visuelle des projectiles** : support de l'angle de rotation dans `Sprite::Draw` (via `SDL_RenderTextureRotated`) pour orienter les missiles à tête chercheuse et les tirs diagonaux selon leur vecteur direction.
+- **Rotation visuelle des projectiles** : étendre la rotation à `Sprite::Draw` (déjà utilisée dans `Obstacle::Draw` via `SDL_RenderTextureRotated`) pour orienter les missiles à tête chercheuse et les tirs diagonaux selon leur vecteur direction.
 - **Power-ups & système de combo** : bonus lâchés par les ennemis (soin, bouclier temporaire, cadence de tir augmentée, tir multiple) et multiplicateur de score + sauvegarde du meilleur score (*High Score*).
 - **Plusieurs niveaux & ennemis variés** : enchaînement de plusieurs fichiers `level_1.txt`, `level_2.txt`, etc., avec des thèmes visuels et des patterns d'ennemis différents.
-- **Nettoyage des ressources & gestion mémoire moderne** : remplacement progressif des pointeurs nus (`new`/`delete`) par des pointeurs intelligents (`std::unique_ptr`), un destructeur propre pour `Boss::m_chargeSprite`, et un mode debug activable/désactivable par touche pour l'affichage des hitboxes vertes.
+- **Nettoyage des ressources & gestion mémoire moderne** : remplacement progressif des pointeurs nus (`new`/`delete`) par des pointeurs intelligents (`std::unique_ptr`), un destructeur propre pour libérer `Boss::m_chargeSprite`, et un mode debug activable par touche pour visualiser les hitboxes AABB.
 - **Portabilité & build multiplateforme** : ajout d'un `CMakeLists.txt` pour compiler facilement sous Linux et macOS en plus de Visual Studio.
 
 ---
@@ -192,7 +192,7 @@ Avec plus de temps de développement, voici les évolutions que nous aurions aim
 - **Sprites & HUD** : *Sci-Fi Starships* par **MEKAI GAMES**
 - **Décors parallaxe** : *2D Space Parallax Backgrounds* par **Groggy Goblin Games**
 - **Polices** : *Bruno Ace SC* (Astigmatic, Google Fonts) & *Press Start 2P* (CodeMan38, Google Fonts)
-- **Bibliothèques** : SDL3, SDL3_image, SDL3_ttf
+- **Bibliothèques** : SDL3, SDL3_ttf
 
 ---
 
