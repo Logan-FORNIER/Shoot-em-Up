@@ -44,7 +44,7 @@ private:
 	void DrawCenteredText(TTF_Text* text, float posY);
 
 public:
-	RenderingManager() = default;
+	RenderingManager() {}
 	~RenderingManager();
 
 	bool Init(const Config& config);

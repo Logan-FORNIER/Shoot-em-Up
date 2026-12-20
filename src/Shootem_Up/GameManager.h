@@ -49,7 +49,7 @@ private:
 	float screenWidth, float screenHeight, std::size_t column);
 
 public:
-	GameManager() = default;
+	GameManager() {}
 	~GameManager();
 
 	void Initialize(RenderingManager& rm, const Config& config);
