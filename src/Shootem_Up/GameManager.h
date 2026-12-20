@@ -48,9 +48,19 @@ private:
 	void SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config,
 	float screenWidth, float screenHeight, std::size_t column);
 
+	float textTimer = 0.0f;
+
+	void UpdateMenu(RenderingManager& rm, float deltaTime);
+	void UpdateRun(RenderingManager& rm, const Config& config, float deltaTime);
+	void UpdateVictory(RenderingManager& rm, float deltaTime);
+	void UpdateGameOver(RenderingManager& rm, float deltaTime);
+	void UpdateCredit(RenderingManager& rm, const Config& config, float deltaTime);
+
 public:
 	GameManager() {}
 	~GameManager();
+
+	void Update(RenderingManager& rm, const Config& config, float deltaTime);
 
 	void Initialize(RenderingManager& rm, const Config& config);
 	void Run(RenderingManager& rm, const Config& config);

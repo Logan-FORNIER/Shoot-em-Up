@@ -24,6 +24,162 @@ GameManager::~GameManager()
 	}
 }
 
+/*
+
+	UPDATE FUNCTION
+
+*/
+
+void GameManager::Update(RenderingManager& rm, const Config& config, float deltaTime) {
+	switch (m_state)
+	{
+	case GameState::Menu:
+		UpdateMenu(rm, deltaTime);
+		break;
+	case GameState::Playing:
+		UpdateRun(rm, config, deltaTime);
+		break;
+	case GameState::GameOver:
+		UpdateGameOver(rm,  deltaTime);
+		break;
+	case GameState::Victory:
+		UpdateVictory(rm, deltaTime);
+		break;
+	case GameState::Credit:
+		UpdateCredit(rm, config, deltaTime);
+		break;
+	default:
+		break;
+	}
+}
+
+void GameManager::UpdateMenu(RenderingManager& rm, float deltaTime) {
+	InputManager& input = InputManager::Instance();
+	textTimer += deltaTime;
+	if (input.IsKeyDown(SDL_SCANCODE_SPACE) || input.IsKeyDown(SDL_SCANCODE_RETURN)) { // start/exit
+		m_state = GameState::Playing;
+	}
+	rm.Clear();
+	rm.DrawBackground(deltaTime);
+	rm.DrawStartScreen(textTimer);
+	rm.Present();
+}
+
+void GameManager::UpdateRun(RenderingManager& rm, const Config& config, float deltaTime) {
+	InputManager& input = InputManager::Instance();
+	SDL_Renderer* renderer = rm.GetRenderer();
+
+	// Chaque colonne du fichier correspond à une vague
+	if (!m_player->IsDead() && m_level && m_nextColumn < m_level->GetWidth()) {
+		m_timeUntilNextColumn -= deltaTime;
+		if (m_timeUntilNextColumn <= 0.0f) {
+			bool waitForEnemies = false;
+
+			if (!m_enemies.empty()) {
+				for (std::size_t row = 0; row < m_level->GetHeight(); ++row) {
+					if (m_level->GetCell(m_nextColumn, row) == Tile::Boss) {
+						waitForEnemies = true;
+						break;
+					}
+				}
+			}
+
+			if (!waitForEnemies) {
+				SpawnEntitiesFromLevel(renderer, config, rm.GetWidth(), rm.GetHeight(), m_nextColumn);
+				++m_nextColumn;
+				m_timeUntilNextColumn = 1.0f;
+			}
+		}
+	}
+
+	if (!m_player->IsDead()) {
+		m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
+
+		if (input.IsMouseButtonDown(SDL_BUTTON_LEFT)) {
+			if (Projectile* proj = m_player->TryShoot(renderer)) { //tir normal
+				m_projectiles.push_back(proj);
+			}
+		}
+		if (input.IsMouseButtonDown(SDL_BUTTON_RIGHT)) {
+			if (HomingProjectile* missile = m_player->TryShootHoming(renderer)) { //tir guidée
+				m_homingProjectiles.push_back(missile);
+			}
+		}
+	}
+
+	m_player->Update(deltaTime);
+	UpdateEnemies(renderer, deltaTime);
+	UpdateObstacles(rm, deltaTime);
+	UpdateProjectiles(rm, deltaTime);
+	Render(rm, deltaTime);
+
+	if (m_player->IsDead() && !m_player->GetIsAnimationPlaying()) {
+		textTimer = 0.0f;
+		m_state = GameState::GameOver;
+	}
+
+	// Attend la dernière vague et la disparition de tous les ennemis avant la victoire
+	if (m_level && m_level->GetWidth() > 0 && m_nextColumn == m_level->GetWidth() &&
+		m_enemies.empty() && !m_player->IsDead()) {
+		textTimer = 0.0f;
+		m_state = GameState::Victory;
+	}
+}
+
+void GameManager::UpdateGameOver(RenderingManager& rm, float deltaTime) {
+	textTimer += deltaTime;
+
+	rm.Clear();
+	rm.DrawBackground(deltaTime);
+	rm.DrawGameOverScreen(textTimer);
+	rm.DrawPlayerScore(m_deadEnemy);
+
+	if (textTimer >= 5) {
+		textTimer = 0.f;
+		m_state = GameState::Credit;
+	}
+
+	rm.Present();
+}
+
+void GameManager::UpdateVictory(RenderingManager& rm, float deltaTime) {
+	textTimer += deltaTime;
+
+	rm.Clear();
+	rm.DrawBackground(deltaTime);
+	rm.DrawVictoryScreen(textTimer);
+	rm.DrawPlayerScore(m_deadEnemy);
+
+	if (textTimer >= 5) {
+		textTimer = 0.f;
+		m_state = GameState::Credit;
+	}
+
+	rm.Present();
+}
+
+void GameManager::UpdateCredit(RenderingManager& rm, const Config& config, float deltaTime) {
+	InputManager& input = InputManager::Instance();
+	textTimer += deltaTime;
+
+	if (input.IsKeyDown(SDL_SCANCODE_R)) {
+		Initialize(rm, config);
+		textTimer = 0.0f;
+		m_state = GameState::Playing;
+	}
+
+	rm.Clear();
+	rm.DrawBackground(deltaTime);
+	rm.DrawCreditsScreen(textTimer, deltaTime);
+	rm.Present();
+}
+
+/*
+
+	INITIALIZE FUNCTION
+
+*/
+
 void GameManager::Initialize(RenderingManager& rm, const Config& config)
 {
 	delete m_player;
@@ -72,13 +228,17 @@ void GameManager::Initialize(RenderingManager& rm, const Config& config)
 	m_isRunning = true;
 }
 
+/*
+
+	RUN FUNCTION && OTHER
+
+*/
+
 void GameManager::Run(RenderingManager& rm, const Config& config)
 {
 	int msTarget = config.GetInt("MS_TARGET", 16);
 	float deltaTime = msTarget / 1000.0f;
-	float textTimer = 0.0f;
 	InputManager& input = InputManager::Instance();
-	SDL_Renderer* renderer = rm.GetRenderer();
 	m_nextColumn = 0;
 	m_timeUntilNextColumn = 0.0f;
 
@@ -91,117 +251,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			break;
 		}
 
-		if (m_state == GameState::Menu) {
-			textTimer += deltaTime;
-			if (input.IsKeyDown(SDL_SCANCODE_SPACE) || input.IsKeyDown(SDL_SCANCODE_RETURN)) { // start/exit
-				m_state = GameState::Playing;
-			}
-			rm.Clear();
-			rm.DrawBackground(deltaTime);
-			rm.DrawStartScreen(textTimer);
-			rm.Present();
-		}
-		else if (m_state == GameState::Playing) {
-			// Chaque colonne du fichier correspond à une vague
-			if (!m_player->IsDead() && m_level && m_nextColumn < m_level->GetWidth()) {
-				m_timeUntilNextColumn -= deltaTime;
-				if (m_timeUntilNextColumn <= 0.0f) {
-					bool waitForEnemies = false;
-
-					if (!m_enemies.empty()) {
-						for (std::size_t row = 0; row < m_level->GetHeight(); ++row) {
-							if (m_level->GetCell(m_nextColumn, row) == Tile::Boss) {
-								waitForEnemies = true;
-								break;
-							}
-						}
-					}
-
-					if (!waitForEnemies) {
-						SpawnEntitiesFromLevel(renderer, config, rm.GetWidth(), rm.GetHeight(), m_nextColumn);
-						++m_nextColumn;
-						m_timeUntilNextColumn = 1.0f;
-					}
-				}
-			}
-
-			if (!m_player->IsDead()) {
-				m_player->Input(rm.GetWidth(), rm.GetHeight(), deltaTime);
-
-				if (input.IsMouseButtonDown(SDL_BUTTON_LEFT)) {
-					if (Projectile* proj = m_player->TryShoot(renderer)) { //tir normal
-						m_projectiles.push_back(proj);
-					}
-				}
-				if (input.IsMouseButtonDown(SDL_BUTTON_RIGHT)) {
-					if (HomingProjectile* missile = m_player->TryShootHoming(renderer)) { //tir guidée
-						m_homingProjectiles.push_back(missile);
-					}
-				}
-			}
-
-			m_player->Update(deltaTime);
-			UpdateEnemies(renderer, deltaTime);
-			UpdateObstacles(rm, deltaTime);
-			UpdateProjectiles(rm, deltaTime);
-			Render(rm, deltaTime);
-
-			if (m_player->IsDead() && !m_player->GetIsAnimationPlaying()) {
-				textTimer = 0.0f;
-				m_state = GameState::GameOver;
-			}
-
-			// Attend la dernière vague et la disparition de tous les ennemis avant la victoire
-			if (m_level && m_level->GetWidth() > 0 && m_nextColumn == m_level->GetWidth() &&
-				m_enemies.empty() && !m_player->IsDead()) {
-				textTimer = 0.0f;
-				m_state = GameState::Victory;
-			}
-		}
-		else if (m_state == GameState::GameOver) {
-			textTimer += deltaTime;
-
-			rm.Clear();
-			rm.DrawBackground(deltaTime);
-			rm.DrawGameOverScreen(textTimer);
-			rm.DrawPlayerScore(m_deadEnemy);
-
-			if (textTimer >= 5) {
-				textTimer = 0.f;
-				m_state = GameState::Credit;
-			}
-
-			rm.Present();
-		}
-		else if (m_state == GameState::Victory) {
-			textTimer += deltaTime;
-
-			rm.Clear();
-			rm.DrawBackground(deltaTime);
-			rm.DrawVictoryScreen(textTimer);
-			rm.DrawPlayerScore(m_deadEnemy);
-
-			if (textTimer >= 5) {
-				textTimer = 0.f;
-				m_state = GameState::Credit;
-			}
-
-			rm.Present();
-		}
-		else if (m_state == GameState::Credit) {
-			textTimer += deltaTime;
-
-			if (input.IsKeyDown(SDL_SCANCODE_R)) {
-				Initialize(rm, config);
-				textTimer = 0.0f;
-				m_state = GameState::Playing;
-			}
-
-			rm.Clear();
-			rm.DrawBackground(deltaTime);
-			rm.DrawCreditsScreen(textTimer, deltaTime);
-			rm.Present();
-		}
+		Update(rm, config, deltaTime);
 
 		Uint64 elapsed = SDL_GetTicks() - start;
 		if (elapsed < msTarget) {
