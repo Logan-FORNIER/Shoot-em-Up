@@ -144,3 +144,11 @@ OBSTACLE_HEALTH = 8
 OBSTACLE_DAMAGE = 2
 OBSTACLE_SPEED = 200
 OBSTACLE_SPIN_SPEED = 90
+
+# Audio
+
+AUDIO_BGM_PATH = ../../res/Shootem_Up/Audio/bgm.wav
+AUDIO_SHOOT_PATH = ../../res/Shootem_Up/Audio/shoot.wav
+AUDIO_MISSILE_PATH = ../../res/Shootem_Up/Audio/missile.wav
+AUDIO_HIT_PATH = ../../res/Shootem_Up/Audio/hit.wav
+AUDIO_EXPLOSION_PATH = ../../res/Shootem_Up/Audio/explosion.wav

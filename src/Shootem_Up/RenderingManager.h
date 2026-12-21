@@ -38,8 +38,12 @@ private:
 	TTF_Text* m_orText = nullptr;
 	TTF_Text* m_victoryText = nullptr;
 	TTF_Text* m_scoreText = nullptr;
+	TTF_Text* m_pauseTitleText = nullptr;
+	TTF_Text* m_optionsTitleText = nullptr;
 
 	std::vector<TTF_Text*> m_creditsText;
+	std::vector<TTF_Text*> m_pauseOptionsText;
+	std::vector<TTF_Text*> m_optionsItemsText;
 
 	void DrawCenteredText(TTF_Text* text, float posY);
 
@@ -51,6 +55,8 @@ public:
 	void Clear();
 	void DrawBackground(float deltaTime);
 	void DrawStartScreen(float timeSeconds);
+	void DrawPauseScreen(int selectedOption = 0);
+	void DrawOptionsScreen(int selectedOption, float musicVolume, float sfxVolume);
 	void DrawGameOverScreen(float timeSeconds);
 	void DrawVictoryScreen(float timeSecond);
 	void DrawPlayerHealth(int hp);

@@ -1,5 +1,6 @@
 #include "HomingProjectile.h"
 #include "Enemy.h"
+#include <cmath>
 
 HomingProjectile::HomingProjectile(
 	SDL_Renderer* renderer,
@@ -43,6 +44,7 @@ void HomingProjectile::findTarget(const std::vector<Enemy*>& enemies)
 	const Vector2 offset = enemies[m_targetIndex]->GetPosition() - position;
 	if (offset != Vector2{}) {
 		m_direction = offset.Normalized();
+		m_angle = std::atan2f(offset.y, offset.x) * (180.0f / SDL_PI_F);
 	}
 }
 
@@ -53,4 +55,9 @@ void HomingProjectile::OnEnemyRemoved(int index)
 	} else if (m_targetIndex > index) {
 		--m_targetIndex; // La même cible a reculé d'une case dans le vecteur
 	}
+}
+
+void HomingProjectile::Draw(SDL_Renderer* renderer) const
+{
+	SDL_RenderTextureRotated(renderer, m_sprite.m_sprite, &m_sprite.m_srcRect, &m_sprite.m_dstRect, m_angle, nullptr, m_flip);
 }

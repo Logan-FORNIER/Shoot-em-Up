@@ -12,6 +12,7 @@ private:
       {}; // Tableaux pour mettre les touches appuyer
   bool m_mouseButtonsDown[MOUSE_BUTTON_COUNT] =
       {}; // Tableaux pour mettre les touches souris appuyer
+  bool m_keysPressed[SDL_SCANCODE_COUNT] = {};
   Vector2 m_mousePosition = {
       0.0f,
       0.0f}; // Variable pour avoir la position de la souris sur l'axe x et y
@@ -29,5 +30,6 @@ public:
   bool IsQuitRequested() const { return m_quitRequested; }
   bool IsKeyDown(SDL_Scancode scancode) const;
   bool IsMouseButtonDown(Uint8 button) const;
+  bool IsKeyPressed(SDL_Scancode scancode) const;
   Vector2 GetMousePosition() const { return m_mousePosition; }
 };

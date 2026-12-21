@@ -3,25 +3,31 @@
         "3C684B90-51C1-2F62-6452-40BE4BB55449": {
             "config-debug": {
                 "additionalDependencies": [
-                    "SDL3_ttf.lib"
+                    "SDL3_ttf.lib",
+                    "SDL3_mixer.lib"
                 ],
                 "additionalIncludeDirectories": [
-                    "$(SolutionDir)..\\lib\\SDL3_ttf\\include"
+                    "$(SolutionDir)..\\lib\\SDL3_ttf\\include",
+                    "$(SolutionDir)..\\lib\\SDL3_mixer\\include"
                 ],
                 "additionalLibraryDirectories": [
-                    "$(SolutionDir)..\\lib\\SDL3_ttf\\lib\\x64"
+                    "$(SolutionDir)..\\lib\\SDL3_ttf\\lib\\x64",
+                    "$(SolutionDir)..\\lib\\SDL3_mixer\\lib\\x64"
                 ],
                 "preprocessorDefinitions": []
             },
             "config-release": {
                 "additionalDependencies": [
-                    "SDL3_ttf.lib"
+                    "SDL3_ttf.lib",
+                    "SDL3_mixer.lib"
                 ],
                 "additionalIncludeDirectories": [
-                    "$(SolutionDir)..\\lib\\SDL3_ttf\\include"
+                    "$(SolutionDir)..\\lib\\SDL3_ttf\\include",
+                    "$(SolutionDir)..\\lib\\SDL3_mixer\\include"
                 ],
                 "additionalLibraryDirectories": [
-                    "$(SolutionDir)..\\lib\\SDL3_ttf\\lib\\x64"
+                    "$(SolutionDir)..\\lib\\SDL3_ttf\\lib\\x64",
+                    "$(SolutionDir)..\\lib\\SDL3_mixer\\lib\\x64"
                 ],
                 "preprocessorDefinitions": []
             },

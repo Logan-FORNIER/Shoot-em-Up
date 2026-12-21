@@ -22,6 +22,8 @@ GameManager::~GameManager()
 	{
 		delete hProj;
 	}
+
+	m_audio.Shutdown();
 }
 
 /*
@@ -38,6 +40,12 @@ void GameManager::Update(RenderingManager& rm, const Config& config, float delta
 		break;
 	case GameState::Playing:
 		UpdateRun(rm, config, deltaTime);
+		break;
+	case GameState::Pause:
+		UpdatePause(rm, config);
+		break;
+	case GameState::Options:
+		UpdateOptions(rm);
 		break;
 	case GameState::GameOver:
 		UpdateGameOver(rm,  deltaTime);
@@ -68,6 +76,13 @@ void GameManager::UpdateMenu(RenderingManager& rm, float deltaTime) {
 void GameManager::UpdateRun(RenderingManager& rm, const Config& config, float deltaTime) {
 	InputManager& input = InputManager::Instance();
 	SDL_Renderer* renderer = rm.GetRenderer();
+	
+	if (input.IsKeyPressed(SDL_SCANCODE_P) || input.IsKeyPressed(SDL_SCANCODE_ESCAPE)) {
+		m_pauseSelection = 0;
+		m_audio.PauseMusic();
+		m_state = GameState::Pause;
+		return;
+	}
 
 	// Chaque colonne du fichier correspond à une vague
 	if (!m_player->IsDead() && m_level && m_nextColumn < m_level->GetWidth()) {
@@ -98,11 +113,13 @@ void GameManager::UpdateRun(RenderingManager& rm, const Config& config, float de
 		if (input.IsMouseButtonDown(SDL_BUTTON_LEFT)) {
 			if (Projectile* proj = m_player->TryShoot(renderer)) { //tir normal
 				m_projectiles.push_back(proj);
+				m_audio.PlaySfx(SoundId::Shoot);
 			}
 		}
 		if (input.IsMouseButtonDown(SDL_BUTTON_RIGHT)) {
 			if (HomingProjectile* missile = m_player->TryShootHoming(renderer)) { //tir guidée
 				m_homingProjectiles.push_back(missile);
+				m_audio.PlaySfx(SoundId::Missile);
 			}
 		}
 	}
@@ -167,10 +184,116 @@ void GameManager::UpdateCredit(RenderingManager& rm, const Config& config, float
 		textTimer = 0.0f;
 		m_state = GameState::Playing;
 	}
+	if (input.IsKeyPressed(SDL_SCANCODE_ESCAPE)) {
+		m_isRunning = false;
+	}
 
 	rm.Clear();
 	rm.DrawBackground(deltaTime);
 	rm.DrawCreditsScreen(textTimer, deltaTime);
+	rm.Present();
+}
+
+void GameManager::UpdatePause(RenderingManager& rm, const Config& config)
+{
+	InputManager& input = InputManager::Instance();
+	const int optionCount = 4;
+
+	if (input.IsKeyPressed(SDL_SCANCODE_P) || input.IsKeyPressed(SDL_SCANCODE_ESCAPE)) {
+		m_audio.ResumeMusic();
+		m_state = GameState::Playing;
+		return;
+	}
+
+	if (input.IsKeyPressed(SDL_SCANCODE_W) || input.IsKeyPressed(SDL_SCANCODE_UP)) {
+		m_pauseSelection--;
+		if (m_pauseSelection < 0) {
+			m_pauseSelection = optionCount - 1;
+		}
+	}
+	if (input.IsKeyPressed(SDL_SCANCODE_S) || input.IsKeyPressed(SDL_SCANCODE_DOWN)) {
+		m_pauseSelection++;
+		if (m_pauseSelection >= optionCount) {
+			m_pauseSelection = 0;
+		}
+	}
+
+	if (input.IsKeyPressed(SDL_SCANCODE_RETURN) || input.IsKeyPressed(SDL_SCANCODE_SPACE)) {
+		if (m_pauseSelection == 0) {
+			m_audio.ResumeMusic();
+			m_state = GameState::Playing;
+		}
+		else if (m_pauseSelection == 1) {
+			m_optionsSelection = 0;
+			m_state = GameState::Options;
+		}
+		else if (m_pauseSelection == 2) {
+			Initialize(rm, config);
+			m_pauseSelection = 0;
+			m_state = GameState::Playing;
+		}
+		else if (m_pauseSelection == 3) {
+			m_isRunning = false;
+		}
+		return;
+	}
+
+	Render(rm, 0.0f, false);
+	rm.DrawPauseScreen(m_pauseSelection);
+	rm.Present();
+}
+
+void GameManager::UpdateOptions(RenderingManager& rm)
+{
+	InputManager& input = InputManager::Instance();
+	const int optionCount = 3;
+
+	if (input.IsKeyPressed(SDL_SCANCODE_P) || input.IsKeyPressed(SDL_SCANCODE_ESCAPE)) {
+		m_state = GameState::Pause;
+		return;
+	}
+
+	if (input.IsKeyPressed(SDL_SCANCODE_W) || input.IsKeyPressed(SDL_SCANCODE_UP)) {
+		m_optionsSelection--;
+		if (m_optionsSelection < 0) {
+			m_optionsSelection = optionCount - 1;
+		}
+	}
+	if (input.IsKeyPressed(SDL_SCANCODE_S) || input.IsKeyPressed(SDL_SCANCODE_DOWN)) {
+		m_optionsSelection++;
+		if (m_optionsSelection >= optionCount) {
+			m_optionsSelection = 0;
+		}
+	}
+
+	if (input.IsKeyPressed(SDL_SCANCODE_A) || input.IsKeyPressed(SDL_SCANCODE_LEFT)) {
+		if (m_optionsSelection == 0) {
+			m_audio.SetMusicVolume(m_audio.GetMusicVolume() - 0.1f);
+		}
+		else if (m_optionsSelection == 1) {
+			m_audio.SetSfxVolume(m_audio.GetSfxVolume() - 0.1f);
+			m_audio.PlaySfx(SoundId::Hit);
+		}
+	}
+	if (input.IsKeyPressed(SDL_SCANCODE_D) || input.IsKeyPressed(SDL_SCANCODE_RIGHT)) {
+		if (m_optionsSelection == 0) {
+			m_audio.SetMusicVolume(m_audio.GetMusicVolume() + 0.1f);
+		}
+		else if (m_optionsSelection == 1) {
+			m_audio.SetSfxVolume(m_audio.GetSfxVolume() + 0.1f);
+			m_audio.PlaySfx(SoundId::Hit);
+		}
+	}
+
+	if (input.IsKeyPressed(SDL_SCANCODE_RETURN) || input.IsKeyPressed(SDL_SCANCODE_SPACE)) {
+		if (m_optionsSelection == 2) {
+			m_state = GameState::Pause;
+			return;
+		}
+	}
+
+	Render(rm, 0.0f, false);
+	rm.DrawOptionsScreen(m_optionsSelection, m_audio.GetMusicVolume(), m_audio.GetSfxVolume());
 	rm.Present();
 }
 
@@ -225,6 +348,16 @@ void GameManager::Initialize(RenderingManager& rm, const Config& config)
 		return;
 	}
 
+	if (!m_audioInitialized) {
+		m_audioInitialized = m_audio.Init(config);
+		if (m_audioInitialized) {
+			m_audio.PlayMusic(SoundId::Bgm);
+		}
+	}
+	else {
+		m_audio.ResumeMusic();
+	}
+
 	m_isRunning = true;
 }
 
@@ -246,7 +379,7 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 		Uint64 start = SDL_GetTicks();
 
 		input.Update();
-		if (input.IsQuitRequested() || input.IsKeyDown(SDL_SCANCODE_ESCAPE)) {
+		if (input.IsQuitRequested()) {
 			m_isRunning = false;
 			break;
 		}
@@ -262,6 +395,9 @@ void GameManager::Run(RenderingManager& rm, const Config& config)
 			deltaTime = elapsed / 1000.0f;
 		}
 	}
+
+	m_audio.Shutdown();
+	m_audioInitialized = false;
 }
 
 void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
@@ -283,6 +419,7 @@ void GameManager::UpdateEnemies(SDL_Renderer* renderer, float deltaTime)
 					m_player->TakeDamage(enemy->GetContactDamage());
 				}
 				enemy->TakeDamage(enemy->GetCurrentHealth());
+				m_audio.PlaySfx(SoundId::Explosion);
 			}
 		}
 
@@ -316,6 +453,12 @@ void GameManager::UpdateObstacles(RenderingManager& rm, float deltaTime)
 			!m_player->IsDead() && obstacle->Intersects(*m_player);
 		if (hitPlayer) {
 			m_player->TakeDamage(obstacle->GetContactDamage());
+			if (m_player->IsDead()) {
+				m_audio.PlaySfx(SoundId::Explosion);
+			}
+			else {
+				m_audio.PlaySfx(SoundId::Hit);
+			}
 		}
 
 		// Laisse entrer les obstacles qui arrivent par la droite
@@ -368,6 +511,12 @@ bool GameManager::CheckProjectileHit(Projectile& shot)
 		for (Enemy* enemy : m_enemies) {
 			if (!enemy->IsDead() && shot.Intersects(*enemy)) {
 				shot.DamageTarget(*enemy);
+				if (enemy->IsDead()) {
+					m_audio.PlaySfx(SoundId::Explosion);
+				}
+				else {
+					m_audio.PlaySfx(SoundId::Hit);
+				}
 				return true;
 			}
 		}
@@ -375,18 +524,30 @@ bool GameManager::CheckProjectileHit(Projectile& shot)
 		for (Obstacle* obstacle : m_obstacles) {
 			if (!obstacle->IsDead() && shot.Intersects(*obstacle)) {
 				shot.DamageTarget(*obstacle);
+				if (obstacle->IsDead()) {
+					m_audio.PlaySfx(SoundId::Explosion);
+				}
+				else {
+					m_audio.PlaySfx(SoundId::Hit);
+				}
 				return true;
 			}
 		}
 	} else if (!m_player->IsDead() && shot.Intersects(*m_player)) {
 		shot.DamageTarget(*m_player);
+		if (m_player->IsDead()) {
+			m_audio.PlaySfx(SoundId::Explosion);
+		}
+		else {
+			m_audio.PlaySfx(SoundId::Hit);
+		}
 		return true;
 	}
 
 	return false;
 }
 
-void GameManager::Render(RenderingManager& rm, float deltaTime)
+void GameManager::Render(RenderingManager& rm, float deltaTime, bool present)
 {
 	SDL_Renderer* renderer = rm.GetRenderer();
 
@@ -413,7 +574,9 @@ void GameManager::Render(RenderingManager& rm, float deltaTime)
 	m_player->Draw(renderer);
 	rm.DrawPlayerHealth(m_player->GetCurrentHealth());
 	rm.DrawPlayerScore(m_deadEnemy);
-	rm.Present();
+	if (present) {
+		rm.Present();
+	}
 }
 
 void GameManager::SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config,

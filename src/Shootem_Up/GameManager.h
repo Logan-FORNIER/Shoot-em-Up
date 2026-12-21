@@ -12,11 +12,14 @@
 #include "HomingProjectile.h"
 #include "SawEnemy.h"
 #include "HoverEnemy.h"
+#include "AudioManager.h"
 
 enum class GameState
 {
 	Menu,
 	Playing,
+	Pause,
+	Options,
 	GameOver,
 	Victory,
 	Credit
@@ -44,17 +47,23 @@ private:
 	void UpdateObstacles(RenderingManager& rm, float deltaTime);
 	void UpdateProjectiles(RenderingManager& rm, float deltaTime);
 	bool CheckProjectileHit(Projectile& shot);
-	void Render(RenderingManager& rm, float deltaTime);
+	void Render(RenderingManager& rm, float deltaTime, bool present = true);
 	void SpawnEntitiesFromLevel(SDL_Renderer* renderer, const Config& config,
 	float screenWidth, float screenHeight, std::size_t column);
 
 	float textTimer = 0.0f;
+	int m_pauseSelection = 0;
+	int m_optionsSelection = 0;
+	AudioManager m_audio;
+	bool m_audioInitialized = false;
 
 	void UpdateMenu(RenderingManager& rm, float deltaTime);
 	void UpdateRun(RenderingManager& rm, const Config& config, float deltaTime);
 	void UpdateVictory(RenderingManager& rm, float deltaTime);
 	void UpdateGameOver(RenderingManager& rm, float deltaTime);
 	void UpdateCredit(RenderingManager& rm, const Config& config, float deltaTime);
+	void UpdatePause(RenderingManager& rm, const Config& config);
+	void UpdateOptions(RenderingManager& rm);
 
 public:
 	GameManager() {}

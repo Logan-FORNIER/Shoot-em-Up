@@ -67,6 +67,37 @@ bool RenderingManager::Init(const Config& config)
 	m_orText = TTF_CreateText(m_textEngine, m_subtitleFont, "OR", 0);
 	TTF_SetTextColor(m_orText, 255, 0, 0, 255);
 
+	m_pauseTitleText = TTF_CreateText(m_textEngine, m_titleFont, "PAUSE", 0);
+	TTF_SetTextColor(m_pauseTitleText, 255, 255, 255, 255);
+
+	std::vector<const char*> pauseOptions = {
+		"REPRENDRE",
+		"OPTIONS",
+		"RECOMMENCER",
+		"QUITTER"
+	};
+
+	for (int i = 0; i < pauseOptions.size(); i++) {
+		TTF_Text* optionText = TTF_CreateText(m_textEngine, m_subtitleFont, pauseOptions[i], 0);
+		TTF_SetTextColor(optionText, 255, 255, 255, 255);
+		m_pauseOptionsText.push_back(optionText);
+	}
+
+	m_optionsTitleText = TTF_CreateText(m_textEngine, m_titleFont, "OPTIONS", 0);
+	TTF_SetTextColor(m_optionsTitleText, 255, 255, 255, 255);
+
+	std::vector<const char*> optionsItems = {
+		"MUSIQUE : < 50% >",
+		"SFX : < 80% >",
+		"RETOUR"
+	};
+
+	for (int i = 0; i < optionsItems.size(); i++) {
+		TTF_Text* itemText = TTF_CreateText(m_textEngine, m_subtitleFont, optionsItems[i], 0);
+		TTF_SetTextColor(itemText, 255, 255, 255, 255);
+		m_optionsItemsText.push_back(itemText);
+	}
+
 	std::vector<const char*> lines = {
 		"CREDITS",
 		"DEV :",
@@ -156,6 +187,8 @@ void RenderingManager::Shutdown() // On arrete tout et detruit tout
 	if (m_restartText) { TTF_DestroyText(m_restartText); m_restartText = nullptr; }
 	if (m_quitText) { TTF_DestroyText(m_quitText); m_quitText = nullptr; }
 	if (m_orText) { TTF_DestroyText(m_orText); m_orText = nullptr; }
+	if (m_pauseTitleText) { TTF_DestroyText(m_pauseTitleText); m_pauseTitleText = nullptr; }
+	if (m_optionsTitleText) { TTF_DestroyText(m_optionsTitleText); m_optionsTitleText = nullptr; }
 
 	if (m_life) { delete m_life; m_life = nullptr; }
 	if (m_healthBarBoss) { delete m_healthBarBoss; m_healthBarBoss = nullptr; }
@@ -169,6 +202,18 @@ void RenderingManager::Shutdown() // On arrete tout et detruit tout
 	}
 
 	m_creditsText.clear();
+
+	for (TTF_Text* option : m_pauseOptionsText) {
+		TTF_DestroyText(option);
+	}
+
+	m_pauseOptionsText.clear();
+
+	for (TTF_Text* item : m_optionsItemsText) {
+		TTF_DestroyText(item);
+	}
+
+	m_optionsItemsText.clear();
 
 	if (m_textEngine) {
 		TTF_DestroyRendererTextEngine(m_textEngine);
@@ -209,6 +254,59 @@ void RenderingManager::DrawStartScreen(float timeSeconds)
 	bool showStartText = static_cast<int>(timeSeconds * 2.0f) % 2 == 0;
 	if (showStartText) {
 		DrawCenteredText(m_startText, m_height * 0.55f);
+	}
+}
+
+void RenderingManager::DrawPauseScreen(int selectedOption)
+{
+	SDL_SetRenderDrawBlendMode(m_renderer, SDL_BLENDMODE_BLEND);
+	SDL_SetRenderDrawColor(m_renderer, 0, 0, 0, 150);
+	SDL_RenderFillRect(m_renderer, nullptr);
+
+	DrawCenteredText(m_pauseTitleText, m_height * 0.28f);
+
+	for (int i = 0; i < m_pauseOptionsText.size(); i++) {
+		if (i == selectedOption) {
+			TTF_SetTextColor(m_pauseOptionsText[i], 255, 220, 0, 255);
+		}
+		else {
+			TTF_SetTextColor(m_pauseOptionsText[i], 255, 255, 255, 255);
+		}
+
+		float posY = m_height * 0.45f + i * (m_height * 0.08f);
+		DrawCenteredText(m_pauseOptionsText[i], posY);
+	}
+}
+
+void RenderingManager::DrawOptionsScreen(int selectedOption, float musicVolume, float sfxVolume)
+{
+	SDL_SetRenderDrawBlendMode(m_renderer, SDL_BLENDMODE_BLEND);
+	SDL_SetRenderDrawColor(m_renderer, 0, 0, 0, 150);
+	SDL_RenderFillRect(m_renderer, nullptr);
+
+	DrawCenteredText(m_optionsTitleText, m_height * 0.28f);
+
+	int musicPercent = static_cast<int>(musicVolume * 100.0f + 0.5f);
+	int sfxPercent = static_cast<int>(sfxVolume * 100.0f + 0.5f);
+
+	std::string musicLabel = "MUSIQUE : < " + std::to_string(musicPercent) + "% >";
+	std::string sfxLabel = "SFX : < " + std::to_string(sfxPercent) + "% >";
+
+	if (m_optionsItemsText.size() >= 2) {
+		TTF_SetTextString(m_optionsItemsText[0], musicLabel.c_str(), 0);
+		TTF_SetTextString(m_optionsItemsText[1], sfxLabel.c_str(), 0);
+	}
+
+	for (int i = 0; i < m_optionsItemsText.size(); i++) {
+		if (i == selectedOption) {
+			TTF_SetTextColor(m_optionsItemsText[i], 255, 220, 0, 255);
+		}
+		else {
+			TTF_SetTextColor(m_optionsItemsText[i], 255, 255, 255, 255);
+		}
+
+		float posY = m_height * 0.46f + i * (m_height * 0.09f);
+		DrawCenteredText(m_optionsItemsText[i], posY);
 	}
 }
 
